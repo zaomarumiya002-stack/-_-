@@ -106,16 +106,57 @@ table.rsheet td.kg { font-weight: 900; font-size: 1.02rem; }
     div[data-testid="stColumn"] { min-width: calc(50% - 1rem) !important; }
     .form-card { padding: 14px; }
 }
+
+/* ── コンパクト表示（スクロールを減らす） ── */
+.block-container { padding-top: 0.6rem !important; padding-bottom: 1rem !important; max-width: 1560px !important; }
+div[data-testid="stVerticalBlock"] { gap: 0.5rem !important; }
+.main-header { padding: 8px 16px !important; margin-bottom: 6px !important; border-left-width: 6px !important; border-radius: 12px !important; }
+.main-header h1 { font-size: 1.2rem !important; margin: 0 !important; }
+.section-title { font-size: 1.02rem !important; margin: 4px 0 6px 0 !important; padding-bottom: 3px !important; border-bottom-width: 2px !important; }
+.step-label { margin: 4px 0 2px 0 !important; font-size: 0.9rem; }
+.alert-box { padding: 8px 12px !important; margin: 4px 0 !important; }
+div[data-baseweb="input"] { border-width: 2px !important; }
+div[data-baseweb="select"] > div { min-height: 42px !important; }
+div[data-testid="stNumberInputContainer"] { min-height: 42px !important; }
+div[data-testid="stNumberInputContainer"] input { font-size: 1.1rem !important; }
+.stButton button, .stDownloadButton button, .stFormSubmitButton button { min-height: 44px !important; padding: 8px 14px !important; }
+div[data-testid="stRadio"] > div { gap: 6px !important; }
+div[data-testid="stRadio"] label { padding: 6px 12px !important; }
+div[data-testid="stRadio"] label p { font-size: 0.95rem !important; }
+[data-testid="stSidebar"] div[role="radiogroup"] label { padding: 9px 12px !important; }
+[data-testid="stSidebar"] { padding-top: 0.4rem; }
+div[data-testid="stMetric"] { padding: 2px 0 !important; }
+div[data-testid="stMetricValue"] { font-size: 1.45rem !important; }
+div[data-testid="stExpander"] details summary { padding: 6px 10px !important; }
+div[data-testid="stVerticalBlockBorderWrapper"] { padding: 8px 10px !important; }
+hr { margin: 8px 0 !important; }
+/* ── 配合比・投入量を大きく ── */
+.prod-banner { font-size: 1.35rem; font-weight: 900; color: var(--c-primary); margin: 2px 0; }
+.rsheet-big table.rsheet { font-size: 1.15rem; }
+.rsheet-big table.rsheet th { font-size: 1.1rem; background: var(--c-primary-soft); }
+.rsheet-big table.rsheet td.kg { font-size: 1.45rem; font-weight: 900; color: var(--c-primary-hover); }
+.rsheet-big table.rsheet td { padding: 8px 14px; }
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.ing-card) input[type=number] { font-size: 1.9rem !important; font-weight: 900 !important; color: var(--c-primary-hover) !important; }
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.ing-card) div[data-testid="stNumberInputContainer"] { min-height: 58px !important; }
+.ing-ratio { text-align: center; background: var(--c-primary-soft); border-radius: 10px; padding: 6px 4px; }
+.ing-ratio-v { font-size: 1.9rem; font-weight: 900; line-height: 1.1; color: var(--c-secondary); }
+.ing-ratio-l { font-size: 0.78rem; color: var(--c-muted); font-weight: 800; }
+.ing-calc { font-size: 0.85rem; color: var(--c-muted); }
 </style>
 """, unsafe_allow_html=True)
 
-def card_start(): st.markdown('<div class="form-card">', unsafe_allow_html=True)
-def card_end(): st.markdown('</div>', unsafe_allow_html=True)
+def card_start(): pass
+def card_end(): pass   # 以前は中身のない空の枠を描いていたため廃止（縦幅の節約）
 def sec_title(title): st.markdown(f'<div class="section-title">{title}</div>', unsafe_allow_html=True)
 def step_label(txt): st.markdown(f'<div class="step-label">{txt}</div>', unsafe_allow_html=True)
 def alert_box(msg, kind="danger"): st.markdown(f'<div class="alert-box alert-{kind}">{msg}</div>', unsafe_allow_html=True)
+def hint(txt):
+    """説明文：サイドバーの「💡 説明を表示」をオンにしたときだけ表示（普段は非表示で画面をすっきり）"""
+    if st.session_state.get("_show_hints"): st.caption(txt)
+
 def page_header(title, sub=""):
-    st.markdown(f'<div class="main-header"><h1>{title}</h1>{f"<p>{sub}</p>" if sub else ""}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="main-header"><h1>{title}</h1></div>', unsafe_allow_html=True)
+    if sub: hint(sub)
 
 # ════════════════════════════════════════════════════════════════
 #  安全な保存層 (SafeSheets)
@@ -671,7 +712,7 @@ def render_amount_adjuster(title, calc_val, p_key):
         st.session_state[p_key] = st.session_state[lst_key] = calc_val
     if p_key not in st.session_state: st.session_state[p_key] = calc_val
 
-    return st.number_input(f"{title}（自動計算値・必要なら変更可）", min_value=0.0, step=0.1, key=p_key, format="%.2f")
+    return st.number_input(title, min_value=0.0, step=0.1, key=p_key, format="%.2f", help="自動計算値です。必要なら変更できます。")
 
 
 def render_lot_selector(mat_name, lot_key):
@@ -696,7 +737,7 @@ def render_lot_selector(mat_name, lot_key):
     if widget_key not in st.session_state or st.session_state[widget_key] not in options:
         st.session_state[widget_key] = options[0] if ordered_lots else MANUAL_OPT
 
-    chosen_label = st.selectbox(f"📦 {mat_name} のロット（在庫あり・古い順）", options, key=widget_key)
+    chosen_label = st.selectbox("📦 ロット（在庫あり・古い順）", options, key=widget_key)
 
     if chosen_label == MANUAL_OPT:
         m_in = st.text_input("✏️ ロットNoを入力", key=f"{lot_key}_manual_txt", placeholder="例: L12345")
@@ -734,7 +775,7 @@ def render_excel_history_editor(full_records, filtered_df, id_col, editable_cols
         if c in edit_df.columns: edit_df[c] = pd.to_numeric(edit_df[c], errors="coerce").fillna(0.0)
     edit_df[id_col] = edit_df[id_col].astype(str)
 
-    st.caption("💡 セルをタップして直接編集できます。行左端のチェックで選択し🗑️で削除できます。")
+    hint("💡 セルをタップして直接編集できます。行左端のチェックで選択し🗑️で削除できます。")
     col_cfg = {id_col: st.column_config.TextColumn(id_col, disabled=True)}
     for c in numeric_cols:
         if c in edit_df.columns: col_cfg[c] = st.column_config.NumberColumn(c, format="%.2f")
@@ -801,7 +842,7 @@ def render_excel_history_editor(full_records, filtered_df, id_col, editable_cols
 
 
 def render_lot_inventory_manager(active_inv):
-    st.caption("💡 棚卸し・在庫調整はこの表で行います。「現在庫(袋)」の数値を実際の数に書き換えてください。**「0」にすれば確実にゼロになります。**")
+    hint("💡 棚卸し・在庫調整はこの表で行います。「現在庫(袋)」の数値を実際の数に書き換えてください。**「0」にすれば確実にゼロになります。**")
 
     mats = sorted({v["原料種別"] for v in active_inv})
     c_f1, c_f2 = st.columns([1, 1])
@@ -1264,7 +1305,7 @@ def render_brew_correction_editor(records, key_prefix):
     df_i = pd.DataFrame([{"原料名": str(it.get("原料名", "")), "投入量(kg)": to_float(it.get("kg")), "ロット": str(it.get("lot", "─") or "─")} for it in items]
                         or [{"原料名": "", "投入量(kg)": 0.0, "ロット": "─"}])
     name_opts = sorted(set(sorted_materials()) | {str(it.get("原料名", "")) for it in items} | {str(i.get("原料名", "")).strip() for r in recipes_raw for i in (safe_parse_recipe(r.get("配合JSON")) if r.get("大カテゴリ") != "調味料" else safe_parse_seasoning_recipe(r.get("配合JSON"))) if str(i.get("原料名", "")).strip()})
-    st.caption("原料ごとの投入量とロットを直接修正できます（行の追加・削除も可）。ブレンド時は「L100(50%)」の形のまま編集してください。ロットが無い場合は「─」。")
+    hint("原料ごとの投入量とロットを直接修正できます（行の追加・削除も可）。ブレンド時は「L100(50%)」の形のまま編集してください。ロットが無い場合は「─」。")
     edited = st.data_editor(df_i, num_rows="dynamic", use_container_width=True, hide_index=True, key=f"{wk}_ing",
                             column_config={"原料名": st.column_config.SelectboxColumn("原料名", options=name_opts, required=True),
                                            "投入量(kg)": st.column_config.NumberColumn("投入量(kg)", min_value=0.0, format="%.3f"),
@@ -1299,7 +1340,7 @@ def render_brew_correction_editor(records, key_prefix):
             st.info("変更はありません。")
         else:
             st.markdown('<div style="background:#fffbeb;border:2px solid #f59e0b;border-radius:10px;padding:12px;margin:8px 0;"><b>この内容で修正します</b><br>' + "<br>".join("・" + _html.escape(l) for l in lines) + "</div>", unsafe_allow_html=True)
-            st.caption("※ 在庫・トレース・分析は修正後の内容で自動的に再計算されます。")
+            hint("※ 在庫・トレース・分析は修正後の内容で自動的に再計算されます。")
             if st.button("✅ 修正を確定して保存（修正記録に残す）", type="primary", key=f"{wk}_confirm", use_container_width=True):
                 try: base = list(sheets.load_brewing() or [])
                 except Exception: base = list(brewing)
@@ -1382,6 +1423,7 @@ def render_brew_grid(records, kp, readonly=False):
             d[f"{cn} kg"] = round(r["kg"], 3) if r else None
             if show_ratio: d[f"{cn} %"] = (round(r["ratio"], 2) if (r and r["ratio"] is not None) else None)
             d[f"{cn} ロット"] = ("" if (not r or r["lot_raw"] in ("─", "")) else r["lot_raw"])
+        if not readonly: d["🗑取消"] = False
         rows.append(d)
     df = pd.DataFrame(rows)
     prods = sorted({str(r.get("品名", "")) for r in recipes_raw if r.get("品名")} | {d["品名"] for d in rows if d["品名"]})
@@ -1392,6 +1434,7 @@ def render_brew_grid(records, kp, readonly=False):
            "担当者": st.column_config.TextColumn("担当者") if readonly else st.column_config.SelectboxColumn("担当者", options=ops),
            "仕込量(kg)": st.column_config.NumberColumn("仕込量(kg)", format="%d", min_value=0, step=1),
            "石灰水(L)": st.column_config.NumberColumn("石灰水(L)", format="%d", min_value=0, step=1)}
+    if not readonly: cfg["🗑取消"] = st.column_config.CheckboxColumn("🗑 取消", help="誤登録・二重登録の記録を取り消すときにチェック（確認→確定で削除。内容は修正記録に残ります）")
     for cn in order:
         cfg[f"{cn} kg"] = st.column_config.NumberColumn(f"{cn} kg", format="%.2f", min_value=0.0)
         if show_ratio: cfg[f"{cn} %"] = st.column_config.NumberColumn(f"{cn} %", format="%.2f", disabled=True)
@@ -1417,16 +1460,16 @@ def render_brew_grid(records, kp, readonly=False):
         for i in range(maxn):
             pcfg[f"原料{i + 1} kg"] = st.column_config.NumberColumn(f"原料{i + 1} kg", format="%.2f")
             if show_ratio: pcfg[f"原料{i + 1} %"] = st.column_config.NumberColumn(f"原料{i + 1} %", format="%.2f")
-        st.caption("配合のある原料を、記録ごとに左から順（こんにゃく粉 → 海藻粉 → デンプン → 石灰 → その他 → 水）に詰めて表示しています。")
+        hint("配合のある原料を、記録ごとに左から順（こんにゃく粉 → 海藻粉 → デンプン → 石灰 → その他 → 水）に詰めて表示しています。")
         st.dataframe(pd.DataFrame(prow), use_container_width=True, hide_index=True, column_config=pcfg)
         return
     if readonly:
-        st.caption("原料ごとに「kg／配合比％／ロット」を列に分けて表示しています（使われている原料だけ、よく使う順）。修正は「🧾 配合帳票・修正」で行えます。")
+        hint("原料ごとに「kg／配合比％／ロット」を列に分けて表示しています（使われている原料だけ、よく使う順）。修正は「🧾 配合帳票・修正」で行えます。")
         st.dataframe(df, use_container_width=True, hide_index=True, column_config=cfg)
         return
-    st.caption("💡 セルをダブルタップして直接直せます（％は自動計算）。直したら下で理由を書いて「確認」→「確定」。行を選んで🗑で取消。修正は必ず記録に残ります。")
+    hint("💡 列の見出しをクリックで並び替え。セルをタップして直接直せます（％は自動計算）。直したら下で理由を書いて「確認」→「確定」。誤登録は右端の「🗑 取消」にチェック。修正は必ず記録に残ります。")
     sig0 = hashlib.md5(df.to_json().encode()).hexdigest()[:10]
-    edited = st.data_editor(df, num_rows="dynamic", use_container_width=True, hide_index=True, column_config=cfg, key=f"{kp}_ed_{sig0}")
+    edited = st.data_editor(df, num_rows="fixed", use_container_width=True, hide_index=True, column_config=cfg, key=f"{kp}_ed_{sig0}")
 
     reason = st.text_input("📝 修正理由（修正するとき必須・修正記録に残ります）", key=f"{kp}_reason", placeholder="例：石灰の投入量を入力ミス → 実測値に訂正")
     operator = render_operator_selector(f"{kp}_op")
@@ -1437,10 +1480,10 @@ def render_brew_grid(records, kp, readonly=False):
         orig = df.set_index("仕込No")
         ed = edited.copy()
         ed["仕込No"] = ed["仕込No"].fillna("").astype(str).str.strip()
-        valid = ed[ed["仕込No"] != ""]
         by_no = {str(r.get("仕込No", "")): r for r in recs}
-        deleted = sorted(set(orig.index) - set(valid["仕込No"]))
-        edit_cols = [c for c in df.columns if c not in ("仕込No", "修正") and not c.endswith(" %")]
+        deleted = sorted(set(ed[(ed["仕込No"] != "") & (ed["🗑取消"] == True)]["仕込No"]))
+        valid = ed[(ed["仕込No"] != "") & (~ed["仕込No"].isin(deleted))]
+        edit_cols = [c for c in df.columns if c not in ("仕込No", "修正", "🗑取消") and not c.endswith(" %")]
         changes, errors = {}, []
         for _, row in valid.iterrows():
             no = row["仕込No"]
@@ -1568,7 +1611,7 @@ def render_vendor_master_editor():
     """マスタ設定：発注先の登録・修正（品目ごとに発注先・担当者・連絡先）"""
     if not hasattr(sheets, "save_vendors"):
         st.warning("発注先マスタを使うには、新しい sheets.py に差し替えてください。"); return
-    st.caption("発注品目ごとに、発注先（メーカー）・担当者名・連絡先・単価を登録します。発注管理の画面でいつでも確認でき、発注登録時にも自動で表示されます。単価は、粉・原料は「1袋あたり」、資材は「使用数量1あたり」の金額です（分析の金額計算に使います）。品目の画像は「⚗️ 原料マスタ・詳細」「📦 資材」で登録したものが表示されます。")
+    hint("発注品目ごとに、発注先（メーカー）・担当者名・連絡先・単価を登録します。発注管理の画面でいつでも確認でき、発注登録時にも自動で表示されます。単価は、粉・原料は「1袋あたり」、資材は「使用数量1あたり」の金額です（分析の金額計算に使います）。品目の画像は「⚗️ 原料マスタ・詳細」「📦 資材」で登録したものが表示されます。")
     items = sorted(set(sorted_materials()) | {str(s_.get("資材名", "")).strip() for s_ in supplies if s_.get("資材名")} | {str(v.get("発注品目", "")).strip() for v in vendors if v.get("発注品目")})
     mk_opts = sorted(set(makers) | {str(v.get("メーカー(発注先)", "")).strip() for v in vendors if v.get("メーカー(発注先)")})
     df = pd.DataFrame(vendors, columns=COLS_VND_UI) if vendors else pd.DataFrame(columns=COLS_VND_UI)
@@ -1724,29 +1767,35 @@ def render_order_price_editor(orders, update_fn, key):
         update_fn(oid, **{"単価": price, "単位": unit, "金額": round(price * qty)})
         done(f"単価・金額を保存しました（{o.get('原料名')}：{price * qty:,.0f}円）")
 
-# ── 使用量と金額（日・週・月）の分析 ────────────────────────────────
+# ── 使用と購入の分析（資材・衛生消耗品・粉・原料など 購入する品目すべて） ───────────────
 def build_cost_df():
-    """日別の使用量（資材・粉・原料）に単価を当てて金額を出す"""
+    """日別の「使用」と「購入（入荷）」を、品目ごとに数量・単価・金額で並べる（単価は使用日／入荷日時点のもの）"""
     pb = _PriceBook()
     rows = []
+    def add(d, kind, cat, item, qty, unit, is_supply):
+        price, src = pb.get(item, d, is_supply)
+        rows.append({"日付": d, "区分": cat, "品目": item, "種別": kind, "数量": float(qty), "単位": unit,
+                     "単価(円/単位)": price, "金額": (qty * price) if price is not None else None, "単価の根拠": src})
+    # 粉・原料：使用＝製造記録、購入＝入荷記録
     u = build_usage_df(brewing)
     if not u.empty:
         u = u[~u["原料名"].astype(str).map(_is_water_name)].copy()
         u["日"] = u["仕込日"].map(norm_date_str)
         for (d, n), kg in u.groupby(["日", "原料名"])["投入量(kg)"].apply(lambda s_: pd.to_numeric(s_, errors="coerce").fillna(0).sum()).items():
-            if kg <= 0: continue
-            price, src = pb.get(n, d, False)
-            rows.append({"日付": d, "区分": "こんにゃく粉" if is_konjac_material(n) else "原料", "品目": n, "数量": float(kg), "単位": "kg",
-                         "単価(円/単位)": price, "金額": (kg * price) if price is not None else None, "単価の根拠": src})
-    sup = {s_.get("資材ID"): s_.get("資材名") for s_ in supplies}
+            if kg > 0: add(d, "使用", "こんにゃく粉" if is_konjac_material(n) else "原料", n, kg, "kg", False)
+    for a in arrivals:
+        n, d = str(a.get("原料種別", "")).strip(), norm_date_str(a.get("入荷日"))
+        kg = to_float(a.get("総量(kg)")) or (to_float(a.get("袋数")) * to_float(a.get("1袋重量(kg)")))
+        if n and kg > 0 and parse_any_date(d): add(d, "購入", "こんにゃく粉" if is_konjac_material(n) else "原料", n, kg, "kg", False)
+    # 資材・衛生消耗品など：使用／購入＝資材の入出庫ログ（棚卸の調整は除く）
+    sup = {s_.get("資材ID"): (s_.get("資材名"), (str(s_.get("カテゴリ", "")).strip() or "資材")) for s_ in supplies}
     for l in supply_logs:
-        if l.get("処理") != "使用": continue
-        n, q = sup.get(l.get("資材ID")), to_float(l.get("数量"))
-        if not n or q <= 0: continue
-        d = norm_date_str(l.get("登録日"))
-        price, src = pb.get(n, d, True)
-        rows.append({"日付": d, "区分": "資材", "品目": n, "数量": q, "単位": "個", "単価(円/単位)": price, "金額": (q * price) if price is not None else None, "単価の根拠": src})
-    df = pd.DataFrame(rows, columns=["日付", "区分", "品目", "数量", "単位", "単価(円/単位)", "金額", "単価の根拠"])
+        kind = {"使用": "使用", "入荷": "購入"}.get(l.get("処理"))
+        if not kind or "棚卸" in str(l.get("備考", "")): continue
+        n, cat = sup.get(l.get("資材ID"), (None, None))
+        q, d = to_float(l.get("数量")), norm_date_str(l.get("登録日"))
+        if n and q > 0 and parse_any_date(d): add(d, kind, cat, n, q, "個", True)
+    df = pd.DataFrame(rows, columns=["日付", "区分", "品目", "種別", "数量", "単位", "単価(円/単位)", "金額", "単価の根拠"])
     df["日付_dt"] = pd.to_datetime(df["日付"], errors="coerce")
     df = df[df["日付_dt"].notna()].copy()
     for c in ("単価(円/単位)", "金額"): df[c] = pd.to_numeric(df[c], errors="coerce")
@@ -1761,160 +1810,474 @@ def _period_index(d_from, d_to, gran):
     idx = pd.date_range(pd.Timestamp(d_from), pd.Timestamp(d_to), freq="D")
     return list(dict.fromkeys(_period_labels(pd.Series(idx), gran)))
 
-def _yen(x):
-    return "－" if x is None or (isinstance(x, float) and x != x) else f"{x:,.0f}"
+def _sum_by(df, kind, cols, qcol="数量", mcol="金額"):
+    g = df[df["種別"] == kind].groupby(cols).agg(**{f"{kind}量": (qcol, "sum"), f"{kind}金額": (mcol, "sum")})
+    return g
+
+# ── ピボット分析（Excelのピボットテーブルのように、行・列・値を選んで自由に集計） ──────────
+PIVOT_ROW_FIELDS = ["品目", "区分", "月", "週", "日", "製品", "メーカー", "グレード", "ロット", "担当者", "種別"]
+PIVOT_COL_FIELDS = ["なし", "種別", "月", "週", "日", "区分", "品目", "製品", "メーカー", "グレード", "担当者"]
+PIVOT_PRESETS = {
+    "品目別：使用と購入（金額）": ("品目", "なし", "種別", "金額", "両方"),
+    "月 × 品目（金額）": ("品目", "なし", "月", "金額", "両方"),
+    "月 × 区分（使用金額）": ("区分", "なし", "月", "金額", "使用"),
+    "製品別：原料の使用量(kg)": ("製品", "なし", "品目", "数量", "使用"),
+    "メーカー × グレード別：購入量(kg)": ("メーカー", "グレード", "なし", "数量", "購入"),
+    "ロット別：使用量(kg)": ("ロット", "なし", "なし", "数量", "使用"),
+    "担当者 × 月（使用金額）": ("担当者", "なし", "月", "金額", "使用"),
+    "週 × 区分（金額）": ("週", "なし", "区分", "金額", "両方"),
+}
+
+def build_fact_df():
+    """使用（製造記録）と購入（入荷記録・資材の入荷）を、品目・製品・メーカー・グレード・ロット・担当者つきの1行1事実にする"""
+    pb = _PriceBook()
+    rows = []
+    def add(d, kind, cat, item, qty, unit, is_sup, prod="", maker="", grade="", lot="", op=""):
+        price, _src = pb.get(item, d, is_sup)
+        rows.append({"日": d, "種別": kind, "区分": cat, "品目": item, "数量": float(qty), "単位": unit, "金額": (qty * price) if price is not None else None,
+                     "製品": prod or "（なし）", "メーカー": maker or "（なし）", "グレード": grade or "（なし）", "ロット": lot or "（なし）", "担当者": op or "（なし）"})
+    u = build_usage_df(brewing)
+    if not u.empty:
+        for r in u.to_dict("records"):
+            n = str(r.get("原料名", "")).strip()
+            if not n or _is_water_name(n): continue
+            kg = to_float(r.get("投入量(kg)")); d = norm_date_str(r.get("仕込日"))
+            if kg > 0 and parse_any_date(d):
+                lot = str(r.get("ロットNo", "")); lot = "" if lot in ("─", "") else lot
+                add(d, "使用", "こんにゃく粉" if is_konjac_material(n) else "原料", n, kg, "kg", False, prod=str(r.get("品名", "")), maker=str(r.get("入荷メーカー", "")),
+                    grade=str(r.get("グレード", "")), lot=lot, op=str(r.get("担当者", "")))
+    for a in arrivals:
+        n, d = str(a.get("原料種別", "")).strip(), norm_date_str(a.get("入荷日"))
+        kg = to_float(a.get("総量(kg)")) or (to_float(a.get("袋数")) * to_float(a.get("1袋重量(kg)")))
+        if n and kg > 0 and parse_any_date(d):
+            add(d, "購入", "こんにゃく粉" if is_konjac_material(n) else "原料", n, kg, "kg", False, maker=str(a.get("メーカー", "")), grade=str(a.get("グレード", "")),
+                lot=str(a.get("ロットNo", "")), op=str(a.get("担当者", "")))
+    sup = {s_.get("資材ID"): (s_.get("資材名"), (str(s_.get("カテゴリ", "")).strip() or "資材")) for s_ in supplies}
+    for l in supply_logs:
+        kind = {"使用": "使用", "入荷": "購入"}.get(l.get("処理"))
+        if not kind or "棚卸" in str(l.get("備考", "")): continue
+        n, cat = sup.get(l.get("資材ID"), (None, None))
+        q, d = to_float(l.get("数量")), norm_date_str(l.get("登録日"))
+        if n and q > 0 and parse_any_date(d): add(d, kind, cat, n, q, "個", True, op=str(l.get("作業者", "")))
+    df = pd.DataFrame(rows, columns=["日", "種別", "区分", "品目", "数量", "単位", "金額", "製品", "メーカー", "グレード", "ロット", "担当者"])
+    df["日付_dt"] = pd.to_datetime(df["日"], errors="coerce")
+    df = df[df["日付_dt"].notna()].copy()
+    df["金額"] = pd.to_numeric(df["金額"], errors="coerce")
+    df["月"] = df["日付_dt"].dt.strftime("%Y-%m")
+    df["週"] = (df["日付_dt"] - pd.to_timedelta(df["日付_dt"].dt.weekday, unit="D")).dt.strftime("%Y-%m-%d") + "週"
+    return df
+
+def _pv_apply_preset():
+    p = PIVOT_PRESETS.get(st.session_state.get("pv_preset"))
+    if p:
+        for k, v in zip(("pv_r1", "pv_r2", "pv_c", "pv_val", "pv_kind"), p): st.session_state[k] = v
+
+def _pv_heat(df_vals, body_rows, body_cols):
+    """合計を除く本体にだけ、値の大きさに応じた緑の濃淡を付ける"""
+    css = pd.DataFrame("", index=df_vals.index, columns=df_vals.columns)
+    sub = df_vals.loc[body_rows, body_cols].astype(float)
+    mx = float(sub.max().max()) if sub.size else 0.0
+    if mx > 0:
+        for r in body_rows:
+            for c in body_cols:
+                v = float(df_vals.at[r, c])
+                if v > 0: css.at[r, c] = f"background-color: rgba(15,118,110,{0.08 + 0.45 * v / mx:.2f})"
+    return css
+
+def render_pivot_analysis():
+    f = build_fact_df()
+    if f.empty:
+        st.info("使用・購入の実績がまだありません。"); return
+    if "pv_r1" not in st.session_state: st.session_state["pv_preset"] = list(PIVOT_PRESETS)[0]; _pv_apply_preset()
+
+    a1, a2, a3 = st.columns([1.1, 2, 1.6])
+    with a1: s_d, e_d = period_select("pv", default="今月")
+    sel_cat = a2.multiselect("区分（空欄＝すべて）", sorted(f["区分"].unique()), key="pv_cats")
+    a3.selectbox("ひな形（ワンタッチ設定）", ["（自分で選ぶ）"] + list(PIVOT_PRESETS), key="pv_preset", on_change=_pv_apply_preset)
+    b1, b2, b3, b4, b5 = st.columns([1.2, 1.2, 1.2, 1.1, 1.3])
+    r1 = b1.selectbox("行", PIVOT_ROW_FIELDS, key="pv_r1")
+    r2 = b2.selectbox("行2（任意）", ["なし"] + [x for x in PIVOT_ROW_FIELDS if x != r1], key="pv_r2")
+    cc = b3.selectbox("列", PIVOT_COL_FIELDS, key="pv_c")
+    val = b4.radio("値", ["金額", "数量", "件数"], key="pv_val")
+    kind = b5.radio("種別", ["使用", "購入", "両方"], key="pv_kind")
+
+    with st.expander("🔎 絞り込み（品目・製品・メーカー・ロットなど）"):
+        g1, g2, g3 = st.columns(3)
+        flt = {"品目": g1.multiselect("品目", sorted(f["品目"].unique()), key="pv_f_item"), "製品": g2.multiselect("製品", sorted(f["製品"].unique()), key="pv_f_prod"),
+               "メーカー": g3.multiselect("メーカー", sorted(f["メーカー"].unique()), key="pv_f_maker"), "グレード": g1.multiselect("グレード", sorted(f["グレード"].unique()), key="pv_f_grade"),
+               "ロット": g2.multiselect("ロット", sorted(f["ロット"].unique()), key="pv_f_lot"), "担当者": g3.multiselect("担当者", sorted(f["担当者"].unique()), key="pv_f_op")}
+
+    d_from, d_to = (s_d or f["日付_dt"].min().date()), (e_d or f["日付_dt"].max().date())
+    d = f[(f["日付_dt"].dt.date >= d_from) & (f["日付_dt"].dt.date <= d_to)]
+    if sel_cat: d = d[d["区分"].isin(sel_cat)]
+    for k, v in flt.items():
+        if v: d = d[d[k].isin(v)]
+    if kind != "両方": d = d[d["種別"] == kind]
+    if d.empty:
+        st.info("条件に合うデータがありません。"); return
+    row_fields = [r1] + ([r2] if r2 != "なし" else [])
+    if cc in row_fields:
+        st.warning("行と列には別の項目を選んでください。"); return
+    if val == "数量" and d["単位"].nunique() > 1:
+        u_pick = st.radio("数量の単位", sorted(d["単位"].unique()), horizontal=True, key="pv_unit", help="kg＝粉・原料、個＝資材。単位ごとに分けて集計します。")
+        d = d[d["単位"] == u_pick]
+
+    vcol, agg = {"金額": ("金額", "sum"), "数量": ("数量", "sum"), "件数": ("日", "count")}[val]
+    if cc == "なし":
+        pv = d.groupby(row_fields)[vcol].agg(agg).to_frame(val)
+    else:
+        pv = d.pivot_table(index=row_fields, columns=cc, values=vcol, aggfunc=agg, fill_value=0)
+    pv = pv.fillna(0)
+    if cc != "なし" and cc in ("月", "週", "日"): pv = pv.reindex(sorted(pv.columns), axis=1)
+    if cc != "なし": pv["合計"] = pv.sum(axis=1)
+    time_row = r1 in ("月", "週", "日")
+    pv = pv.sort_index() if time_row else pv.sort_values(pv.columns[-1], ascending=False)
+    body_rows, body_cols = list(pv.index), [c for c in pv.columns if c != "合計"] or list(pv.columns)
+    tot_row = pv.sum(axis=0)
+    unit = "円" if val == "金額" else ("件" if val == "件数" else d["単位"].iloc[0])
+    disp = pv.copy()
+    disp.loc[("合計",) + ("",) * (len(row_fields) - 1) if len(row_fields) > 1 else "合計", :] = tot_row.values
+    body_idx = disp.index[:-1]
+    fmt = (lambda x: f"{x:,.0f}") if val != "数量" else (lambda x: f"{x:,.2f}".rstrip("0").rstrip("."))
+    styled = disp.style.format(fmt).apply(lambda x: _pv_heat(disp, body_idx, body_cols), axis=None)
+    k1, k2, k3 = st.columns(3)
+    k1.metric(f"合計（{unit}）", fmt(float(pv.sum().sum() if cc == "なし" else pv["合計"].sum())))
+    k2.metric("行の数", f"{len(pv)}")
+    k3.metric("元データ", f"{len(d)}件 ／ {d_from}〜{d_to}")
+    if val == "金額" and d["金額"].isna().any():
+        st.caption("⚠️ 単価が未設定の品目は金額0で集計されています：" + "、".join(sorted(d[d["金額"].isna()]["品目"].unique())[:8]))
+    st.dataframe(styled, use_container_width=True, height=min(620, 56 + 35 * (len(disp) + 1)))
+
+    c_a, c_b = st.columns([1, 3])
+    show_chart = c_a.checkbox("📈 グラフを表示", value=True, key="pv_chart")
+    if show_chart:
+        top = pv.head(20)
+        ch = top.drop(columns=["合計"], errors="ignore").reset_index()
+        ch["行"] = ch[row_fields].astype(str).agg(" / ".join, axis=1)
+        long = ch.drop(columns=row_fields).melt(id_vars="行", var_name=(cc if cc != "なし" else "項目"), value_name="値")
+        fig = px.bar(long, x="行", y="値", color=(cc if cc != "なし" else None), barmode="stack", title=f"{' × '.join(row_fields)}（{val}／{unit}）" + ("　上位20" if len(pv) > 20 else ""))
+        fig.update_xaxes(type="category", title=""); fig.update_layout(plot_bgcolor="#ffffff", height=360, margin=dict(t=40, b=10))
+        if cc == "なし": fig.update_traces(marker_color="#0f766e")
+        st.plotly_chart(fig, use_container_width=True)
+    out = pv.reset_index()
+    detail = d[["日", "種別", "区分", "品目", "数量", "単位", "金額", "製品", "メーカー", "グレード", "ロット", "担当者"]].sort_values("日", ascending=False)
+    download_buttons({"ピボット": out, "元データ": detail}, f"ピボット_{' x '.join(row_fields)}_{today_jst()}", "pv_dl")
+
 
 def render_cost_analysis():
     df0 = build_cost_df()
     if df0.empty:
-        st.info("使用実績（製造記録・資材の使用ログ）がまだありません。"); return
+        st.info("使用・購入の実績（製造記録・入荷記録・資材の入出庫）がまだありません。"); return
 
     card_start()
-    c1, c2, c3 = st.columns([1.2, 2.2, 1.2])
+    c1, c2, c3 = st.columns([1.1, 2, 1.2])
     with c1: s_d, e_d = period_select("cost", default="今月")
-    with c2: kind = st.radio("📦 対象", ["すべて", "🧻 資材", "🌾 こんにゃく粉", "📦 その他の原料"], horizontal=True, key="cost_kind")
-    base0 = df0
-    if "資材" in kind: base0 = df0[df0["区分"] == "資材"]
-    elif "こんにゃく粉" in kind: base0 = df0[df0["区分"] == "こんにゃく粉"]
-    elif "その他" in kind: base0 = df0[df0["区分"] == "原料"]
+    with c2: sel_cat = st.multiselect("区分（空欄＝すべて）", sorted(df0["区分"].unique()), key="cost_cats", help="こんにゃく粉・原料・資材のカテゴリ（衛生消耗品など）")
+    base0 = df0[df0["区分"].isin(sel_cat)] if sel_cat else df0
     with st.expander("🔎 品目を絞り込む（必要なときだけ）"):
         sel_items = st.multiselect("品目", sorted(base0["品目"].unique()), key="cost_items")
     if sel_items: base0 = base0[base0["品目"].isin(sel_items)]
     d_min, d_max = df0["日付_dt"].min().date(), df0["日付_dt"].max().date()
     d_from, d_to = (s_d or d_min), (e_d or d_max)
     days = max(1, (d_to - d_from).days + 1)
-    with c3: gran = st.radio("📅 集計", ["日", "週", "月"], horizontal=True, index=2 if days > 90 else (1 if days > 31 else 0), key="cost_gran")
+    with c3: gran = st.radio("集計", ["日", "週", "月"], horizontal=True, index=2 if days > 90 else (1 if days > 31 else 0), key="cost_gran")
     card_end()
 
     cur = base0[(base0["日付_dt"].dt.date >= d_from) & (base0["日付_dt"].dt.date <= d_to)].copy()
     if cur.empty:
-        st.info("対象期間内の使用実績がありません。"); return
+        st.info("対象期間内の実績がありません。"); return
     cur["期間"] = _period_labels(cur["日付_dt"], gran)
-    tot = cur["金額"].sum()
+    use_amt_tot = cur[cur["種別"] == "使用"]["金額"].sum()
+    buy_amt_tot = cur[cur["種別"] == "購入"]["金額"].sum()
     missing = sorted(cur[cur["金額"].isna()]["品目"].unique())
-    delta = None
     prev = None
     if s_d is not None:
         p_to = d_from - timedelta(days=1); p_from = p_to - timedelta(days=days - 1)
         prev = base0[(base0["日付_dt"].dt.date >= p_from) & (base0["日付_dt"].dt.date <= p_to)].copy()
-        if not prev.empty and prev["金額"].sum() > 0: delta = f"{(tot - prev['金額'].sum()) / prev['金額'].sum() * 100:+.1f}%（前の{days}日比）"
     k1, k2, k3, k4 = st.columns(4)
-    k1.metric("💴 総金額", f"{tot:,.0f} 円", delta=delta, delta_color="inverse")
-    k2.metric("1日あたり", f"{tot / days:,.0f} 円")
-    k3.metric("使用した品目", f"{cur['品目'].nunique()} 品目")
+    k1.metric("💴 使用金額", f"{use_amt_tot:,.0f} 円")
+    k2.metric("🛒 購入金額", f"{buy_amt_tot:,.0f} 円")
+    k3.metric("購入 − 使用", f"{buy_amt_tot - use_amt_tot:+,.0f} 円", help="＋は買った方が多い（在庫が増える）、−は使った方が多い（在庫が減る）")
     k4.metric("単価未設定", f"{len(missing)} 品目")
     if missing:
         st.warning("単価が未設定の品目は、金額に含まれていません：" + "、".join(missing[:12]) + ("…" if len(missing) > 12 else "")
                    + "　→「⚙️ マスタ設定 → 📇 発注先」または「📝 発注管理」で単価を入れると反映されます。")
 
-    t_tr, t_cmp, t_rec = st.tabs(["📅 推移（日・週・月）", "🆚 比較・統計", "🧾 記録（日別の数量と金額）"])
+    view = st.radio("表示", ["📅 推移", "🔀 品目別・月別", "🆚 比較・統計", "🧾 記録"], horizontal=True, key="cost_view", label_visibility="collapsed")
 
-    with t_tr:
+    if view == "📅 推移":
         card_start()
         a1, a2 = st.columns(2)
         metric = a1.radio("見る項目", ["💴 金額", "📦 数量"], horizontal=True, key="cost_metric")
-        stack = a2.radio("内訳", ["品目別", "区分別", "合計のみ"], horizontal=True, key="cost_stack")
-        use_amt = metric.startswith("💴")
-        ycol = "金額" if use_amt else "数量"
-        if not use_amt and cur["単位"].nunique() > 1:
-            st.info("数量は「資材（個）」と「粉・原料（kg）」で単位が違います。上の「対象」を選ぶと数量で見られます。")
+        show = a2.radio("表示", ["使用と購入を並べる", "使用のみ", "購入のみ"], horizontal=True, key="cost_show")
+        use_amt = metric.startswith("💴"); ycol = "金額" if use_amt else "数量"
+        work = cur if show.startswith("使用と") else cur[cur["種別"] == ("使用" if show.startswith("使用のみ") else "購入")]
+        if not use_amt and work["単位"].nunique() > 1:
+            st.info("数量は品目によって単位（kg／個）が違います。「区分」または「品目」を絞ると数量で見られます。")
         else:
-            work = cur.copy()
-            if stack == "品目別":
-                top = work.groupby("品目")[ycol].sum().sort_values(ascending=False).head(12).index
-                work["内訳"] = work["品目"].where(work["品目"].isin(top), "その他")
-            elif stack == "区分別": work["内訳"] = work["区分"]
-            else: work["内訳"] = "合計"
-            g = work.groupby(["期間", "内訳"])[ycol].sum().reset_index().sort_values("期間")
-            fig = px.bar(g, x="期間", y=ycol, color="内訳" if stack != "合計のみ" else None, barmode="stack", title=f"{gran}別 {'金額(円)' if use_amt else '数量'}")
-            fig.update_xaxes(type="category"); fig.update_layout(plot_bgcolor="#ffffff", yaxis_title="円" if use_amt else (cur["単位"].iloc[0]))
-            if stack == "合計のみ": fig.update_traces(marker_color="#0f766e")
+            g = work.groupby(["期間", "種別"])[ycol].sum().reset_index().sort_values("期間")
+            fig = px.bar(g, x="期間", y=ycol, color="種別", barmode="group", color_discrete_map={"使用": "#0f766e", "購入": "#f59e0b"}, title=f"{gran}別 {'金額(円)' if use_amt else '数量'}")
+            fig.update_xaxes(type="category"); fig.update_layout(plot_bgcolor="#ffffff", yaxis_title="円" if use_amt else work["単位"].iloc[0])
             st.plotly_chart(fig, use_container_width=True)
-            pv = work.pivot_table(index="期間", columns="品目", values=ycol, aggfunc="sum", fill_value=0)
-            pv["合計"] = pv.sum(axis=1)
+            pv = g.pivot_table(index="期間", columns="種別", values=ycol, aggfunc="sum", fill_value=0)
+            for c in ("使用", "購入"):
+                if c not in pv.columns: pv[c] = 0.0
+            pv = pv[["使用", "購入"]]; pv["購入 − 使用"] = pv["購入"] - pv["使用"]
             pv = pv.sort_index().reset_index()
             fmt = (lambda x: f"{x:,.0f}") if use_amt else (lambda x: fmt_kg(round(x, 2)))
             st.dataframe(pv.assign(**{c: pv[c].map(fmt) for c in pv.columns if c != "期間"}), use_container_width=True, hide_index=True)
-            download_buttons({f"{gran}別_{'金額' if use_amt else '数量'}": pv}, f"使用量と金額_{gran}別_{today_jst()}", "cost_tr_dl")
+            download_buttons({f"{gran}別": pv}, f"使用と購入_{gran}別_{today_jst()}", "cost_tr_dl")
         card_end()
 
-    with t_cmp:
+    elif view == "🔀 品目別・月別":
         card_start()
-        mode = st.radio("比較のしかた", ["前の同じ長さの期間と比べる", "月ごとに並べる（直近6か月）"], horizontal=True, key="cost_cmp")
-        if mode.startswith("前"):
-            if prev is None:
-                st.info("「全期間」では比較できません。期間を選んでください。")
-            else:
-                gc = cur.groupby("品目").agg(今期_数量=("数量", "sum"), 今期_金額=("金額", "sum"), 単位=("単位", "first")).reset_index()
-                gp = prev.groupby("品目").agg(前期_数量=("数量", "sum"), 前期_金額=("金額", "sum")).reset_index()
-                m = gc.merge(gp, on="品目", how="outer").fillna({"今期_数量": 0, "今期_金額": 0, "前期_数量": 0, "前期_金額": 0, "単位": ""})
-                m["数量増減%"] = [round((a - b) / b * 100, 1) if b else None for a, b in zip(m["今期_数量"], m["前期_数量"])]
-                m["金額増減"] = m["今期_金額"] - m["前期_金額"]
-                m["金額増減%"] = [round((a - b) / b * 100, 1) if b else None for a, b in zip(m["今期_金額"], m["前期_金額"])]
-                m = m.sort_values("今期_金額", ascending=False)
-                st.caption(f"今期：{d_from}〜{d_to} ／ 前期：{d_from - timedelta(days=days)}〜{d_from - timedelta(days=1)}")
-                top = m.head(15)
-                figc = px.bar(top.melt(id_vars="品目", value_vars=["今期_金額", "前期_金額"], var_name="期間", value_name="金額"), x="品目", y="金額", color="期間", barmode="group", title="品目別 金額（今期 vs 前期）")
-                figc.update_layout(plot_bgcolor="#ffffff"); st.plotly_chart(figc, use_container_width=True)
-                shown = m[["品目", "単位", "今期_数量", "前期_数量", "数量増減%", "今期_金額", "前期_金額", "金額増減", "金額増減%"]]
-                st.dataframe(fmt_df_numeric(shown, ["今期_数量", "前期_数量", "今期_金額", "前期_金額", "金額増減"]), use_container_width=True, hide_index=True)
-                download_buttons({"前期比較": shown}, f"前期比較_{today_jst()}", "cost_cmp_dl")
-        else:
-            mm = base0.copy(); mm["月"] = mm["日付_dt"].dt.strftime("%Y-%m")
-            months = sorted(mm["月"].unique())[-6:]
-            mm = mm[mm["月"].isin(months)]
-            pvm = mm.pivot_table(index="品目", columns="月", values="金額", aggfunc="sum", fill_value=0)
-            pvm["合計"] = pvm.sum(axis=1); pvm = pvm.sort_values("合計", ascending=False).reset_index()
-            figm = px.bar(mm.groupby(["月", "区分"])["金額"].sum().reset_index(), x="月", y="金額", color="区分", barmode="stack", title="月別 金額（区分別）")
-            figm.update_xaxes(type="category"); figm.update_layout(plot_bgcolor="#ffffff"); st.plotly_chart(figm, use_container_width=True)
-            st.dataframe(pvm.assign(**{c: pvm[c].map(lambda x: f"{x:,.0f}") for c in pvm.columns if c != "品目"}), use_container_width=True, hide_index=True)
-            download_buttons({"月別比較": pvm}, f"月別比較_{today_jst()}", "cost_cmp2_dl")
-
+        sec_title("品目別：使用と購入")
+        keys = ["区分", "品目", "単位"]
+        m = _sum_by(cur, "使用", keys).join(_sum_by(cur, "購入", keys), how="outer").fillna(0).reset_index()
+        m["購入−使用（量）"] = m["購入量"] - m["使用量"]; m["購入−使用（金額）"] = m["購入金額"] - m["使用金額"]
+        m = m.sort_values("購入金額", ascending=False)
+        top = m.sort_values("購入金額", ascending=False).head(15)
+        figi = px.bar(top.melt(id_vars="品目", value_vars=["使用金額", "購入金額"], var_name="種別", value_name="金額"), x="品目", y="金額", color="種別", barmode="group",
+                      color_discrete_map={"使用金額": "#0f766e", "購入金額": "#f59e0b"}, title="品目別 金額（使用 vs 購入）")
+        figi.update_layout(plot_bgcolor="#ffffff"); st.plotly_chart(figi, use_container_width=True)
+        st.dataframe(fmt_df_numeric(m, ["使用量", "購入量", "購入−使用（量）", "使用金額", "購入金額", "購入−使用（金額）"]), use_container_width=True, hide_index=True)
+        download_buttons({"品目別": m}, f"品目別_使用と購入_{today_jst()}", "cost_item_dl")
         st.markdown("---")
-        sec_title(f"📈 統計（{gran}ごとの使用量のばらつき）")
+        sec_title("月別：どの月にどれだけ使って、どれだけ買ったか")
+        pick = st.selectbox("品目を選ぶ", sorted(cur["品目"].unique()), key="cost_item_pick")
+        one = cur[cur["品目"] == pick].copy(); one["月"] = one["日付_dt"].dt.strftime("%Y-%m")
+        pvm = one.pivot_table(index="月", columns="種別", values=["数量", "金額"], aggfunc="sum", fill_value=0)
+        pvm.columns = [f"{b}{'量' if a == '数量' else '金額'}" for a, b in pvm.columns]
+        for c in ("使用量", "購入量", "使用金額", "購入金額"):
+            if c not in pvm.columns: pvm[c] = 0.0
+        pvm = pvm[["使用量", "購入量", "使用金額", "購入金額"]]; pvm["購入−使用（量）"] = pvm["購入量"] - pvm["使用量"]
+        pvm = pvm.sort_index().reset_index()
+        unit = one["単位"].iloc[0]
+        figm = px.bar(pvm.melt(id_vars="月", value_vars=["使用量", "購入量"], var_name="種別", value_name=f"数量({unit})"), x="月", y=f"数量({unit})", color="種別", barmode="group",
+                      color_discrete_map={"使用量": "#0f766e", "購入量": "#f59e0b"}, title=f"{pick}：月別の使用量と購入量")
+        figm.update_xaxes(type="category"); figm.update_layout(plot_bgcolor="#ffffff"); st.plotly_chart(figm, use_container_width=True)
+        st.dataframe(fmt_df_numeric(pvm, ["使用量", "購入量", "使用金額", "購入金額", "購入−使用（量）"]), use_container_width=True, hide_index=True)
+        card_end()
+
+    elif view == "🆚 比較・統計":
+        card_start()
+        sec_title("前の同じ長さの期間との比較")
+        if prev is None: st.info("「全期間」では比較できません。期間を選んでください。")
+        else:
+            st.caption(f"今期：{d_from}〜{d_to} ／ 前期：{d_from - timedelta(days=days)}〜{d_from - timedelta(days=1)}")
+            def _agg(df, kind): return df[df["種別"] == kind].groupby("品目")["金額"].sum()
+            cmp_ = pd.DataFrame({"今期 使用金額": _agg(cur, "使用"), "前期 使用金額": _agg(prev, "使用"), "今期 購入金額": _agg(cur, "購入"), "前期 購入金額": _agg(prev, "購入")}).fillna(0).reset_index().rename(columns={"index": "品目"})
+            cmp_["使用 増減%"] = [round((a - b) / b * 100, 1) if b else None for a, b in zip(cmp_["今期 使用金額"], cmp_["前期 使用金額"])]
+            cmp_["購入 増減%"] = [round((a - b) / b * 100, 1) if b else None for a, b in zip(cmp_["今期 購入金額"], cmp_["前期 購入金額"])]
+            cmp_ = cmp_.sort_values("今期 購入金額", ascending=False)
+            st.dataframe(fmt_df_numeric(cmp_, ["今期 使用金額", "前期 使用金額", "今期 購入金額", "前期 購入金額"]), use_container_width=True, hide_index=True)
+            download_buttons({"前期比較": cmp_}, f"前期比較_{today_jst()}", "cost_cmp_dl")
+        st.markdown("---")
+        sec_title(f"統計（{gran}ごとの使用量のばらつき）")
         idx = _period_index(d_from, d_to, gran)
         srows = []
-        for item, g in cur.groupby("品目"):
+        for item, g in cur[cur["種別"] == "使用"].groupby("品目"):
             sq = g.groupby("期間")["数量"].sum().reindex(idx, fill_value=0)
             sm = g.groupby("期間")["金額"].sum().reindex(idx, fill_value=0)
-            srows.append({"品目": item, "区分": g["区分"].iloc[0], "単位": g["単位"].iloc[0], f"{gran}の数": len(idx), "使用した期間": int((sq > 0).sum()),
-                          "平均数量": round(sq.mean(), 2), "最大": round(sq.max(), 2), "最小": round(sq.min(), 2), "標準偏差": round(sq.std(ddof=0), 2),
-                          "平均金額": round(sm.mean()), "最大金額": round(sm.max()), "合計金額": round(sm.sum())})
-        sdf = pd.DataFrame(srows).sort_values("合計金額", ascending=False)
-        st.dataframe(fmt_df_numeric(sdf, ["平均数量", "最大", "最小", "標準偏差", "平均金額", "最大金額", "合計金額"]), use_container_width=True, hide_index=True)
-        download_buttons({"統計": sdf}, f"使用量統計_{gran}_{today_jst()}", "cost_stat_dl")
-
+            srows.append({"品目": item, "区分": g["区分"].iloc[0], "単位": g["単位"].iloc[0], f"{gran}の数": len(idx), "使用した期間": int((sq > 0).sum()), "平均": round(sq.mean(), 2),
+                          "最大": round(sq.max(), 2), "最小": round(sq.min(), 2), "標準偏差": round(sq.std(ddof=0), 2), "平均金額": round(sm.mean()), "合計金額": round(sm.sum())})
+        if srows:
+            sdf = pd.DataFrame(srows).sort_values("合計金額", ascending=False)
+            st.dataframe(fmt_df_numeric(sdf, ["平均", "最大", "最小", "標準偏差", "平均金額", "合計金額"]), use_container_width=True, hide_index=True)
+            download_buttons({"統計": sdf}, f"使用量統計_{gran}_{today_jst()}", "cost_stat_dl")
+        else: st.caption("使用実績がありません。")
         st.markdown("---")
-        sec_title("🔍 検証：発注金額と使用金額（月別）")
-        st.caption("発注した金額と、使った分の金額を月ごとに並べます。大きく食い違う月は、入荷・使用の記録や単価の入力を確認してください。")
-        po = []
-        names_in_scope = set(base0["品目"].unique())
+        sec_title("検証：発注・購入（入荷）・使用の金額（月別）")
+        hint("発注した金額・実際に入荷した金額・使った金額を月ごとに並べます。大きく食い違う月は、記録や単価の入力を確認してください。")
+        names_in_scope = set(base0["品目"].unique()); po = []
         for o in parse_purchase_orders(order_points):
             if o.get("ステータス") == "取消" or o.get("原料名") not in names_in_scope: continue
             d = parse_any_date(o.get("発注日"))
             amt = to_float(o.get("金額")) or (to_float(o.get("単価")) * to_float(o.get("個数")))
             if d and amt > 0 and d_from <= d <= d_to: po.append({"月": d.strftime("%Y-%m"), "発注金額": amt})
-        used = cur.assign(月=cur["日付_dt"].dt.strftime("%Y-%m")).groupby("月")["金額"].sum().rename("使用金額")
-        ordd = pd.DataFrame(po, columns=["月", "発注金額"]).groupby("月")["発注金額"].sum() if po else pd.Series(dtype=float, name="発注金額")
-        vf = pd.concat([ordd, used], axis=1).fillna(0).reset_index().rename(columns={"index": "月"})
-        if vf.empty: st.caption("対象期間に発注金額の入力がありません。")
-        else:
-            vf["差（発注−使用）"] = vf["発注金額"] - vf["使用金額"]
-            st.dataframe(fmt_df_numeric(vf, ["発注金額", "使用金額", "差（発注−使用）"]), use_container_width=True, hide_index=True)
+        mm = cur.assign(月=cur["日付_dt"].dt.strftime("%Y-%m"))
+        ser = [pd.DataFrame(po, columns=["月", "発注金額"]).groupby("月")["発注金額"].sum() if po else pd.Series(dtype=float, name="発注金額"),
+               mm[mm["種別"] == "購入"].groupby("月")["金額"].sum().rename("購入(入荷)金額"), mm[mm["種別"] == "使用"].groupby("月")["金額"].sum().rename("使用金額")]
+        vf = pd.concat(ser, axis=1).fillna(0).reset_index().rename(columns={"index": "月"})
+        if vf.empty: st.caption("対象期間のデータがありません。")
+        else: st.dataframe(fmt_df_numeric(vf, ["発注金額", "購入(入荷)金額", "使用金額"]), use_container_width=True, hide_index=True)
         card_end()
 
-    with t_rec:
+    else:
         card_start()
-        only_missing = st.checkbox("単価が未設定の記録だけ表示", key="cost_only_missing")
-        rec = cur[["日付", "区分", "品目", "数量", "単位", "単価(円/単位)", "金額", "単価の根拠"]].copy()
+        c_a, c_b = st.columns(2)
+        k_sel = c_a.radio("種別", ["すべて", "使用", "購入"], horizontal=True, key="cost_rec_kind")
+        only_missing = c_b.checkbox("単価が未設定の記録だけ", key="cost_only_missing")
+        rec = cur[["日付", "種別", "区分", "品目", "数量", "単位", "単価(円/単位)", "金額", "単価の根拠"]].copy()
+        if k_sel != "すべて": rec = rec[rec["種別"] == k_sel]
         if only_missing: rec = rec[rec["金額"].isna()]
-        rec = rec.sort_values(["日付", "区分", "品目"], ascending=[False, True, True])
+        rec = rec.sort_values(["日付", "種別", "品目"], ascending=[False, True, True])
         rec["数量"] = rec["数量"].round(3); rec["単価(円/単位)"] = rec["単価(円/単位)"].round(2); rec["金額"] = rec["金額"].round(0)
         st.caption(f"{len(rec)}件 ／ 金額合計 {rec['金額'].sum():,.0f} 円")
         st.dataframe(fmt_df_numeric(rec.head(500), ["数量", "単価(円/単位)", "金額"]), use_container_width=True, hide_index=True)
-        if len(rec) > 500: st.caption("画面には新しい順に500件を表示。ダウンロードには全件が入ります。")
-        download_buttons({"使用量と金額（日別）": rec}, f"使用量と金額_日別_{today_jst()}", "cost_rec_dl")
+        if len(rec) > 500: hint("画面には新しい順に500件を表示。ダウンロードには全件が入ります。")
+        download_buttons({"使用と購入（日別）": rec}, f"使用と購入_日別_{today_jst()}", "cost_rec_dl")
         card_end()
+
+
+# ── 食品工場の記録帳票（Excel）：入荷（受入）検査記録／仕込（配合）記録 ──────────────────
+def _xl_text_width(v):
+    return sum(2 if ord(ch) > 255 else 1 for ch in str(v if v is not None else ""))
+
+def _xl_common(ws, title, factory, period_text, ncols):
+    """見出し・事業所名・対象期間・承認欄（作成／確認／承認）・印刷設定を作る"""
+    from openpyxl.styles import Font, Alignment, Border, Side
+    from openpyxl.worksheet.properties import PageSetupProperties
+    thin = Side(style="thin", color="000000"); bd = Border(left=thin, right=thin, top=thin, bottom=thin)
+    ap = max(ncols - 2, 6)
+    ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=max(ap - 1, 3))
+    ws.cell(1, 1, title).font = Font(size=16, bold=True)
+    ws.cell(1, 1).alignment = Alignment(horizontal="left", vertical="center")
+    ws.cell(2, 1, f"事業所名：{factory or '　　　　　　　'}　　対象期間：{period_text}　　出力日時：{now_jst().strftime('%Y-%m-%d %H:%M')}").font = Font(size=10)
+    for i, lab in enumerate(["作成", "確認", "承認"]):
+        c = ap + i
+        ws.cell(1, c, lab).font = Font(bold=True, size=10)
+        ws.cell(1, c).alignment = Alignment(horizontal="center")
+        ws.merge_cells(start_row=2, start_column=c, end_row=3, end_column=c)
+        for r in (1, 2, 3): ws.cell(r, c).border = bd
+    ws.row_dimensions[1].height = 26
+    ws.page_setup.orientation = "landscape"; ws.page_setup.paperSize = ws.PAPERSIZE_A4
+    ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0
+    ws.sheet_properties.pageSetUpPr = PageSetupProperties(fitToPage=True)
+    ws.page_margins.left = ws.page_margins.right = 0.4; ws.page_margins.top = 0.6; ws.page_margins.bottom = 0.6
+    ws.oddFooter.center.text = "&P / &N ページ"; ws.oddFooter.right.text = "&D"
+    return bd
+
+def _xl_widths(ws, header_rows, last_row, ncols, minw=6, maxw=30):
+    from openpyxl.utils import get_column_letter
+    for c in range(1, ncols + 1):
+        w = max((_xl_text_width(ws.cell(r, c).value) for r in range(min(header_rows), last_row + 1) if not isinstance(ws.cell(r, c).value, str) or len(str(ws.cell(r, c).value)) < 60), default=minw)
+        ws.column_dimensions[get_column_letter(c)].width = max(minw, min(maxw, w + 2))
+
+def _num_or_text(v):
+    s_ = str(v if v is not None else "").strip()
+    if s_ == "": return None
+    try: return float(s_.replace(",", "")) if re.fullmatch(r"-?[\d,]*\.?\d+", s_) else s_
+    except Exception: return s_
+
+def build_arrival_record_xlsx(rows, period_text, factory=""):
+    """入荷（受入）検査記録：1行=1入荷。見出し・承認欄・罫線・A4横印刷つき"""
+    import io
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, Alignment, PatternFill
+    cols = ["入荷日", "入荷No", "原料種別", "グレード", "メーカー", "ロットNo", "袋数", "1袋重量(kg)", "総量(kg)", "賞味期限", "搬入温度", "外観", "臭い", "包装", "色調", "異物", "水分", "品名・規格確認", "検査判定", "異常内容", "担当者", "📎書類", "備考"]
+    head = {"原料種別": "原料名", "📎書類": "添付書類", "検査判定": "判定"}
+    wb = Workbook(); ws = wb.active; ws.title = "入荷（受入）検査記録"
+    ncols = len(cols) + 1
+    bd = _xl_common(ws, "入荷（受入）検査記録", factory, period_text, ncols)
+    HR = 5
+    fill = PatternFill("solid", fgColor="D9D9D9")
+    for i, c in enumerate(cols + ["確認印"], 1):
+        cell = ws.cell(HR, i, head.get(c, c)); cell.font = Font(bold=True); cell.fill = fill; cell.border = bd
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+    for r_i, r in enumerate(rows, HR + 1):
+        for i, c in enumerate(cols, 1):
+            v = r.get(c, "")
+            if c == "検査判定": v = str(v).replace("⚠️ ", "").replace("✅ ", "")
+            if c == "📎書類": v = "" if str(v) in ("─", "") else str(v).replace("📎 ", "")
+            cell = ws.cell(r_i, i, _num_or_text(v) if c in ("袋数", "1袋重量(kg)", "総量(kg)") else (str(v) if v is not None else ""))
+            cell.border = bd; cell.alignment = Alignment(horizontal="left" if c in ("備考", "異常内容") else "center", vertical="center", wrap_text=True)
+            if c == "検査判定" and "異常" in str(v): cell.fill = PatternFill("solid", fgColor="F8CBAD"); cell.font = Font(bold=True, color="9C0006")
+        ws.cell(r_i, ncols).border = bd
+    last = HR + max(len(rows), 1)
+    ws.freeze_panes = ws.cell(HR + 1, 3); ws.print_title_rows = f"{HR}:{HR}"
+    _xl_widths(ws, [HR], last, ncols)
+    ws.cell(last + 2, 1, f"件数：{len(rows)} 件").font = Font(size=10)
+    bio = io.BytesIO(); wb.save(bio); return bio.getvalue()
+
+def build_brewing_record_xlsx(records, period_text, factory="", corrections=None):
+    """仕込（配合）記録：1行=1仕込。原料ごとに「投入量／配合比／ロット」の列。修正があれば「修正履歴」シートも付ける"""
+    import io
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, Alignment, PatternFill
+    recs = list(records)
+    per, order = [], []
+    for b in recs:
+        merged = {}
+        for r in brew_ingredient_ratio_rows(b):
+            m = merged.setdefault(r["原料名"], {"kg": 0.0, "ratio": 0.0, "lot": [], "has_ratio": False})
+            m["kg"] += r["kg"]
+            if r["ratio"] is not None: m["ratio"] += r["ratio"]; m["has_ratio"] = True
+            lot = "" if r["lot_raw"] in ("─", "") else r["lot_raw"]
+            if lot and lot not in m["lot"]: m["lot"].append(lot)
+        per.append(merged)
+        for n in merged:
+            if n not in order: order.append(n)
+    freq = {n: sum(1 for m in per if n in m and m[n]["kg"] > 0) for n in order}
+    order = sorted(order, key=lambda n: (_ing_prio(n)[0], -freq[n], n))
+    fixed_l = ["仕込日", "仕込No", "品名", "仕込量(kg)", "石灰水(L)"]; fixed_r = ["担当者", "修正", "備考"]
+    ncols = len(fixed_l) + 3 * len(order) + len(fixed_r) + 1
+    wb = Workbook(); ws = wb.active; ws.title = "仕込（配合）記録"
+    bd = _xl_common(ws, "仕込（配合）記録", factory, period_text, ncols)
+    H1, H2 = 5, 6
+    fill = PatternFill("solid", fgColor="D9D9D9"); fill2 = PatternFill("solid", fgColor="EDEDED")
+    def hcell(r, c, v, f=fill):
+        cell = ws.cell(r, c, v); cell.font = Font(bold=True); cell.fill = f; cell.border = bd
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True); return cell
+    c = 1
+    for lab in fixed_l:
+        hcell(H1, c, lab); hcell(H2, c, None); ws.merge_cells(start_row=H1, start_column=c, end_row=H2, end_column=c); c += 1
+    ing_start = c
+    for n in order:
+        hcell(H1, c, n); hcell(H1, c + 1, None); hcell(H1, c + 2, None); ws.merge_cells(start_row=H1, start_column=c, end_row=H1, end_column=c + 2)
+        hcell(H2, c, "投入量(kg)", fill2); hcell(H2, c + 1, "配合比(%)", fill2); hcell(H2, c + 2, "ロットNo", fill2); c += 3
+    for lab in fixed_r + ["確認印"]:
+        hcell(H1, c, lab); hcell(H2, c, None); ws.merge_cells(start_row=H1, start_column=c, end_row=H2, end_column=c); c += 1
+    for r_i, (b, m) in enumerate(zip(recs, per), H2 + 1):
+        no = str(b.get("仕込No", ""))
+        vals = [str(b.get("仕込日", "")), no, str(b.get("品名", "")), int(round(to_float(b.get("仕込量(kg)")))), int(round(to_float(b.get("石灰水(L)"))))]
+        for i, v in enumerate(vals, 1):
+            cell = ws.cell(r_i, i, v); cell.border = bd; cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        c = ing_start
+        for n in order:
+            x = m.get(n)
+            for j, v in enumerate([round(x["kg"], 3) if x and x["kg"] > 0 else None, round(x["ratio"], 2) if x and x["has_ratio"] and x["kg"] > 0 else None, " / ".join(x["lot"]) if x else ""]):
+                cell = ws.cell(r_i, c + j, v); cell.border = bd; cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+                if j == 0: cell.number_format = "0.##"
+                if j == 1: cell.number_format = "0.00"
+            c += 3
+        n_cor = corr_count_by_no.get(no, 0)
+        for j, v in enumerate([str(b.get("メーカー", "")), (f"修正{n_cor}回" if n_cor else ""), str(b.get("備考", "") or ""), ""]):
+            cell = ws.cell(r_i, c + j, v); cell.border = bd; cell.alignment = Alignment(horizontal="left" if j == 2 else "center", vertical="center", wrap_text=True)
+    last = H2 + max(len(recs), 1)
+    ws.freeze_panes = ws.cell(H2 + 1, 4); ws.print_title_rows = f"{H1}:{H2}"
+    _xl_widths(ws, [H1, H2], last, ncols)
+    ws.cell(last + 2, 1, f"件数：{len(recs)} 件　※ 配合比(%)は仕込量に対する比率（石灰は石灰水量に対する比率）").font = Font(size=10)
+    nos = {str(b.get("仕込No", "")) for b in recs}
+    cl = [x for x in (corrections or []) if str(x.get("仕込No", "")) in nos]
+    if cl:
+        w2 = wb.create_sheet("修正履歴")
+        bd2 = _xl_common(w2, "仕込（配合）記録 修正履歴", factory, period_text, 8)
+        heads = ["修正日時", "仕込No", "種別", "変更内容", "理由", "修正者"]
+        for i, h in enumerate(heads, 1):
+            cell = w2.cell(5, i, h); cell.font = Font(bold=True); cell.fill = fill; cell.border = bd2; cell.alignment = Alignment(horizontal="center", vertical="center")
+        for r_i, x in enumerate(cl, 6):
+            for i, v in enumerate([str(x.get("修正日時", "")).replace("T", " "), x.get("仕込No", ""), x.get("種別", ""), " ／ ".join(x.get("変更内容", []) or []), x.get("理由", ""), x.get("修正者", "")], 1):
+                cell = w2.cell(r_i, i, v); cell.border = bd2; cell.alignment = Alignment(horizontal="left" if i in (4, 5) else "center", vertical="center", wrap_text=True)
+        for col, w in zip("ABCDEF", [18, 10, 8, 60, 30, 12]): w2.column_dimensions[col].width = w
+        w2.print_title_rows = "5:5"
+    bio = io.BytesIO(); wb.save(bio); return bio.getvalue()
+
+def period_text(s, e):
+    return "全期間" if s is None else (f"{s}" if (e is None or s == e) else f"{s}〜{e}")
+
+def render_record_export(kind, rows, period_text, key, label="📥 記録帳票（Excel）", pack_note=""):
+    """記録帳票のダウンロード。事業所名を入れると見出しに入る"""
+    if not rows:
+        st.caption("出力する記録がありません。"); return
+    with st.popover(label, use_container_width=True):
+        fac = st.text_input("事業所名（帳票の見出しに入ります・任意）", key="rec_factory")
+        if kind == "arr":
+            data = build_arrival_record_xlsx(rows, period_text, fac); name = f"入荷検査記録_{today_jst()}.xlsx"
+        else:
+            data = build_brewing_record_xlsx(rows, period_text, fac, brew_corrections); name = f"仕込配合記録_{today_jst()}.xlsx"
+        st.caption(f"{len(rows)}件を、見出し・承認欄（作成／確認／承認）・罫線つきのA4横印刷用で出力します。" + pack_note)
+        st.download_button("⬇️ Excelをダウンロード", data, file_name=name, mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", key=f"{key}_xl", type="primary", use_container_width=True)
 
 
 # ── 粉の突合・リセット（理論在庫と現場の実在庫のズレを直す） ───────────────
@@ -1979,7 +2342,7 @@ def render_flour_reconcile():
         cfg[c] = st.column_config.NumberColumn(c, format="%.3f", disabled=True)
     cfg["現場の実在庫(袋)"] = st.column_config.NumberColumn("現場の実在庫(袋)【入力】", format="%.3f", min_value=0.0, step=0.1)
     cfg["🔄 計算値を0にリセット"] = st.column_config.CheckboxColumn("🔄 現場も0（リセット）", help="計算上マイナスで現場も無い場合などにチェック")
-    st.caption("💡 「現場の実在庫(袋)」に実際の袋数（端数は小数）を入力。計算上マイナスのロットを0に戻すときは右端にチェック。")
+    hint("💡 「現場の実在庫(袋)」に実際の袋数（端数は小数）を入力。計算上マイナスのロットを0に戻すときは右端にチェック。")
     edited = st.data_editor(df, use_container_width=True, hide_index=True, num_rows="fixed", column_config=cfg, key=f"recon_ed_{f_mat}_{kw}_{show_zero}")
 
     dk = "recon_pending"
@@ -2019,7 +2382,7 @@ def render_flour_reconcile():
     neg = negative_stock_lots()
     if neg:
         with st.expander(f"❓ 計算上マイナスのロットを一括で0に戻す（{len(neg)}件）"):
-            st.caption("入荷登録漏れ・ロット誤入力などで、使用量が入荷量を上回っているロットです。現場にも無い（使い切った）場合に使います。")
+            hint("入荷登録漏れ・ロット誤入力などで、使用量が入荷量を上回っているロットです。現場にも無い（使い切った）場合に使います。")
             for v in neg:
                 st.write(f"・{v['原料種別']} ／ {v['ロットNo']}：計算 {fmt_kg(round(v['理論残(袋)'], 2))}袋 → 0袋")
             nop = render_operator_selector("recon_neg_op")
@@ -2049,7 +2412,7 @@ def render_negative_panel():
     if neg:
         alert_box("❓ 入荷量より使用量が多いロットがあります（入荷登録漏れ・ロット誤入力・テスト運用データの疑い）：<br>" +
                   "<br>".join(f"・{v['原料種別']} / {v['ロットNo']}（入荷{fmt_kg(v['入荷袋数'])}袋 ＜ 使用{fmt_kg(round(v['使用袋数'], 2))}袋）" for v in neg), "warn")
-        st.caption("現場の実数と合わないときは、0にリセット（履歴に残ります）するか、警告を表示しないようにできます。")
+        hint("現場の実数と合わないときは、0にリセット（履歴に残ります）するか、警告を表示しないようにできます。")
         op = render_operator_selector("neg_panel_op")
         c1, c2 = st.columns(2)
         if c1.button("🧹 すべて0にリセット（調整として記録）", key="neg_panel_reset", use_container_width=True):
@@ -2175,7 +2538,7 @@ def recipes_from_brewing(records, recipes, n_recent=5):
 
 def render_backup_restore():
     st.markdown("### 📥 1. バックアップ（定期的に保存しておくと安心です）")
-    st.caption("配合マスタ・製造記録・入荷・在庫調整・各種マスタをまとめて保存します。JSONは「復旧」に使えます。Excelは中身の確認用です。")
+    hint("配合マスタ・製造記録・入荷・在庫調整・各種マスタをまとめて保存します。JSONは「復旧」に使えます。Excelは中身の確認用です。")
     b1, b2 = st.columns(2)
     stamp = now_jst().strftime("%Y%m%d_%H%M")
     b1.download_button("💾 全データ（JSON・復旧用）", json.dumps(_full_backup_dict(), ensure_ascii=False, default=str).encode("utf-8"),
@@ -2193,12 +2556,12 @@ def render_backup_restore():
         st.warning(f"配合マスタ {len(recipes_raw)}件のうち、**原料・配合比が空の配合が {n_empty}件**あります。下の方法で補えます。")
     else:
         st.success(f"配合マスタ {len(recipes_raw)}件（すべて配合あり）")
-    st.caption("まず「3. Googleの版の履歴」で元に戻せるか確認するのが最も正確です。難しい場合に、下の方法を使ってください。")
+    hint("まず「3. Googleの版の履歴」で元に戻せるか確認するのが最も正確です。難しい場合に、下の方法を使ってください。")
     src = st.radio("復旧元", ["🧾 製造記録から推定（おすすめ）", "📤 バックアップファイル（JSON / Excel）", "🕒 配合履歴から再構成"], key="rst_src")
     cand = []
     if src.startswith("🧾"):
         cand = recipes_from_brewing(brewing, recipes_raw)
-        if cand: st.caption("直近5回の製造記録から、各原料の「投入量÷仕込量」の中央値で配合比を推定しました。夏場の石灰増量や微調整が混ざるため、**必ず内容を確認して直してください**（石灰は石灰水量に対する比率。水は不要なら行から削除）。")
+        if cand: hint("直近5回の製造記録から、各原料の「投入量÷仕込量」の中央値で配合比を推定しました。夏場の石灰増量や微調整が混ざるため、**必ず内容を確認して直してください**（石灰は石灰水量に対する比率。水は不要なら行から削除）。")
         else: st.warning("推定できる製造記録がありません。")
     elif src.startswith("📤"):
         up = st.file_uploader("バックアップファイル", type=["json", "xlsx"], key="rst_file")
@@ -2264,7 +2627,7 @@ def render_backup_restore():
             "5. 一部のシートだけ戻したいときは、その版で該当シート（配合マスタなど）を全選択してコピーし、現在のシートに貼り付け\n\n"
             "※ 復元する前に、現在の状態を「コピーを作成」で控えておくと安全です。")
     with st.expander("⚙️ 詳細設定"):
-        st.caption("通常はオフのままにしてください。保存でデータが半分未満になる（または全件消える）操作は、誤操作防止のため自動で止めています。意図した操作のときだけ一時的にオンにします。")
+        hint("通常はオフのままにしてください。保存でデータが半分未満になる（または全件消える）操作は、誤操作防止のため自動で止めています。意図した操作のときだけ一時的にオンにします。")
         st.checkbox("大量削除・全件削除の保存を許可する", key="_allow_shrink_write")
 
 
@@ -2396,7 +2759,7 @@ def render_flour_analysis():
 
     with t_lot:
         card_start()
-        st.caption("※ 消費は選択期間内、入荷・現在庫は全期間の値です。")
+        hint("※ 消費は選択期間内、入荷・現在庫は全期間の値です。")
         gl = u.groupby(["原料名", "ロットNo", "メーカー", "グレード"]).agg(期間内消費kg=("投入量(kg)", "sum"), 期間内消費袋=("袋換算", "sum"), 仕込回数=("仕込No", "nunique"),
                                                                     初回使用=("仕込日", "min"), 最終使用=("仕込日", "max")).reset_index()
         lots_info = _lot_groups()
@@ -2412,7 +2775,7 @@ def render_flour_analysis():
 
     with t_diff:
         card_start()
-        st.caption("棚卸・突合で入力した調整（＝計算上の在庫と現場の差）です。＋は「現場の方が多かった」、−は「現場の方が少なかった（ロス等）」。")
+        hint("棚卸・突合で入力した調整（＝計算上の在庫と現場の差）です。＋は「現場の方が多かった」、−は「現場の方が少なかった（ロス等）」。")
         rows_a = []
         for a in adjustments:
             v = inventory_data.get(str(a.get("入荷No", "")).strip())
@@ -2452,7 +2815,7 @@ def render_flour_analysis():
 
     with t_unit:
         card_start()
-        st.caption("仕込100kgあたり、何kgの粉を使ったか（原単位）。製品ごとの使いすぎ・ばらつきの確認に使えます。")
+        hint("仕込100kgあたり、何kgの粉を使ったか（原単位）。製品ごとの使いすぎ・ばらつきの確認に使えます。")
         bt = ensure_cols(pd.DataFrame(brewing), ["仕込日", "仕込No", "品名", "仕込量(kg)"])
         bt = bt[in_period(bt["仕込日"], s_d, e_d)].copy()
         if sel["品名"]: bt = bt[bt["品名"].isin(sel["品名"])]
@@ -2494,7 +2857,7 @@ def render_flour_analysis():
               "月別×原料": mon}
         download_buttons(xl, f"粉消費量_{d_from}_{d_to}", "cons_det_dl")
         st.dataframe(fmt_df_numeric(det.head(300), ["投入量(kg)", "袋換算"]), use_container_width=True, hide_index=True)
-        if len(det) > 300: st.caption("画面には直近300行を表示。Excel/CSVには全件が入ります。")
+        if len(det) > 300: hint("画面には直近300行を表示。Excel/CSVには全件が入ります。")
         card_end()
 
 
@@ -2508,9 +2871,9 @@ def _goto(p):
     st.session_state["page"] = p
 
 with st.sidebar:
-    st.markdown('<div style="font-size:1.6rem; font-weight:900; margin-bottom:1.5rem; color:#0f172a;">🏭 製造ERP</div>', unsafe_allow_html=True)
+    st.markdown('<div style="font-size:1.3rem; font-weight:900; margin-bottom:0.6rem; color:#0f172a;">🏭 製造ERP</div>', unsafe_allow_html=True)
     page = st.radio("メニュー", PAGES, key="page", label_visibility="collapsed")
-    st.markdown("---")
+    st.checkbox("💡 説明を表示", key="_show_hints")
     _n_low, _n_over, _n_neg = len(low_stock_materials()), len(overdue_orders_list()), len(negative_stock_lots())
     if _n_low or _n_over or _n_neg:
         _lines = []
@@ -2547,8 +2910,12 @@ def _stock_caption(mat, lot, kg):
         st.markdown(f"<div style='color:#15803d; font-weight:700; font-size:0.9rem;'>✅ 残 {fmt_kg(round(skg, 2))}kg → 投入後 {fmt_kg(round(max(after, 0), 2))}kg</div>", unsafe_allow_html=True)
 
 def _ing_row(title, calc_kg, adj_key, mat, lot_key):
-    c_amt, c_lot = st.columns([1, 1])
-    with c_amt: act = render_amount_adjuster(title, calc_kg, adj_key)
+    m_ = re.search(r"配合比\s*([\d.]+)%", title)
+    c_info, c_amt, c_lot = st.columns([0.9, 1.4, 2.2])
+    with c_info:
+        st.markdown(f'<div class="ing-ratio"><div class="ing-ratio-v">{(m_.group(1) + "%") if m_ else "─"}</div><div class="ing-ratio-l">{"配合比" if m_ else title.replace("投入量", "").strip() or "ブレンド"}</div>'
+                    f'<div class="ing-calc">計算 {fmt_kg(round(calc_kg, 2))}kg</div></div>', unsafe_allow_html=True)
+    with c_amt: act = render_amount_adjuster("投入量 (kg)", calc_kg, adj_key)
     with c_lot: lot = render_lot_selector(mat, lot_key)
     _stock_caption(mat, lot, act)
     return act, lot
@@ -2569,15 +2936,9 @@ def next_arrival_no_fresh():
 
 if page == "🏭 製造仕込み":
     page_header("🏭 製造仕込み記録", "投入量は完全自動計算されます。微調整も可能です。保存前に在庫とロットを自動チェックします。")
-    card_start()
-    brew_date = st.date_input("📅 仕込日", value=today_jst())
-    st.markdown("<br>", unsafe_allow_html=True)
-
     p_recipes = {r.get("品名", "未定義"): {"大カテゴリ": r.get("大カテゴリ", "その他"), "中カテゴリ": r.get("中カテゴリ", "その他"), "成分": safe_parse_recipe(r.get("配合JSON"))} for r in recipes_raw if r.get("大カテゴリ") != "調味料"}
     seasoning_recipes_all = [r for r in recipes_raw if r.get("大カテゴリ") == "調味料"]
 
-    sec_title("🏭 ライン・製品選択")
-    step_label("① ラインを選択")
     BASE_BIG_CAT_ORDER = ["プラント", "OKM", "手詰め"]
     dynamic_cats = {v["大カテゴリ"] for v in p_recipes.values() if v.get("大カテゴリ")}
     big_cats = list(BASE_BIG_CAT_ORDER) + sorted(dynamic_cats - set(BASE_BIG_CAT_ORDER))
@@ -2590,13 +2951,11 @@ if page == "🏭 製造仕込み":
     sub_cats = sorted(sub_cats_set, key=lambda c: (SUB_CAT_ORDER.index(c) if c in SUB_CAT_ORDER else len(SUB_CAT_ORDER), c))
     sub_str = None
     if big_cat and len(sub_cats) > 1:
-        step_label("② 種別を選択")
         sub_cat_labels = [f"{sub_cat_icon(c)} {c}" for c in sub_cats]
         sel_sub_label = st.radio("種別", sub_cat_labels, horizontal=True, label_visibility="collapsed")
         sub_str = sub_cats[sub_cat_labels.index(sel_sub_label)]
     elif sub_cats: sub_str = sub_cats[0]
 
-    step_label("③ 製品品番を選択")
     filtered_opts = [k for k, v in p_recipes.items() if v.get("大カテゴリ") == big_cat and v.get("中カテゴリ") == sub_str] if big_cat and sub_str else []
     selected_p = None
     active_recipe = []
@@ -2610,22 +2969,18 @@ if page == "🏭 製造仕込み":
     if not active_recipe: st.info("👆 製品を選択してください。（レシピ未登録の場合は「マスタ設定 → レシピ」で登録）")
     else:
         card_start()
-        sec_title(f"⚖️ 希望仕込量と石灰水量　― {selected_p}")
-
-        col_in1, col_in2 = st.columns(2)
-        with col_in1:
-            target_size = st.number_input("🏭 希望仕込製品量 (kg)", min_value=0.0, value=100.0, step=10.0, key="t_size", format="%.0f")
-        with col_in2:
-            lime_water_size = st.number_input("💧 石灰水作成量 (kg)", min_value=0.0, value=0.0, step=1.0, key="l_size", format="%.1f")
-
-        st.markdown("<br>", unsafe_allow_html=True)
-        c_op1, c_op2 = st.columns(2)
-        with c_op1: operator = render_operator_selector("op_key")
-        with c_op2: brew_remarks = st.text_input("📝 備考（任意）", placeholder="特記事項があれば入力", key="brew_remarks")
+        st.markdown(f'<div class="prod-banner">⚖️ {selected_p}</div>', unsafe_allow_html=True)
+        c_d, c_s, c_l, c_o, c_r = st.columns([1.15, 1.15, 1.15, 1.2, 1.7])
+        with c_d: brew_date = st.date_input("📅 仕込日", value=today_jst())
+        with c_s: target_size = st.number_input("🏭 仕込量 (kg)", min_value=0.0, value=100.0, step=10.0, key="t_size", format="%.0f")
+        with c_l: lime_water_size = st.number_input("💧 石灰水 (kg)", min_value=0.0, value=0.0, step=1.0, key="l_size", format="%.1f")
+        with c_o: operator = render_operator_selector("op_key")
+        with c_r: brew_remarks = st.text_input("📝 備考（任意）", placeholder="特記事項", key="brew_remarks")
         card_end()
 
         if target_size > 0:
-            st.markdown('<div class="section-title" style="margin-top:32px;">📦 準備する原料・ロット</div>', unsafe_allow_html=True)
+            sec_title("⚖️ 配合表（配合比・投入量・ロット）")
+            _ov = st.container()   # ← 入力が終わった後の内容で、配合表をここに大きく表示する
             submitted_ingredients, water_items = [], []
             blend_errors = []
             lime_cfg = parse_lime_config(order_points, product_name=selected_p)
@@ -2655,7 +3010,7 @@ if page == "🏭 製造仕込み":
                     continue
 
                 with st.container(border=True):
-                    st.markdown(f"<div style='font-size:1.3rem; font-weight:900;'>{icon} {r_name}</div>", unsafe_allow_html=True)
+                    st.markdown(f"<div class='ing-card'></div><div style='font-size:1.3rem; font-weight:900;'>{icon} {r_name}</div>", unsafe_allow_html=True)
                     if is_lime and lime_msg: st.markdown(f"<div style='font-size:0.9rem; color:#b45309; font-weight:800; margin-top:4px;'>{lime_msg}</div>", unsafe_allow_html=True)
 
                     if is_konjac:
@@ -2701,7 +3056,7 @@ if page == "🏭 製造仕込み":
 
                             mat_a = st.radio("🅰️ 原料種別", konjac_mats, key=f"kma_{selected_p}_{i}", horizontal=True, label_visibility="collapsed")
                             act_a, lot_a = _ing_row("🅰️ 投入量", calc_kg * ratio_a / 100.0, f"adj_a_{selected_p}_{i}", mat_a, f"lot_a_{selected_p}_{i}_{mat_a}")
-                            st.markdown("<hr style='margin:16px 0; border-top:1px dashed #cbd5e1;'>", unsafe_allow_html=True)
+                            st.markdown("<hr style='margin:6px 0; border-top:1px dashed #cbd5e1;'>", unsafe_allow_html=True)
 
                             mat_b = st.radio("🅱️ 原料種別", konjac_mats, index=1 if len(konjac_mats) > 1 else 0, key=f"kmb_{selected_p}_{i}", horizontal=True, label_visibility="collapsed")
                             act_b, lot_b = _ing_row("🅱️ 投入量", calc_kg * ratio_b / 100.0, f"adj_b_{selected_p}_{i}", mat_b, f"lot_b_{selected_p}_{i}_{mat_b}")
@@ -2710,7 +3065,7 @@ if page == "🏭 製造仕込み":
                                                           {"原料名": mat_b, "kg": act_b, "lot": f"{lot_b}({fmt_kg(ratio_b)}%)" if lot_b != "─" else "─"}])
 
                             if is_3:
-                                st.markdown("<hr style='margin:16px 0; border-top:1px dashed #cbd5e1;'>", unsafe_allow_html=True)
+                                st.markdown("<hr style='margin:6px 0; border-top:1px dashed #cbd5e1;'>", unsafe_allow_html=True)
                                 mat_c = st.radio("🅲 原料種別", konjac_mats, index=2 if len(konjac_mats) > 2 else 0, key=f"kmc_{selected_p}_{i}", horizontal=True, label_visibility="collapsed")
                                 act_c, lot_c = _ing_row("🅲 投入量", calc_kg * ratio_c / 100.0, f"adj_c_{selected_p}_{i}", mat_c, f"lot_c_{selected_p}_{i}_{mat_c}")
                                 submitted_ingredients.append({"原料名": mat_c, "kg": act_c, "lot": f"{lot_c}({fmt_kg(ratio_c)}%)" if lot_c != "─" else "─"})
@@ -2736,6 +3091,11 @@ if page == "🏭 製造仕込み":
                                 s_act_kg, s_lot = _ing_row(f"投入量（{s_mat}）", need_kg, f"adj_season_{selected_p}_{sr_idx}_{si}", s_mat, f"lot_season_{selected_p}_{sr_idx}_{si}")
                                 submitted_ingredients.append({"原料名": s_mat, "kg": s_act_kg, "lot": s_lot})
 
+            with _ov:
+                _syn = {"仕込量(kg)": target_size, "石灰水(L)": lime_water_size,
+                        "その他添加物": ", ".join(f"{i_['原料名']}:{round(i_['kg'], 3)}kg({i_['lot']})" for i_ in submitted_ingredients)}
+                st.markdown(f'<div class="rsheet-big">{recipe_sheet_html(_syn)}</div>', unsafe_allow_html=True)
+
             # ── 保存前チェック ─────────────────────────────────────
             errors, warns = list(blend_errors), []
             if operator == "未登録": errors.append("担当者が未登録です（マスタ設定 → 担当者）")
@@ -2754,8 +3114,8 @@ if page == "🏭 製造仕込み":
                 if not known: warns.append(f"入荷登録のないロット：{mname} / {l}（在庫は引かれません）")
                 elif kg_need > skg + 0.01: warns.append(f"在庫不足：{mname} / {l}（残{fmt_kg(round(skg, 2))}kg ＜ 投入{fmt_kg(round(kg_need, 2))}kg）")
 
-            st.markdown("<br>", unsafe_allow_html=True)
-            with st.expander("📋 投入内容の最終確認（保存前にご確認ください）", expanded=True):
+            pass
+            with st.expander("📋 ロット在庫の確認（保存前）", expanded=bool(warns)):
                 prev = []
                 for ing in submitted_ingredients:
                     lots = split_lots(ing["lot"])
@@ -2767,9 +3127,9 @@ if page == "🏭 製造仕込み":
 
             total_in = sum(ing["kg"] for ing in submitted_ingredients)
             st.markdown(f"""
-            <div style="background-color: var(--c-primary-soft); border: 2px solid var(--c-primary); border-radius: 12px; padding: 16px; margin-bottom: 16px; text-align: center;">
-                <div style="font-weight: 800; color: var(--c-muted); font-size: 1.1rem;">💡 合計投入予定量（全原料・水を含む）</div>
-                <div style="font-size: 2.2rem; font-weight: 900; color: var(--c-secondary);">{fmt_kg(round(total_in, 2))} <span style="font-size:1.2rem; color:var(--c-muted);">kg</span></div>
+            <div style="background-color: var(--c-primary-soft); border: 2px solid var(--c-primary); border-radius: 12px; padding: 6px; margin-bottom: 6px; text-align: center;">
+                <div style="font-weight: 800; color: var(--c-muted); font-size: 0.9rem;">合計投入予定量（全原料・水を含む）</div>
+                <div style="font-size: 1.7rem; font-weight: 900; color: var(--c-secondary);">{fmt_kg(round(total_in, 2))} <span style="font-size:1.2rem; color:var(--c-muted);">kg</span></div>
             </div>
             """, unsafe_allow_html=True)
 
@@ -2814,18 +3174,11 @@ if page == "🏭 製造仕込み":
     # ── 直近5件の製造履歴（配合帳票・直接修正） ──────────────
     card_start()
     sec_title("🧾 直近5件の製造履歴（配合帳票）")
-    _mode = st.radio("表示", ["🍥 製品ごとの最新5件", "🕒 新しい順に5件"], horizontal=True, key="recent_mode")
+    hint("列の見出しをクリックすると並び替えできます。セルを直接直して保存もできます。")
     _sorted_b = sorted(brewing, key=lambda b: (str(b.get("仕込日", "")), str(b.get("登録日時", "")), to_float(b.get("仕込No"))), reverse=True)
-    if "製品ごと" in _mode:
-        _seen, recent5 = set(), []
-        for _b in _sorted_b:
-            _p = str(_b.get("品名", ""))
-            if _p in _seen: continue
-            _seen.add(_p); recent5.append(_b)
-            if len(recent5) >= 5: break
-    else:
-        recent5 = _sorted_b[:5]
+    recent5 = _sorted_b[:5]
     render_brew_grid(recent5, "recent_grid")
+    render_record_export("brw", recent5, "直近5件", "recent_rec", label="📥 この5件を記録帳票（Excel）で出力")
     render_correction_log(brew_corrections, "recent_corr_log", limit=10)
     card_end()
 
@@ -2895,7 +3248,7 @@ elif page == "📊 ダッシュボード":
 
     st.markdown("---")
     sec_title("📦 主要原料 現在庫とアラート")
-    st.caption("※ 棚卸し等の在庫調整は各カードの「棚卸修正」または「📦 在庫・棚卸」ページから行えます。")
+    hint("※ 棚卸し等の在庫調整は各カードの「棚卸修正」または「📦 在庫・棚卸」ページから行えます。")
     mat_list = sorted_materials()
     cols = st.columns(min(3, len(mat_list) if mat_list else 1))
 
@@ -3204,15 +3557,12 @@ elif page == "📥 入荷登録":
             st.info("入荷記録がありません。")
         else:
             card_start()
-            sec_title("🔎 入荷履歴の検索")
             df_arr_all = ensure_cols(pd.DataFrame(arrivals), ["入荷No", "入荷日", "原料種別", "メーカー", "ロットNo", "グレード", "袋数", "1袋重量(kg)", "総量(kg)", "外観", "品名・規格確認", "賞味期限", "異物", "担当者", "備考", "登録日時"])
-            s_a, e_a = period_picker("arr_hist", default="直近30日")
-            f1, f2, f3 = st.columns([2, 2, 1])
-            mat_sel = f1.multiselect("原料", sorted(df_arr_all["原料種別"].astype(str).unique()), key="arr_hist_mat")
-            kw_a = f2.text_input("キーワード（ロット・メーカー・備考）", key="arr_hist_kw")
-            only_ab = f3.checkbox("異常ありのみ", key="arr_hist_ab")
-            m = in_period(df_arr_all["入荷日"], s_a, e_a) & keyword_mask(df_arr_all, ["ロットNo", "メーカー", "備考", "入荷No"], kw_a)
-            if mat_sel: m &= df_arr_all["原料種別"].isin(mat_sel)
+            f1, f2, f3 = st.columns([1.2, 2.4, 1])
+            with f1: s_a, e_a = period_select("arr_hist", default="直近30日")
+            kw_a = f2.text_input("🔎 検索", placeholder="原料・メーカー・ロット・入荷No・備考", key="arr_hist_kw2")
+            only_ab = f3.checkbox("⚠️ 異常のみ", key="arr_hist_ab")
+            m = in_period(df_arr_all["入荷日"], s_a, e_a) & keyword_mask(df_arr_all, ["原料種別", "グレード", "ロットNo", "メーカー", "備考", "入荷No"], kw_a)
             chk_cols = ["外観", "品名・規格確認", "賞味期限", "異物"]
             df_arr_all["検査判定"] = df_arr_all[chk_cols].apply(lambda r: "⚠️ 異常あり" if any("異常" in str(x) for x in r) else ("未確認あり" if any("未確認" in str(x) or str(x) == "" for x in r) else "✅ 正常"), axis=1)
             if only_ab: m &= (df_arr_all["検査判定"] == "⚠️ 異常あり")
@@ -3221,13 +3571,15 @@ elif page == "📥 入荷登録":
             _att_cnt = {}
             for _a in (_atts or []): _att_cnt[str(_a.get("入荷No", ""))] = _att_cnt.get(str(_a.get("入荷No", "")), 0) + 1
             df_arr["📎書類"] = df_arr["入荷No"].astype(str).map(lambda n: f"📎 {_att_cnt[n]}件" if n in _att_cnt else "─")
-            c_k1, c_k2, c_k3 = st.columns(3)
-            c_k1.metric("入荷件数", f"{len(df_arr)} 件")
-            c_k2.metric("入荷総量", f"{fmt_kg(round(df_arr['総量(kg)'].apply(to_float).sum(), 1))} kg")
-            c_k3.metric("検査 異常あり", f"{int((df_arr['検査判定'] == '⚠️ 異常あり').sum())} 件")
+            st.caption(f"📋 {len(df_arr)}件 ／ 入荷総量 {fmt_kg(round(df_arr['総量(kg)'].apply(to_float).sum(), 1))}kg ／ 検査異常 {int((df_arr['検査判定'] == '⚠️ 異常あり').sum())}件")
             show_cols = ["入荷日", "入荷No", "原料種別", "グレード", "メーカー", "ロットNo", "袋数", "1袋重量(kg)", "総量(kg)", "検査判定", "外観", "品名・規格確認", "賞味期限", "異物", "担当者", "📎書類", "備考"]
+            if not df_arr.empty:
+                x1, x2 = st.columns(2)
+                with x1: render_record_export("arr", df_arr.to_dict("records"), period_text(s_a, e_a), "arr_rec")
+                with x2:
+                    with st.popover("📊 データ出力（Excel / CSV）", use_container_width=True):
+                        download_buttons({"入荷記録": df_arr[show_cols]}, f"入荷記録_{today_jst()}", "arr_dl")
             st.dataframe(fmt_df_numeric(df_arr[show_cols], ["袋数", "1袋重量(kg)", "総量(kg)"]), use_container_width=True, hide_index=True)
-            if not df_arr.empty: download_buttons({"入荷記録": df_arr[show_cols]}, f"入荷記録_{today_jst()}", "arr_dl")
             card_end()
 
             card_start()
@@ -3481,93 +3833,74 @@ elif page == "🔍 トレース":
 #  📋 履歴・帳票
 # ═══════════════════════════════════════════════════════════════
 elif page == "📋 履歴・帳票":
-    page_header("📋 製造履歴・帳票出力", "期間・製品・担当者・ロットで絞り込み → 一覧確認 → Excel/CSV出力ができます。")
+    page_header("📋 製造履歴・帳票", "絞り込み → 一覧で確認 → 記録帳票（Excel）を出力できます。修正は「✏️ 修正」から行えます。")
     if not brewing: st.info("製造記録がありません。")
     else:
         BRW_COLS = ["仕込日", "仕込No", "品名", "メーカー", "仕込量(kg)", "石灰水(L)", "主原料ロット", "その他添加物", "備考", "登録日時"]
         df_b_raw = ensure_cols(pd.DataFrame(brewing), BRW_COLS)
 
         card_start()
-        s_date, e_date = period_picker("brw_hist", default="今月")
-        f1, f2, f3 = st.columns([2, 2, 2])
-        prod_sel = f1.multiselect("🍥 製品", sorted(df_b_raw["品名"].astype(str).unique()), key="brw_hist_prod")
-        op_sel = f2.multiselect("👨‍🏭 担当者", sorted(df_b_raw["メーカー"].astype(str).unique()), key="brw_hist_op")
-        kw = f3.text_input("🔎 キーワード（ロット・仕込No・備考・品名）", key="brw_hist_kw")
-        m = in_period(df_b_raw["仕込日"], s_date, e_date) & keyword_mask(df_b_raw, ["品名", "仕込No", "備考", "主原料ロット", "その他添加物"], kw)
-        if prod_sel: m &= df_b_raw["品名"].isin(prod_sel)
-        if op_sel: m &= df_b_raw["メーカー"].isin(op_sel)
+        f1, f2, f3 = st.columns([1.2, 1.4, 2.4])
+        with f1: s_date, e_date = period_select("brw_hist", default="今月")
+        prod_pick = f2.selectbox("🍥 製品", ["すべて"] + sorted(df_b_raw["品名"].astype(str).unique()), key="brw_hist_prod1")
+        kw = f3.text_input("🔎 検索", placeholder="品名・仕込No・ロット・担当者・備考", key="brw_hist_kw1")
+        m = in_period(df_b_raw["仕込日"], s_date, e_date) & keyword_mask(df_b_raw, ["品名", "仕込No", "備考", "主原料ロット", "その他添加物", "メーカー"], kw)
+        if prod_pick != "すべて": m &= (df_b_raw["品名"] == prod_pick)
         df_f = df_b_raw[m].sort_values(["仕込日", "登録日時", "仕込No"], ascending=False).reset_index(drop=True)
         view = brewing_view_df(df_f)
-
-        c_m1, c_m2, c_m3 = st.columns(3)
-        c_m1.metric("製造件数", f"{len(view)} 件")
-        c_m2.metric("製造量 合計", f"{fmt_kg(round(view['仕込量(kg)'].sum(), 2))} kg")
-        c_m3.metric("製造日数", f"{view['仕込日'].nunique()} 日")
+        st.caption(f"📋 {len(view)}件 ／ 製造量 {fmt_kg(round(view['仕込量(kg)'].sum(), 2))}kg ／ {view['仕込日'].nunique()}日分")
         card_end()
+        _pt = period_text(s_date, e_date)
 
-        _hv = st.radio("表示", ['📄 一覧・帳票出力', '🧾 配合帳票・修正', '🔬 1件ずつ詳細確認', '📆 日別・製品別集計', '📝 修正履歴'], horizontal=True, key="brw_hist_view", label_visibility="collapsed")
+        _hv = st.radio("表示", ["📄 一覧", "✏️ 修正", "📝 修正履歴"], horizontal=True, key="brw_hist_view2", label_visibility="collapsed")
 
-        if _hv == "📄 一覧・帳票出力":
+        if _hv == "📄 一覧":
             card_start()
-            list_cols = ["仕込日", "仕込No", "品名", "担当者", "仕込量(kg)", "石灰水(L)", "原料内訳（全原料の投入量）", "修正", "備考"]
             if view.empty:
                 st.info("条件に合う製造記録がありません。")
             else:
-                usage_df = build_usage_df(df_f.to_dict("records"))
-                daily = view.groupby("仕込日", as_index=False).agg(件数=("仕込No", "count"), 製造量kg=("仕込量(kg)", "sum")).sort_values("仕込日")
-                xl_sheets = {"製造記録": view[list_cols], "配合比(セル別)": brew_ratio_wide_df(df_f.to_dict("records")), "原料使用明細": usage_df, "日別集計": daily}
-                _nos = set(df_f["仕込No"].astype(str))
-                _cl = [c for c in brew_corrections if str(c.get("仕込No", "")) in _nos]
-                if _cl: xl_sheets["修正履歴"] = corr_log_df(_cl)
-                download_buttons(xl_sheets, f"製造記録_{s_date or '全期間'}_{e_date or ''}".rstrip("_"), "brw_dl")
+                x1, x2 = st.columns(2)
+                with x1: render_record_export("brw", df_f.to_dict("records"), _pt, "brw_rec")
+                with x2:
+                    with st.popover("📊 データ出力（Excel / CSV）", use_container_width=True):
+                        usage_df = build_usage_df(df_f.to_dict("records"))
+                        daily = view.groupby("仕込日", as_index=False).agg(件数=("仕込No", "count"), 製造量kg=("仕込量(kg)", "sum")).sort_values("仕込日")
+                        xl_sheets = {"製造記録": view[["仕込日", "仕込No", "品名", "担当者", "仕込量(kg)", "石灰水(L)", "原料内訳（全原料の投入量）", "修正", "備考"]],
+                                     "配合比(セル別)": brew_ratio_wide_df(df_f.to_dict("records")), "原料使用明細": usage_df, "日別集計": daily}
+                        _nos = set(df_f["仕込No"].astype(str))
+                        _cl = [c for c in brew_corrections if str(c.get("仕込No", "")) in _nos]
+                        if _cl: xl_sheets["修正履歴"] = corr_log_df(_cl)
+                        download_buttons(xl_sheets, f"製造記録_{_pt}".replace("〜", "_"), "brw_dl")
                 render_brew_grid(df_f.to_dict("records"), "brw_hist_list", readonly=True)
-                st.caption("※ Excelには「製造記録」「配合比(セル別)」「原料使用明細（ロット・入荷日・メーカー付き）」「日別集計」（修正があれば「修正履歴」）が入ります。")
+                with st.expander("🔬 1件の詳細（使用ロット・入荷日・メーカー・修正の記録）"):
+                    opts = {f"{r['仕込日']} ／ No.{r['仕込No']} ／ {r['品名']} ／ {fmt_kg(r['仕込量(kg)'])}kg": i for i, r in view.iterrows()}
+                    sel = st.selectbox("記録を選ぶ", list(opts.keys()), key="brw_detail_sel")
+                    r = view.loc[opts[sel]]
+                    for _c in corr_by_no.get(str(r["仕込No"]), []):
+                        st.caption(f"✏️ {str(_c.get('修正日時', '')).replace('T', ' ')} ／ {_c.get('種別', '')} ／ {_c.get('修正者', '')} ／ 理由: {_c.get('理由', '')} ／ " + " ・ ".join(_c.get("変更内容", []) or []))
+                    u = build_usage_df([df_f.loc[opts[sel]].to_dict()])
+                    if not u.empty: st.dataframe(fmt_df_numeric(u[["原料名", "投入量(kg)", "ロットNo", "入荷日", "入荷メーカー", "グレード"]], ["投入量(kg)"]), use_container_width=True, hide_index=True)
+                    if str(r.get("備考", "")).strip(): st.info(f"📝 備考: {r['備考']}")
+                    st.caption(f"担当 {r['担当者']} ／ 登録日時: {r.get('登録日時', '')}")
+                with st.expander("📆 日別・製品別の集計"):
+                    dd = view.groupby("仕込日", as_index=False).agg(件数=("仕込No", "count"), 製造量kg=("仕込量(kg)", "sum")).sort_values("仕込日", ascending=False)
+                    st.markdown("**日別**"); st.dataframe(fmt_df_numeric(dd, ["製造量kg"]), use_container_width=True, hide_index=True)
+                    pp = view.groupby("品名", as_index=False).agg(件数=("仕込No", "count"), 製造量kg=("仕込量(kg)", "sum")).sort_values("製造量kg", ascending=False)
+                    st.markdown("**製品別**"); st.dataframe(fmt_df_numeric(pp, ["製造量kg"]), use_container_width=True, hide_index=True)
             card_end()
 
-        if _hv == "🧾 配合帳票・修正":
+        if _hv == "✏️ 修正":
             card_start()
             if view.empty:
                 st.info("条件に合う製造記録がありません。")
             else:
-                st.caption("※ 絞り込み条件に合う新しい順200件が対象です。")
+                st.caption("絞り込み条件に合う新しい順200件が対象です。")
                 render_brew_grid(df_f.head(200).to_dict("records"), "brw_hist_grid")
-            card_end()
-
-        if _hv == "🔬 1件ずつ詳細確認":
-            card_start()
-            if view.empty:
-                st.info("条件に合う製造記録がありません。")
-            else:
-                opts = {f"{r['仕込日']} ／ No.{r['仕込No']} ／ {r['品名']} ／ {fmt_kg(r['仕込量(kg)'])}kg ／ {r['担当者']}": i for i, r in view.iterrows()}
-                sel = st.selectbox("確認する製造記録", list(opts.keys()), key="brw_detail_sel")
-                r = view.loc[opts[sel]]
-                d1, d2, d3, d4 = st.columns(4)
-                d1.metric("仕込日", str(r["仕込日"])); d2.metric("製品", str(r["品名"])); d3.metric("仕込量", f"{fmt_kg(r['仕込量(kg)'])} kg"); d4.metric("担当者", str(r["担当者"]))
-                for _c in corr_by_no.get(str(r["仕込No"]), []):
-                    st.caption(f"✏️ {str(_c.get('修正日時', '')).replace('T', ' ')} ／ {_c.get('種別', '')} ／ {_c.get('修正者', '')} ／ 理由: {_c.get('理由', '')} ／ " + " ・ ".join(_c.get("変更内容", []) or []))
-                u = build_usage_df([df_f.loc[opts[sel]].to_dict()])
-                if u.empty: pass
-                else: st.dataframe(fmt_df_numeric(u[["原料名", "投入量(kg)", "ロットNo", "入荷日", "入荷メーカー", "グレード"]], ["投入量(kg)"]), use_container_width=True, hide_index=True)
-                if str(r.get("備考", "")).strip(): st.info(f"📝 備考: {r['備考']}")
-                st.caption(f"登録日時: {r.get('登録日時', '')}")
-            card_end()
-
-        if _hv == "📆 日別・製品別集計":
-            card_start()
-            if view.empty:
-                st.info("条件に合う製造記録がありません。")
-            else:
-                dd = view.groupby("仕込日", as_index=False).agg(件数=("仕込No", "count"), 製造量kg=("仕込量(kg)", "sum")).sort_values("仕込日", ascending=False)
-                st.markdown("**📆 日別**")
-                st.dataframe(fmt_df_numeric(dd, ["製造量kg"]), use_container_width=True, hide_index=True)
-                pp = view.groupby("品名", as_index=False).agg(件数=("仕込No", "count"), 製造量kg=("仕込量(kg)", "sum")).sort_values("製造量kg", ascending=False)
-                st.markdown("**🍥 製品別**")
-                st.dataframe(fmt_df_numeric(pp, ["製造量kg"]), use_container_width=True, hide_index=True)
             card_end()
 
         if _hv == "📝 修正履歴":
             card_start()
-            kw_c = st.text_input("🔎 キーワード（仕込No・理由・修正者・内容）", key="brw_corr_kw")
+            kw_c = st.text_input("🔎 検索（仕込No・理由・修正者・内容）", key="brw_corr_kw")
             cdf = corr_log_df(brew_corrections)
             if not cdf.empty and kw_c.strip(): cdf = cdf[keyword_mask(cdf, list(cdf.columns), kw_c)]
             if cdf.empty: st.info("修正記録はありません。")
@@ -3576,6 +3909,8 @@ elif page == "📋 履歴・帳票":
                 download_buttons({"製造記録の修正履歴": cdf}, f"製造修正履歴_{today_jst()}", "brw_corr_dl")
             card_end()
 
+
+# ═══════════════════════════════════════════════════════════════
 #  📈 分析
 # ═══════════════════════════════════════════════════════════════
 elif page == "📈 分析":
@@ -3592,7 +3927,7 @@ elif page == "📈 分析":
                 events.append({"日付": bdate, "原料名": n, "kg": to_float(it.get("kg", 0)), "品名": pname, "仕込No": b.get("仕込No", "")})
         return pd.DataFrame(events)
 
-    _av = st.radio("表示", ["🏭 生産分析", "💴 使用量と金額", "🌾 粉の消費量分析", "🧻 資材 消費分析"], horizontal=True, key="ana_view", label_visibility="collapsed")
+    _av = st.radio("表示", ["📊 ピボット（自由集計）", "📊 使用と購入（全品目）", "🏭 生産分析", "🌾 粉の消費量分析", "🧻 資材 消費分析"], horizontal=True, key="ana_view", label_visibility="collapsed")
 
     # ---------------------------------------------------------------
     # 🏭 生産分析（従来の製造量分析）
@@ -3630,7 +3965,10 @@ elif page == "📈 分析":
     # ---------------------------------------------------------------
     # 🧻 資材 消費分析
     # ---------------------------------------------------------------
-    if _av == "💴 使用量と金額":
+    if _av == "📊 ピボット（自由集計）":
+        render_pivot_analysis()
+
+    if _av == "📊 使用と購入（全品目）":
         render_cost_analysis()
 
     if _av == "🧻 資材 消費分析":
@@ -3705,7 +4043,7 @@ elif page == "⚙️ マスタ設定":
     with t1:
         card_start()
         sec_title("🥦 原料名の登録・編集・表示順")
-        st.caption("💡「表示順」を書き換えて並べ替えられます（小さい数字が先に表示されます）。行を追加すれば新規登録、行を削除すれば削除できます。")
+        hint("💡「表示順」を書き換えて並べ替えられます（小さい数字が先に表示されます）。行を追加すれば新規登録、行を削除すれば削除できます。")
         m_names_only = [m for m in materials if not m.startswith("__")]
         df_m = pd.DataFrame({"表示順": list(range(1, len(m_names_only) + 1)), "原料名": pd.array(m_names_only, dtype="string")})
         ed_m = st.data_editor(df_m, num_rows="dynamic", use_container_width=True, hide_index=True,
@@ -3749,7 +4087,7 @@ elif page == "⚙️ マスタ設定":
                     
                     st.markdown("---")
                     st.markdown("##### 📦 製造で使用するロットの指定")
-                    st.caption("仕込み画面で「メインの選択肢」として最前面に表示させたいロットのみを選んでください。指定しなかった在庫は「その他の在庫ありロット」に折りたたまれます。")
+                    hint("仕込み画面で「メインの選択肢」として最前面に表示させたいロットのみを選んでください。指定しなかった在庫は「その他の在庫ありロット」に折りたたまれます。")
                     new_active_lots = st.multiselect("使用可能ロット", hist_lots, default=[x for x in active_lots if x in hist_lots])
                     
                     st.markdown("---")
@@ -3799,7 +4137,7 @@ elif page == "⚙️ マスタ設定":
         if "通常" in recipe_kind:
             card_start()
             sec_title("🍽️ 通常レシピの編集")
-            st.caption("Excelのように表を直接編集できます。行を追加して新しいレシピを作成することも可能です。")
+            hint("Excelのように表を直接編集できます。行を追加して新しいレシピを作成することも可能です。")
             normal_recipes = [r for r in recipes_raw if r.get("大カテゴリ") != "調味料"]
             MAX_ING = 8
             
@@ -3955,7 +4293,7 @@ elif page == "⚙️ マスタ設定":
     with t4:
         card_start()
         sec_title("📦 資材マスタの編集・並び替え")
-        st.caption("💡 セルを直接編集できます。「表示順」の数字が小さいほど先に表示されます。行を追加すれば新規登録、チェックして削除すれば資材そのものを削除できます（資材IDは自動発行され、変更できません）。")
+        hint("💡 セルを直接編集できます。「表示順」の数字が小さいほど先に表示されます。行を追加すれば新規登録、チェックして削除すれば資材そのものを削除できます（資材IDは自動発行され、変更できません）。")
         sup_rows = []
         for s in sorted_supplies():
             sup_rows.append({
