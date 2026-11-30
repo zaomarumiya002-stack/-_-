@@ -108,30 +108,30 @@ table.rsheet td.kg { font-weight: 900; font-size: 1.02rem; }
 }
 
 /* ── コンパクト表示（スクロールを減らす） ── */
-.block-container { padding-top: 0.6rem !important; padding-bottom: 1rem !important; max-width: 1560px !important; }
-div[data-testid="stVerticalBlock"] { gap: 0.5rem !important; }
-.main-header { padding: 8px 16px !important; margin-bottom: 6px !important; border-left-width: 6px !important; border-radius: 12px !important; }
+.block-container { padding-top: 3.6rem !important; padding-bottom: 2rem !important; max-width: 1560px !important; }   /* 上のツールバー(Share等)に見出しが隠れないよう余白を確保 */
+div[data-testid="stVerticalBlock"] { gap: 0.8rem !important; }
+.main-header { padding: 10px 18px !important; margin-bottom: 12px !important; border-left-width: 6px !important; border-radius: 12px !important; }
 .main-header h1 { font-size: 1.2rem !important; margin: 0 !important; }
-.section-title { font-size: 1.02rem !important; margin: 4px 0 6px 0 !important; padding-bottom: 3px !important; border-bottom-width: 2px !important; }
+.section-title { font-size: 1.1rem !important; margin: 12px 0 10px 0 !important; padding-bottom: 5px !important; border-bottom-width: 2px !important; }
 .step-label { margin: 4px 0 2px 0 !important; font-size: 0.9rem; }
 .alert-box { padding: 8px 12px !important; margin: 4px 0 !important; }
 div[data-baseweb="input"] { border-width: 2px !important; }
-div[data-baseweb="select"] > div { min-height: 42px !important; }
-div[data-testid="stNumberInputContainer"] { min-height: 42px !important; }
+div[data-baseweb="select"] > div { min-height: 46px !important; }
+div[data-testid="stNumberInputContainer"] { min-height: 46px !important; }
 div[data-testid="stNumberInputContainer"] input { font-size: 1.1rem !important; }
 .stButton button, .stDownloadButton button, .stFormSubmitButton button { min-height: 44px !important; padding: 8px 14px !important; }
-div[data-testid="stRadio"] > div { gap: 6px !important; }
-div[data-testid="stRadio"] label { padding: 6px 12px !important; }
+div[data-testid="stRadio"] > div { gap: 8px !important; }
+div[data-testid="stRadio"] label { padding: 8px 14px !important; }
 div[data-testid="stRadio"] label p { font-size: 0.95rem !important; }
 [data-testid="stSidebar"] div[role="radiogroup"] label { padding: 9px 12px !important; }
 [data-testid="stSidebar"] { padding-top: 0.4rem; }
-div[data-testid="stMetric"] { padding: 2px 0 !important; }
+div[data-testid="stMetric"] { padding: 4px 0 !important; }
 div[data-testid="stMetricValue"] { font-size: 1.45rem !important; }
 div[data-testid="stExpander"] details summary { padding: 6px 10px !important; }
-div[data-testid="stVerticalBlockBorderWrapper"] { padding: 8px 10px !important; }
-hr { margin: 8px 0 !important; }
+div[data-testid="stVerticalBlockBorderWrapper"] { padding: 12px 14px !important; }
+hr { margin: 12px 0 !important; }
 /* ── 配合比・投入量を大きく ── */
-.prod-banner { font-size: 1.35rem; font-weight: 900; color: var(--c-primary); margin: 2px 0; }
+.prod-banner { font-size: 1.35rem; font-weight: 900; color: var(--c-primary); margin: 10px 0 4px 0; }
 .rsheet-big table.rsheet { font-size: 1.15rem; }
 .rsheet-big table.rsheet th { font-size: 1.1rem; background: var(--c-primary-soft); }
 .rsheet-big table.rsheet td.kg { font-size: 1.45rem; font-weight: 900; color: var(--c-primary-hover); }
@@ -2872,8 +2872,8 @@ def _goto(p):
 
 with st.sidebar:
     st.markdown('<div style="font-size:1.3rem; font-weight:900; margin-bottom:0.6rem; color:#0f172a;">🏭 製造ERP</div>', unsafe_allow_html=True)
-    page = st.radio("メニュー", PAGES, key="page", label_visibility="collapsed")
     st.checkbox("💡 説明を表示", key="_show_hints")
+    page = st.radio("メニュー", PAGES, key="page", label_visibility="collapsed")
     _n_low, _n_over, _n_neg = len(low_stock_materials()), len(overdue_orders_list()), len(negative_stock_lots())
     if _n_low or _n_over or _n_neg:
         _lines = []
