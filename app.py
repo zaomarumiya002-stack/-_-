@@ -236,6 +236,18 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(.ing-card) div[data-testid="
 }
 </style>
 """, unsafe_allow_html=True)
+def card_start(): pass
+def card_end(): pass
+def sec_title(title): st.markdown(f'<div class="section-title">{title}</div>', unsafe_allow_html=True)
+def step_label(txt): st.markdown(f'<div class="step-label">{txt}</div>', unsafe_allow_html=True)
+def alert_box(msg, kind="danger"): st.markdown(f'<div class="alert-box alert-{kind}">{msg}</div>', unsafe_allow_html=True)
+def hint(txt):
+    """説明文：サイドバーの「💡 説明を表示」をオンにしたときだけ表示（普段は非表示で画面をすっきり）"""
+    if st.session_state.get("_show_hints"): st.caption(txt)
+
+def page_header(title, sub=""):
+    st.markdown(f'<div class="main-header"><h1>{title}</h1></div>', unsafe_allow_html=True)
+    if sub: hint(sub)
 
 # ════════════════════════════════════════════════════════════════
 #  安全な保存層 (SafeSheets)
