@@ -55,121 +55,187 @@ def today_jst():
 st.markdown("""
 <style>
 :root {
-    --c-bg: #f4f6f7; --c-surface: #ffffff; --c-primary: #0f766e; --c-primary-hover: #0b5c56;
-    --c-primary-soft: #e6f2f1; --c-secondary: #1e293b; --c-muted: #64748b; --c-border: #dbe2e6;
-    --c-input-border: #a8b3ba; --c-danger: #b91c1c; --c-danger-bg: #fdf1f1; --c-success: #15803d;
+    --c-bg: #f6f8fa; --c-surface: #ffffff; --c-primary: #0f766e; --c-primary-hover: #0b5c56;
+    --c-primary-soft: #ecf7f6; --c-secondary: #1e293b; --c-muted: #64748b;
+    --c-border: #e2e8f0; --c-input-border: #cbd5e1;
+    --c-danger: #b91c1c; --c-danger-bg: #fef2f2; --c-success: #15803d;
     --c-warn: #b45309; --c-warn-bg: #fffbeb;
-    --c-water: #94a3b8; --radius-lg: 16px; --radius-md: 10px; --radius-sm: 8px;
-    --shadow-card: 0 2px 6px -1px rgba(15,23,42,0.08);
+    --radius-lg: 14px; --radius-md: 10px; --radius-sm: 8px;
+    --shadow-sm: 0 1px 2px rgba(15,23,42,0.04);
+    --shadow-card: 0 1px 3px rgba(15,23,42,0.06);
 }
-html, body, .stApp { background-color: var(--c-bg) !important; font-family: -apple-system, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif !important; }
+html, body, .stApp {
+    background-color: var(--c-bg) !important;
+    font-family: -apple-system, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif !important;
+}
 h1, h2, h3, h4, p, span, div, label { color: var(--c-secondary); }
-.block-container { padding-top: 1.5rem !important; max-width: 1280px; }
-.main-header { background: var(--c-surface); padding: 18px 24px; border-radius: var(--radius-lg); margin-bottom: 24px; box-shadow: var(--shadow-card); border-left: 8px solid var(--c-primary); }
-.main-header h1 { font-size: 1.6rem !important; margin: 0 0 6px 0 !important; font-weight: 900 !important; }
-.main-header p { margin: 0; color: var(--c-muted); }
-.form-card { background: var(--c-surface); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 24px; box-shadow: var(--shadow-card); border: 1px solid #e2e8f0; }
-.section-title { font-size: 1.25rem; font-weight: 900; margin-bottom: 20px; border-bottom: 3px solid var(--c-border); padding-bottom: 8px; }
-.step-label { font-weight: 800; color: var(--c-muted); margin: 18px 0 8px 0; }
-.alert-box { border-radius: 12px; padding: 12px 16px; margin: 8px 0; font-weight: 700; }
-.alert-danger { background: var(--c-danger-bg); border: 2px solid var(--c-danger); color: #7f1d1d; }
-.alert-warn { background: var(--c-warn-bg); border: 2px solid #f59e0b; color: #78350f; }
-.alert-ok { background: #dcfce7; border: 2px solid #22c55e; color: #14532d; }
-div[data-testid="stRadio"] > div { display: flex; flex-wrap: wrap; gap: 8px !important; }
-div[data-testid="stRadio"] label { background-color: #ffffff; padding: 10px 16px !important; border-radius: var(--radius-sm); border: 2px solid var(--c-border) !important; cursor: pointer; text-align: center; flex: 1 1 auto; justify-content: center; min-width: 80px; transition: all 0.15s ease; }
-div[data-testid="stRadio"] label p { font-size: 1.0rem !important; font-weight: 700 !important; color: var(--c-secondary) !important; }
-div[data-testid="stRadio"] label:has(input:checked) { background-color: var(--c-primary) !important; border-color: var(--c-primary-hover) !important; box-shadow: 0 3px 10px rgba(15,118,110,0.25) !important; transform: translateY(-1px); }
-div[data-testid="stRadio"] label:has(input:checked) * { color: #ffffff !important; font-weight: 900 !important; fill: #ffffff !important; }
-div[data-baseweb="input"] { background-color: #ffffff !important; border: 3px solid var(--c-input-border) !important; border-radius: var(--radius-md) !important; }
-div[data-baseweb="input"]:focus-within { border-color: var(--c-primary) !important; box-shadow: 0 0 0 5px rgba(15,118,110,0.18) !important; }
-div[data-baseweb="select"] > div { min-height: 48px !important; border-width: 2px !important; }
-div[data-testid="stNumberInputContainer"] { min-height: 50px !important; background-color: #f8fafc !important; }
-div[data-testid="stNumberInputContainer"] input { font-size: 1.2rem !important; font-weight: 800 !important; text-align: center !important; }
-.stButton button, .stDownloadButton button, .stFormSubmitButton button { border-radius: var(--radius-sm) !important; font-weight: 800 !important; padding: 14px 20px !important; min-height: 52px !important; border: 2px solid var(--c-input-border) !important; }
-.stButton button[kind="primary"], .stDownloadButton button[kind="primary"], .stFormSubmitButton button[kind="primary"] { background: var(--c-primary) !important; color: #ffffff !important; border: none !important; box-shadow: 0 4px 12px rgba(15,118,110,0.3) !important; }
-.stButton button[kind="primary"]:hover { background: var(--c-primary-hover) !important; transform: translateY(-2px); }
-.stButton button:disabled { opacity: 0.45 !important; }
-.ratio-btn-container .stButton button { min-height: 38px !important; padding: 4px 6px !important; font-size: 0.95rem !important; background: #f8fafc !important; border: 1px solid #cbd5e1 !important; border-radius: 6px !important; }
-.ratio-btn-container .stButton button:hover { background: var(--c-primary-soft) !important; border-color: var(--c-primary) !important; color: var(--c-primary) !important; }
-.ratio-btn-container .stButton button[kind="primary"] { background: var(--c-primary) !important; border: none !important; color: #ffffff !important; }
-[data-testid="stSidebar"] { background-color: #f8fafc !important; border-right: 2px solid var(--c-border); padding-top: 1rem; }
-[data-testid="stSidebar"] div[role="radiogroup"] label { background: #ffffff !important; border: 2px solid var(--c-border) !important; padding: 14px 16px !important; border-radius: var(--radius-md) !important; margin-bottom: 0 !important; }
-.rsheet-wrap { overflow-x: auto; margin: 6px 0 8px 0; }
-table.rsheet { border-collapse: collapse; width: 100%; font-size: 0.92rem; background: #ffffff; }
-table.rsheet th, table.rsheet td { border: 1px solid #cbd5e1; padding: 6px 12px; text-align: center; white-space: nowrap; color: var(--c-secondary); }
-table.rsheet th { background: var(--c-primary-soft); font-weight: 800; }
-table.rsheet td.rl { background: #f1f5f9; font-weight: 800; text-align: left; }
-table.rsheet td.water { background: #f8fafc; color: #64748b; }
-table.rsheet td.kg { font-weight: 900; font-size: 1.02rem; }
-.corr-badge { display: inline-block; background: var(--c-warn-bg); border: 1px solid #f59e0b; color: #78350f; border-radius: 999px; padding: 1px 10px; font-size: 0.8rem; font-weight: 800; }
-@media (max-width: 640px) {
-    .block-container, div[data-testid="stMainBlockContainer"] { padding: 3.4rem 0.5rem 1rem 0.5rem !important; }
-    div[data-testid="stColumn"] { min-width: calc(50% - 1rem) !important; }
-    .form-card { padding: 14px; }
-}
 
-/* ── コンパクト表示（スクロールを減らす／上部白帯との重なり防止） ── */
+/* 上部の白帯を透明化し、タイトルとの重なりを防止 */
 header[data-testid="stHeader"] {
     background-color: transparent !important;
     height: 2.6rem !important;
     pointer-events: none;
 }
-header[data-testid="stHeader"] * {
-    pointer-events: auto;
-}
+header[data-testid="stHeader"] * { pointer-events: auto; }
 .block-container, div[data-testid="stMainBlockContainer"] {
-    padding-top: 3.5rem !important;
-    padding-bottom: 1rem !important;
-    max-width: 1560px !important;
+    padding: 3.4rem 1.4rem 2rem 1.4rem !important;
+    max-width: 1480px !important;
 }
-div[data-testid="stVerticalBlock"] { gap: 0.5rem !important; }
-.main-header { padding: 8px 16px !important; margin-bottom: 6px !important; border-left-width: 6px !important; border-radius: 12px !important; }
-.main-header h1 { font-size: 1.2rem !important; margin: 0 !important; }
-.section-title { font-size: 1.02rem !important; margin: 4px 0 6px 0 !important; padding-bottom: 3px !important; border-bottom-width: 2px !important; }
-.step-label { margin: 4px 0 2px 0 !important; font-size: 0.9rem; }
-.alert-box { padding: 8px 12px !important; margin: 4px 0 !important; }
-div[data-baseweb="input"] { border-width: 2px !important; }
-div[data-baseweb="select"] > div { min-height: 42px !important; }
-div[data-testid="stNumberInputContainer"] { min-height: 42px !important; }
-div[data-testid="stNumberInputContainer"] input { font-size: 1.1rem !important; }
-.stButton button, .stDownloadButton button, .stFormSubmitButton button { min-height: 44px !important; padding: 8px 14px !important; }
-div[data-testid="stRadio"] > div { gap: 6px !important; }
-div[data-testid="stRadio"] label { padding: 6px 12px !important; }
-div[data-testid="stRadio"] label p { font-size: 0.95rem !important; }
-[data-testid="stSidebar"] div[role="radiogroup"] label { padding: 9px 12px !important; }
-[data-testid="stSidebar"] { padding-top: 0.4rem; }
-div[data-testid="stMetric"] { padding: 2px 0 !important; }
-div[data-testid="stMetricValue"] { font-size: 1.45rem !important; }
-div[data-testid="stExpander"] details summary { padding: 6px 10px !important; }
-div[data-testid="stVerticalBlockBorderWrapper"] { padding: 8px 10px !important; }
-hr { margin: 8px 0 !important; }
-/* ── 配合比・投入量を大きく ── */
-.prod-banner { font-size: 1.35rem; font-weight: 900; color: var(--c-primary); margin: 2px 0; }
-.rsheet-big table.rsheet { font-size: 1.15rem; }
-.rsheet-big table.rsheet th { font-size: 1.1rem; background: var(--c-primary-soft); }
-.rsheet-big table.rsheet td.kg { font-size: 1.45rem; font-weight: 900; color: var(--c-primary-hover); }
-.rsheet-big table.rsheet td { padding: 8px 14px; }
-div[data-testid="stVerticalBlockBorderWrapper"]:has(.ing-card) input[type=number] { font-size: 1.9rem !important; font-weight: 900 !important; color: var(--c-primary-hover) !important; }
-div[data-testid="stVerticalBlockBorderWrapper"]:has(.ing-card) div[data-testid="stNumberInputContainer"] { min-height: 58px !important; }
-.ing-ratio { text-align: center; background: var(--c-primary-soft); border-radius: 10px; padding: 6px 4px; }
-.ing-ratio-v { font-size: 1.9rem; font-weight: 900; line-height: 1.1; color: var(--c-secondary); }
-.ing-ratio-l { font-size: 0.78rem; color: var(--c-muted); font-weight: 800; }
-.ing-calc { font-size: 0.85rem; color: var(--c-muted); }
+div[data-testid="stVerticalBlock"] { gap: 0.65rem !important; }
+
+/* ヘッダー・見出し：主張を控えて中身に視線を集中させる */
+.main-header {
+    background: var(--c-surface);
+    padding: 12px 18px !important;
+    border-radius: var(--radius-lg) !important;
+    margin-bottom: 4px !important;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--c-border);
+    border-left: 5px solid var(--c-primary);
+}
+.main-header h1 { font-size: 1.25rem !important; margin: 0 !important; font-weight: 800 !important; }
+.section-title {
+    font-size: 1.0rem !important; font-weight: 800; color: var(--c-secondary);
+    margin: 10px 0 4px 0 !important; padding-bottom: 4px !important;
+    border-bottom: 1px solid var(--c-border);
+}
+.step-label { font-weight: 700; color: var(--c-muted); margin: 4px 0 2px 0 !important; font-size: 0.85rem; }
+
+/* アラート */
+.alert-box { border-radius: var(--radius-md); padding: 9px 14px !important; margin: 2px 0 !important; font-weight: 600; font-size: 0.92rem; }
+.alert-danger { background: var(--c-danger-bg); border: 1px solid #fecaca; border-left: 4px solid var(--c-danger); color: #7f1d1d; }
+.alert-warn { background: var(--c-warn-bg); border: 1px solid #fde68a; border-left: 4px solid #d97706; color: #78350f; }
+.alert-ok { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a; color: #14532d; }
+
+/* ラジオボタン：丸(●)を隠し、幅の揃ったモダンなピルボタンに */
+div[data-testid="stRadio"] > div {
+    display: flex; flex-wrap: wrap; gap: 6px !important; align-items: stretch;
+}
+div[data-testid="stRadio"] label {
+    background: var(--c-surface) !important;
+    padding: 7px 14px !important;
+    border-radius: 999px !important;
+    border: 1px solid var(--c-input-border) !important;
+    cursor: pointer;
+    flex: 0 0 auto !important;
+    min-width: 64px;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    transition: background 0.12s ease, border-color 0.12s ease;
+}
+div[data-testid="stRadio"] label > div:first-child {
+    position: absolute !important; width: 1px !important; height: 1px !important;
+    padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important;
+}
+div[data-testid="stRadio"] label:hover { border-color: var(--c-primary) !important; background: var(--c-primary-soft) !important; }
+div[data-testid="stRadio"] label p { font-size: 0.92rem !important; font-weight: 600 !important; margin: 0 !important; color: var(--c-secondary) !important; }
+div[data-testid="stRadio"] label:has(input:checked) {
+    background: var(--c-primary) !important;
+    border-color: var(--c-primary) !important;
+    box-shadow: none !important;
+}
+div[data-testid="stRadio"] label:has(input:checked) * { color: #ffffff !important; font-weight: 700 !important; }
+
+/* 入力欄・セレクト：枠線を細く統一し、フォーカス時のみ強調 */
+div[data-baseweb="input"], div[data-baseweb="select"] > div {
+    background: var(--c-surface) !important;
+    border: 1px solid var(--c-input-border) !important;
+    border-radius: var(--radius-sm) !important;
+    min-height: 40px !important;
+    box-shadow: none !important;
+}
+div[data-baseweb="input"]:focus-within, div[data-baseweb="select"] > div:focus-within {
+    border-color: var(--c-primary) !important;
+    box-shadow: 0 0 0 3px rgba(15,118,110,0.14) !important;
+}
+div[data-testid="stNumberInputContainer"] {
+    min-height: 40px !important; background: var(--c-surface) !important;
+    border: 1px solid var(--c-input-border) !important; border-radius: var(--radius-sm) !important;
+}
+div[data-testid="stNumberInputContainer"] input { font-size: 1.05rem !important; font-weight: 700 !important; text-align: center !important; }
+
+/* ボタン：主操作(primary)だけ濃色、副操作は控えめに */
+.stButton button, .stDownloadButton button, .stFormSubmitButton button {
+    border-radius: var(--radius-sm) !important; font-weight: 700 !important;
+    padding: 8px 14px !important; min-height: 42px !important;
+    border: 1px solid var(--c-input-border) !important;
+    background: var(--c-surface) !important; color: var(--c-secondary) !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+.stButton button:hover { border-color: var(--c-primary) !important; background: var(--c-primary-soft) !important; }
+.stButton button[kind="primary"], .stDownloadButton button[kind="primary"], .stFormSubmitButton button[kind="primary"] {
+    background: var(--c-primary) !important; color: #ffffff !important; border: 1px solid var(--c-primary) !important;
+}
+.stButton button[kind="primary"]:hover { background: var(--c-primary-hover) !important; }
+.stButton button:disabled { opacity: 0.45 !important; }
+.ratio-btn-container .stButton button { min-height: 36px !important; padding: 4px 6px !important; font-size: 0.9rem !important; }
+
+/* カード（bordered container）：薄い境界線＋白背景 */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--c-surface) !important;
+    border: 1px solid var(--c-border) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 12px 14px !important;
+    box-shadow: var(--shadow-sm);
+}
+
+/* サイドバー：メニューもすっきり */
+[data-testid="stSidebar"] { background: #ffffff !important; border-right: 1px solid var(--c-border); padding-top: 0.5rem; }
+[data-testid="stSidebar"] div[role="radiogroup"] { gap: 4px !important; }
+[data-testid="stSidebar"] div[role="radiogroup"] label {
+    width: 100% !important; justify-content: flex-start !important;
+    border: 1px solid transparent !important; border-radius: var(--radius-sm) !important;
+    padding: 8px 12px !important; background: transparent !important; box-shadow: none !important;
+}
+[data-testid="stSidebar"] div[role="radiogroup"] label:hover { background: var(--c-bg) !important; }
+[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
+    background: var(--c-primary-soft) !important; border-color: transparent !important;
+}
+[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) * {
+    color: var(--c-primary) !important; font-weight: 800 !important;
+}
+
+/* タブ：すっきりしたアンダーライン調 */
+button[data-baseweb="tab"] { font-weight: 700 !important; padding: 8px 14px !important; }
+
+/* KPIカード・テーブル・区切り */
+div[data-testid="stMetric"] {
+    background: var(--c-surface); border: 1px solid var(--c-border);
+    border-radius: var(--radius-md); padding: 10px 12px !important; box-shadow: var(--shadow-sm);
+}
+div[data-testid="stMetricValue"] { font-size: 1.35rem !important; font-weight: 800 !important; }
+div[data-testid="stMetricLabel"] p { font-size: 0.8rem !important; color: var(--c-muted) !important; font-weight: 600 !important; }
+hr { margin: 10px 0 !important; border-color: var(--c-border) !important; }
+div[data-testid="stExpander"] details summary { padding: 7px 12px !important; font-weight: 700 !important; }
+
+/* 配合表・投入量 */
+.rsheet-wrap { overflow-x: auto; margin: 4px 0 6px 0; border: 1px solid var(--c-border); border-radius: var(--radius-md); }
+table.rsheet { border-collapse: collapse; width: 100%; font-size: 0.92rem; background: #fff; }
+table.rsheet th, table.rsheet td { border-bottom: 1px solid var(--c-border); border-right: 1px solid var(--c-border); padding: 7px 12px; text-align: center; white-space: nowrap; }
+table.rsheet th:last-child, table.rsheet td:last-child { border-right: none; }
+table.rsheet tr:last-child td { border-bottom: none; }
+table.rsheet th { background: #f8fafc; font-weight: 700; color: var(--c-muted); font-size: 0.85rem; }
+table.rsheet td.rl { background: #f8fafc; font-weight: 700; text-align: left; color: var(--c-muted); }
+table.rsheet td.water { color: #94a3b8; }
+table.rsheet td.kg { font-weight: 800; font-size: 1.05rem; color: var(--c-primary); }
+.prod-banner { font-size: 1.25rem; font-weight: 800; color: var(--c-primary); margin: 2px 0 4px 0; }
+.rsheet-big table.rsheet { font-size: 1.05rem; }
+.rsheet-big table.rsheet td.kg { font-size: 1.35rem; font-weight: 800; color: var(--c-primary-hover); }
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.ing-card) input[type=number] { font-size: 1.65rem !important; font-weight: 800 !important; color: var(--c-primary-hover) !important; }
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.ing-card) div[data-testid="stNumberInputContainer"] { min-height: 52px !important; }
+.ing-ratio { text-align: center; background: var(--c-primary-soft); border-radius: var(--radius-sm); padding: 6px 4px; }
+.ing-ratio-v { font-size: 1.65rem; font-weight: 800; line-height: 1.1; color: var(--c-primary-hover); }
+.ing-ratio-l { font-size: 0.75rem; color: var(--c-muted); font-weight: 700; }
+.ing-calc { font-size: 0.8rem; color: var(--c-muted); }
+.corr-badge { display: inline-block; background: var(--c-warn-bg); border: 1px solid #fcd34d; color: #78350f; border-radius: 999px; padding: 1px 10px; font-size: 0.78rem; font-weight: 700; }
+
+@media (max-width: 640px) {
+    .block-container, div[data-testid="stMainBlockContainer"] { padding: 3.4rem 0.6rem 1.5rem 0.6rem !important; }
+    div[data-testid="stColumn"] { min-width: calc(50% - 0.6rem) !important; }
+}
 </style>
 """, unsafe_allow_html=True)
-
-def card_start(): pass
-def card_end(): pass
-def sec_title(title): st.markdown(f'<div class="section-title">{title}</div>', unsafe_allow_html=True)
-def step_label(txt): st.markdown(f'<div class="step-label">{txt}</div>', unsafe_allow_html=True)
-def alert_box(msg, kind="danger"): st.markdown(f'<div class="alert-box alert-{kind}">{msg}</div>', unsafe_allow_html=True)
-def hint(txt):
-    """説明文：サイドバーの「💡 説明を表示」をオンにしたときだけ表示（普段は非表示で画面をすっきり）"""
-    if st.session_state.get("_show_hints"): st.caption(txt)
-
-def page_header(title, sub=""):
-    st.markdown(f'<div class="main-header"><h1>{title}</h1></div>', unsafe_allow_html=True)
-    if sub: hint(sub)
 
 # ════════════════════════════════════════════════════════════════
 #  安全な保存層 (SafeSheets)
@@ -3100,29 +3166,35 @@ def _ing_row(title, calc_kg, adj_key, mat, lot_key):
     return act, lot
 
 if page == "🏭 製造仕込み":
-    page_header("🏭 製造仕込み記録", "投入量は完全自動計算されます。微調整も可能です。保存前に在庫とロットを自動チェックします。")
+    page_header("🏭 製造仕込み記録", "ライン → 種別 → 製品を選ぶと、投入量が自動計算されます。")
     p_recipes = {r.get("品名", "未定義"): {"大カテゴリ": r.get("大カテゴリ", "その他"), "中カテゴリ": r.get("中カテゴリ", "その他"), "成分": safe_parse_recipe(r.get("配合JSON"))} for r in recipes_raw if r.get("大カテゴリ") != "調味料"}
     seasoning_recipes_all = [r for r in recipes_raw if r.get("大カテゴリ") == "調味料"]
 
     BASE_BIG_CAT_ORDER = ["プラント", "OKM", "手詰め"]
     dynamic_cats = {v["大カテゴリ"] for v in p_recipes.values() if v.get("大カテゴリ")}
     big_cats = list(BASE_BIG_CAT_ORDER) + sorted(dynamic_cats - set(BASE_BIG_CAT_ORDER))
-    big_cat_labels = [f"{big_cat_icon(c)} {c}" for c in big_cats]
-    sel_big_label = st.radio("ライン", big_cat_labels, horizontal=True, label_visibility="collapsed") if big_cats else None
-    big_cat = big_cats[big_cat_labels.index(sel_big_label)] if sel_big_label else None
 
     SUB_CAT_ORDER = ["黒", "白", "耐冷", "ショクカイ", "めん", "その他"]
-    sub_cats_set = {v["中カテゴリ"] for v in p_recipes.values() if v.get("大カテゴリ") == big_cat and v.get("中カテゴリ")} if big_cat else set()
-    sub_cats = sorted(sub_cats_set, key=lambda c: (SUB_CAT_ORDER.index(c) if c in SUB_CAT_ORDER else len(SUB_CAT_ORDER), c))
-    sub_str = None
-    if big_cat and len(sub_cats) > 1:
-        sub_cat_labels = [f"{sub_cat_icon(c)} {c}" for c in sub_cats]
-        sel_sub_label = st.radio("種別", sub_cat_labels, horizontal=True, label_visibility="collapsed")
-        sub_str = sub_cats[sub_cat_labels.index(sel_sub_label)]
-    elif sub_cats: sub_str = sub_cats[0]
+    with st.container(border=True):
+        c_ln, c_sb = st.columns([1.2, 2])
+        with c_ln:
+            step_label("ライン")
+            big_cat = st.radio("ライン", big_cats, horizontal=True, label_visibility="collapsed") if big_cats else None
+        sub_cats_set = {v["中カテゴリ"] for v in p_recipes.values() if v.get("大カテゴリ") == big_cat and v.get("中カテゴリ")} if big_cat else set()
+        sub_cats = sorted(sub_cats_set, key=lambda c: (SUB_CAT_ORDER.index(c) if c in SUB_CAT_ORDER else len(SUB_CAT_ORDER), c))
+        with c_sb:
+            if big_cat and len(sub_cats) > 1:
+                step_label("種別")
+                sub_str = st.radio("種別", sub_cats, horizontal=True, label_visibility="collapsed")
+            else:
+                sub_str = sub_cats[0] if sub_cats else None
 
-    filtered_opts = [k for k, v in p_recipes.items() if v.get("大カテゴリ") == big_cat and v.get("中カテゴリ") == sub_str] if big_cat and sub_str else []
-    selected_p = None; active_recipe = []
+        filtered_opts = [k for k, v in p_recipes.items() if v.get("大カテゴリ") == big_cat and v.get("中カテゴリ") == sub_str] if big_cat and sub_str else []
+        selected_p = None; active_recipe = []
+        if filtered_opts:
+            step_label("製品")
+            selected_p = st.radio("製品", filtered_opts, horizontal=True, label_visibility="collapsed")
+            active_recipe = p_recipes.get(selected_p, {}).get("成分", [])
     if filtered_opts:
         opt_labels = [f"{product_icon(k)} {k}" for k in filtered_opts]
         sel_label = st.radio("製品", opt_labels, horizontal=True, label_visibility="collapsed")
@@ -3691,88 +3763,268 @@ elif page == "📦 在庫・棚卸":
             if not df_adj_v.empty: download_buttons({"棚卸・調整履歴": df_adj_v[cols_adj]}, f"棚卸調整履歴_{today_jst()}", "adj_dl")
 
 # ════════════════════════════════════════════════════════════════
-#  🧹 資材管理（単価・在庫金額表示付き）
+#  🧹 資材管理（薬剤・フィルムの日次一括記録＆在庫管理対応）
 # ════════════════════════════════════════════════════════════════
 elif page == "🧹 資材管理":
-    page_header("🧹 資材・消耗品管理", "発注点以下の資材は赤字で表示されます。")
-    def supply_adjust(s_id, delta, op_name, reason):
-        sheets.append_supply_log({"ログID": f"LOG-{now_jst().strftime('%Y%m%d%H%M%S%f')}", "登録日": str(today_jst()), "資材ID": s_id,
-                                  "処理": "入荷" if delta > 0 else "使用", "数量": abs(delta), "作業者": op_name, "備考": reason, "登録日時": now_jst().isoformat()})
-    t_s1, t_s2 = st.tabs(["📋 在庫一覧・入出庫・棚卸", "🕒 ログ管理"])
-    with t_s1:
-        if not supplies: st.warning("資材が未登録です。マスタ設定よりご登録ください。")
+    page_header("🧹 資材・薬剤・フィルム管理", "薬剤・フィルムは小数（例: 0.5L / 1.2巻）で日次まとめて記録できます。")
+
+    def _sup_unit(s):
+        _, u = get_sup_master_price(s)
+        return (u or "個").strip()
+
+    def _sup_group(s):
+        txt = f"{s.get('カテゴリ') or ''} {s.get('資材名') or ''}"
+        if any(k in txt for k in ("薬剤", "薬品", "洗剤", "消毒", "殺菌", "塩素", "アルコール", "次亜", "除菌", "中和", "洗浄")):
+            return "薬剤"
+        if any(k in txt for k in ("フィルム", "ロール", "ラミネート", "トップ", "ボトム")):
+            return "フィルム"
+        return str(s.get("カテゴリ") or "").strip() or "その他資材"
+
+    def supply_adjust(s_id, delta, op_name, reason, log_date=None):
+        sheets.append_supply_log({
+            "ログID": f"LOG-{now_jst().strftime('%Y%m%d%H%M%S%f')}",
+            "登録日": str(log_date or today_jst()),
+            "資材ID": s_id,
+            "処理": "入荷" if delta > 0 else "使用",
+            "数量": round(abs(float(delta)), 3),
+            "作業者": op_name,
+            "備考": reason,
+            "登録日時": now_jst().isoformat()
+        })
+
+    def _append_supply_logs_batch(entries):
+        for i, en in enumerate(entries):
+            sheets.append_supply_log({
+                "ログID": f"LOG-{now_jst().strftime('%Y%m%d%H%M%S%f')}-{i}",
+                "登録日": en["登録日"], "資材ID": en["資材ID"], "処理": en["処理"],
+                "数量": round(abs(float(en["数量"])), 3), "作業者": en["作業者"],
+                "備考": en["備考"], "登録日時": now_jst().isoformat()
+            })
+
+    supply_inventory = get_supply_inventory()
+    supplies_ordered = sorted_supplies()
+    pb = _PriceBook(); t_s = str(today_jst())
+
+    # ── 上部サマリー（全体の把握を1行で） ──
+    chem_items = [s for s in supplies_ordered if _sup_group(s) == "薬剤"]
+    film_items = [s for s in supplies_ordered if _sup_group(s) == "フィルム"]
+    chem_val = sum(supply_inventory.get(s.get("資材ID"), 0.0) * (pb.get(s.get("資材名"), t_s, True)[0] or 0.0) for s in chem_items)
+    film_val = sum(supply_inventory.get(s.get("資材ID"), 0.0) * (pb.get(s.get("資材名"), t_s, True)[0] or 0.0) for s in film_items)
+    all_val = sum(supply_inventory.get(s.get("資材ID"), 0.0) * (pb.get(s.get("資材名"), t_s, True)[0] or 0.0) for s in supplies_ordered)
+    low_cnt = sum(1 for s in supplies_ordered if to_float(s.get("発注点"), 0.0) > 0 and supply_inventory.get(s.get("資材ID"), 0.0) <= to_float(s.get("発注点"), 0.0))
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("🧪 薬剤 在庫金額", f"{chem_val:,.0f} 円", f"{len(chem_items)}品目", delta_color="off")
+    m2.metric("🎞️ フィルム 在庫金額", f"{film_val:,.0f} 円", f"{len(film_items)}品目", delta_color="off")
+    m3.metric("📦 資材 合計在庫金額", f"{all_val:,.0f} 円", f"{len(supplies_ordered)}品目", delta_color="off")
+    m4.metric("⚠️ 発注点以下", f"{low_cnt} 品目")
+
+    t_daily, t_s1, t_s2 = st.tabs(["🧪 薬剤・フィルム 日次記録", "📋 在庫一覧・入出庫・棚卸", "🕒 ログ管理"])
+
+    # ───────────────────────────────────────────────
+    # Tab 1: 薬剤・フィルム 日次一括記録
+    # ───────────────────────────────────────────────
+    with t_daily:
+        with st.container(border=True):
+            c_d, c_o, c_loc, c_flt = st.columns([1.1, 1.1, 1.3, 1.6])
+            log_date = c_d.date_input("記録日", value=today_jst(), key="cf_date")
+            with c_o: log_op = render_operator_selector("cf_op")
+            log_loc = c_loc.selectbox("使用ライン・場所", ["共通", "プラント", "OKM", "手詰め", "包装室", "殺菌・洗浄", "その他"], key="cf_loc")
+            cf_mode = c_flt.radio("表示対象", ["薬剤・フィルム", "薬剤のみ", "フィルムのみ", "全資材"], horizontal=True, key="cf_mode")
+
+            if cf_mode == "薬剤のみ": target_sups = chem_items
+            elif cf_mode == "フィルムのみ": target_sups = film_items
+            elif cf_mode == "全資材": target_sups = supplies_ordered
+            else: target_sups = [s for s in supplies_ordered if _sup_group(s) in ("薬剤", "フィルム")]
+
+            if not target_sups:
+                st.info("まだ「薬剤」「フィルム」の品目が登録されていません。下の「＋ 薬剤・フィルムを新規登録」から追加するか、表示対象を「全資材」にしてください。")
+            else:
+                batch_rows = []
+                for s in target_sups:
+                    sid = s.get("資材ID"); grp = _sup_group(s); un = _sup_unit(s)
+                    cur_q = supply_inventory.get(sid, 0.0); pt = to_float(s.get("発注点"), 0.0)
+                    batch_rows.append({
+                        "資材ID": sid, "区分": grp, "資材名": s.get("資材名", ""), "単位": un,
+                        "現在庫": round(cur_q, 2), "状態": "要発注" if (pt > 0 and cur_q <= pt) else "OK",
+                        "使用量": 0.0, "入荷量": 0.0, "メモ": ""
+                    })
+                df_batch = pd.DataFrame(batch_rows)
+                b_ver = st.session_state.get("cf_batch_ver", 0)
+                ed_batch = st.data_editor(
+                    df_batch, use_container_width=True, hide_index=True, num_rows="fixed",
+                    key=f"cf_batch_{cf_mode}_{b_ver}",
+                    column_config={
+                        "資材ID": None,
+                        "区分": st.column_config.TextColumn("区分", disabled=True, width="small"),
+                        "資材名": st.column_config.TextColumn("品目", disabled=True),
+                        "単位": st.column_config.TextColumn("単位", disabled=True, width="small"),
+                        "現在庫": st.column_config.NumberColumn("現在庫", format="%.2f", disabled=True, width="small"),
+                        "状態": st.column_config.TextColumn("状態", disabled=True, width="small"),
+                        "使用量": st.column_config.NumberColumn("使用量【入力】", min_value=0.0, step=0.1, format="%.2f"),
+                        "入荷量": st.column_config.NumberColumn("入荷量【入力】", min_value=0.0, step=0.1, format="%.2f"),
+                        "メモ": st.column_config.TextColumn("メモ（任意）"),
+                    }
+                )
+                entries, lacks = [], []
+                for _, r in ed_batch.iterrows():
+                    sid = r["資材ID"]; nm = r["資材名"]; un = r["単位"]; cur_q = to_float(r["現在庫"])
+                    u_q = to_float(r["使用量"]); i_q = to_float(r["入荷量"])
+                    memo = str(r["メモ"] or "").strip()
+                    note_txt = f"[{log_loc}] {memo}".strip() if memo else f"[{log_loc}]"
+                    if i_q > 0:
+                        entries.append({"登録日": str(log_date), "資材ID": sid, "処理": "入荷", "数量": i_q, "作業者": log_op, "備考": note_txt, "_name": nm, "_unit": un})
+                    if u_q > 0:
+                        if u_q > cur_q + i_q + 1e-6:
+                            lacks.append(f"{nm}（残 {fmt_kg(cur_q + i_q)}{un} ＜ 使用 {fmt_kg(u_q)}{un}）")
+                        entries.append({"登録日": str(log_date), "資材ID": sid, "処理": "使用", "数量": u_q, "作業者": log_op, "備考": note_txt, "_name": nm, "_unit": un})
+                allow_short = True
+                if lacks:
+                    alert_box("⚠️ 在庫不足の項目があります：<br>" + "<br>".join(f"・{x}" for x in lacks), "warn")
+                    allow_short = st.checkbox("在庫不足のまま記録する（後で入荷・棚卸で合わせる）", key="cf_allow_short")
+                if entries:
+                    st.caption("登録予定：" + " ／ ".join(f"{e['_name']} {e['処理']}{fmt_kg(e['数量'])}{e['_unit']}" for e in entries))
+                if st.button("💾 入力した使用量・入荷量をまとめて記録", type="primary", use_container_width=True, disabled=(not entries) or (not allow_short), key="cf_save_btn"):
+                    _append_supply_logs_batch(entries)
+                    st.session_state["cf_batch_ver"] = b_ver + 1
+                    st.session_state.pop("cf_allow_short", None)
+                    done(f"{len(entries)}件の日次記録を保存しました（{log_date}）。")
+
+        # 選択日の記録を確認＆取り消し
+        id_map_s = {s.get("資材ID"): s for s in supplies}
+        day_logs = [l for l in supply_logs if norm_date_str(l.get("登録日")) == str(log_date) and "棚卸" not in str(l.get("備考", ""))]
+        if cf_mode != "全資材":
+            day_logs = [l for l in day_logs if _sup_group(id_map_s.get(l.get("資材ID"), {})) in (("薬剤",) if cf_mode == "薬剤のみ" else (("フィルム",) if cf_mode == "フィルムのみ" else ("薬剤", "フィルム")))]
+        sec_title(f"📅 {log_date} の記録（{len(day_logs)}件）")
+        if not day_logs:
+            st.caption("この日の記録はまだありません。")
         else:
-            supply_inventory = get_supply_inventory()
-            supplies_ordered = sorted_supplies()
-            pb = _PriceBook(); t_s = str(today_jst())
+            d_rows = []
+            for l in sorted(day_logs, key=lambda x: str(x.get("登録日時", "")), reverse=True):
+                srec = id_map_s.get(l.get("資材ID"), {})
+                nm = srec.get("資材名", "（削除済み）"); un = _sup_unit(srec) if srec else "個"
+                qty = to_float(l.get("数量")); p_u, _ = pb.get(nm, str(log_date), True)
+                d_rows.append({"ログID": l.get("ログID", ""), "区分": _sup_group(srec) if srec else "", "品目": nm, "処理": l.get("処理", ""),
+                               "数量": f"{fmt_kg(qty)} {un}", "金額(円)": round(qty * p_u) if p_u is not None else 0, "担当": l.get("作業者", ""), "メモ": l.get("備考", "")})
+            ddf = pd.DataFrame(d_rows)
+            use_yen = ddf[ddf["処理"] == "使用"]["金額(円)"].sum()
+            st.caption(f"この日の使用金額合計：**{use_yen:,.0f} 円**")
+            st.dataframe(ddf[["区分", "品目", "処理", "数量", "金額(円)", "担当", "メモ"]], use_container_width=True, hide_index=True)
+
+        # クイック新規追加（薬剤・フィルムをここからそのままマスタ登録）
+        with st.expander("＋ 薬剤・フィルムを新規登録する"):
+            with st.form("quick_add_cf"):
+                q1, q2, q3 = st.columns([1, 2, 1])
+                q_cat = q1.selectbox("カテゴリ", ["薬剤", "フィルム", "包材", "衛生資材"])
+                q_nm = q2.text_input("品目名（必須）", placeholder="例：次亜塩素酸Na / アルコール / トップフィルム450mm")
+                q_un = q3.selectbox("単位", ["L", "kg", "本", "巻", "m", "枚", "個", "箱"])
+                q4, q5, q6 = st.columns(3)
+                q_init = q4.number_input("初期在庫", min_value=0.0, value=0.0, step=0.1, format="%.2f")
+                q_pt = q5.number_input("発注点", min_value=0.0, value=2.0, step=0.5, format="%.2f")
+                q_pr = q6.number_input("単価（円/単位）", min_value=0.0, value=0.0, step=10.0, format="%.2f")
+                if st.form_submit_button("💾 この品目を登録する", type="primary", use_container_width=True):
+                    if not q_nm.strip(): st.error("品目名を入力してください。")
+                    elif any(str(s.get("資材名", "")).strip() == q_nm.strip() for s in supplies): st.error("同じ名前の品目が既に登録されています。")
+                    else:
+                        sid_new = f"SUP-{now_jst().strftime('%Y%m%d%H%M%S%f')}"
+                        rec = {"資材ID": sid_new, "資材名": q_nm.strip(), "カテゴリ": q_cat, "発注点": q_pt, "初期在庫": q_init,
+                               "単価": q_pr, "単位": q_un, "画像URL": "", "登録日": str(today_jst()), "表示順": len(supplies) + 1}
+                        new_op = dict(order_points)
+                        new_op[f"__SUPPLY_PRICE_{sid_new}__"] = json.dumps({"price": q_pr, "unit": q_un}, ensure_ascii=False)
+                        sheets.save_supplies(list(supplies) + [rec])
+                        sheets.save_order_points(new_op)
+                        done(f"「{q_nm.strip()}」（{q_cat} / {q_un}）を登録しました。")
+
+    # ───────────────────────────────────────────────
+    # Tab 2: 在庫一覧・入出庫・棚卸（小数入出庫・実単位表示）
+    # ───────────────────────────────────────────────
+    with t_s1:
+        if not supplies_ordered:
+            st.warning("資材が未登録です。「🧪 薬剤・フィルム 日次記録」またはマスタ設定から登録してください。")
+        else:
             cat_list = sorted({str(s.get("カテゴリ") or "").strip() or "未分類" for s in supplies_ordered})
-            cat_options = ["📋 すべて表示"] + [f"{_deterministic_icon(c, _ICON_POOL)} {c}" for c in cat_list]
-            sel_cat_label = st.radio("カテゴリ", cat_options, horizontal=True, key="supply_cat_filter", label_visibility="collapsed")
-            filtered_supplies = supplies_ordered if sel_cat_label == "📋 すべて表示" else [s for s in supplies_ordered if (str(s.get("カテゴリ") or "").strip() or "未分類") == cat_list[cat_options.index(sel_cat_label) - 1]]
-            f_c1, f_c2 = st.columns([2, 1])
-            sup_kw = f_c1.text_input("🔎 資材名で検索", key="sup_kw")
-            only_low = f_c2.checkbox("🚨 要発注のみ", key="sup_only_low")
-            if sup_kw.strip(): filtered_supplies = [s for s in filtered_supplies if sup_kw.strip().lower() in str(s.get("資材名", "")).lower()]
-            if only_low: filtered_supplies = [s for s in filtered_supplies if to_float(s.get("発注点"), 0.0) > 0 and supply_inventory.get(s.get("資材ID"), 0.0) <= to_float(s.get("発注点"), 0.0)]
-            tot_val = sum(supply_inventory.get(s.get("資材ID"), 0.0) * (pb.get(s.get("資材名"), t_s, True)[0] or 0.0) for s in filtered_supplies)
-            st.caption(f"表示 {len(filtered_supplies)}品目 ／ 在庫金額合計 **{tot_val:,.0f} 円**")
-            cols_grid = st.columns(min(3, len(filtered_supplies))) if filtered_supplies else []
-            for idx, s in enumerate(filtered_supplies):
-                sid = s.get("資材ID"); nm = s.get("資材名"); curr_qty = supply_inventory.get(sid, 0.0)
-                s_pt = to_float(s.get("発注点"), 0.0); is_low = s_pt > 0 and curr_qty <= s_pt
-                p_u, _ = pb.get(nm, t_s, True)
-                pr_txt = f"単価 {fmt_yen(p_u)}円 ／ 在庫 {fmt_yen(curr_qty * p_u)}円" if p_u is not None else "単価未設定"
-                with cols_grid[idx % 3]:
-                    with st.container(border=True):
-                        img_html = f'<img src="{s.get("画像URL")}" style="width:60px; height:60px; object-fit:cover; border-radius:8px; margin-right:12px; border:1px solid #e2e8f0;">' if s.get("画像URL") else '<div style="width:60px; height:60px; background:#e2e8f0; border-radius:8px; margin-right:12px; display:flex; align-items:center; justify-content:center; font-size:24px;">📦</div>'
-                        num_col = "#b91c1c" if is_low else "#0f766e"
-                        low_html = f'<div style="text-align:center; color:#b91c1c; font-weight:800; font-size:0.85rem;">🚨 発注点({fmt_kg(s_pt)})以下</div>' if is_low else (f'<div style="text-align:center; color:#64748b; font-size:0.8rem;">発注点: {fmt_kg(s_pt)}</div>' if s_pt > 0 else "")
-                        st.markdown(f'<div style="display:flex; align-items:center; margin-bottom:8px;">{img_html}<div><div style="font-weight:900; font-size:1.1rem;">{nm}</div><div style="font-size:0.8rem; color:#64748b;">🏷️ {s.get("カテゴリ") or "未分類"}</div></div></div>'
-                                    f'<div style="font-size:2.0rem; font-weight:900; color:{num_col}; text-align:center;">{fmt_kg(curr_qty)} <span style="font-size:1rem; color:#64748b;">個</span></div>'
-                                    f'<div style="font-size:0.8rem; color:#475569; text-align:center;">{pr_txt}</div>{low_html}', unsafe_allow_html=True)
-                        with st.popover("🔧 増減・棚卸調整", use_container_width=True):
-                            adj_mode = st.radio("調整方法", ["➕➖ クイック入出庫", "📋 実地数量で確定"], key=f"sup_mode_{sid}", horizontal=True)
-                            op_q = render_operator_selector(f"sup_qop_{sid}")
-                            if "クイック" in adj_mode:
-                                c_amt, c_minus, c_plus = st.columns([2, 1, 1])
-                                q_val = c_amt.number_input("数量", min_value=1, value=1, step=1, key=f"sq_val_{sid}", label_visibility="collapsed")
-                                if c_minus.button("➖ 出庫", key=f"sq_minus_{sid}", use_container_width=True):
-                                    if q_val > curr_qty + 1e-9: st.error(f"在庫({fmt_kg(curr_qty)})より多く出庫できません。")
-                                    else: supply_adjust(sid, -q_val, op_q, "【クイック出庫】"); done(f"{nm} を {q_val} 出庫しました")
-                                if c_plus.button("➕ 入庫", key=f"sq_plus_{sid}", use_container_width=True):
-                                    supply_adjust(sid, q_val, op_q, "【クイック入庫】"); done(f"{nm} を {q_val} 入庫しました")
-                            else:
-                                actual_qty = st.number_input("実在庫数量", min_value=0.0, value=float(round(curr_qty, 2)), step=1.0, key=f"sup_actual_{sid}")
-                                if actual_qty < EPS_QTY: actual_qty = 0.0
-                                diff_qty = round(actual_qty - curr_qty, 4)
-                                reason_txt = st.text_input("調整理由", key=f"sup_adj_reason_{sid}")
-                                if st.button("💾 この実地数量で確定", type="primary", use_container_width=True, key=f"sup_adj_save_{sid}", disabled=abs(diff_qty) <= 0.001):
-                                    supply_adjust(sid, diff_qty, op_q, f"【棚卸調整:実地{fmt_kg(actual_qty)}に更新】{reason_txt}")
-                                    done(f"{nm} の現在庫を {fmt_kg(actual_qty)} に更新しました。")
+            f_c0, f_c1, f_c2 = st.columns([2.2, 1.5, 0.8])
+            with f_c0:
+                sel_cat = st.radio("カテゴリ", ["すべて"] + cat_list, horizontal=True, key="supply_cat_filter", label_visibility="collapsed")
+            sup_kw = f_c1.text_input("資材名で検索", key="sup_kw", label_visibility="collapsed", placeholder="🔎 資材名で検索")
+            only_low = f_c2.checkbox("要発注のみ", key="sup_only_low")
+
+            filtered_supplies = [s for s in supplies_ordered
+                                 if (sel_cat == "すべて" or (str(s.get("カテゴリ") or "").strip() or "未分類") == sel_cat)
+                                 and (not sup_kw.strip() or sup_kw.strip().lower() in str(s.get("資材名", "")).lower())
+                                 and (not only_low or (to_float(s.get("発注点"), 0.0) > 0 and supply_inventory.get(s.get("資材ID"), 0.0) <= to_float(s.get("発注点"), 0.0)))]
+
+            if not filtered_supplies:
+                st.info("該当する資材がありません。")
+            else:
+                cols_grid = st.columns(min(3, len(filtered_supplies)))
+                for idx, s in enumerate(filtered_supplies):
+                    sid = s.get("資材ID"); nm = s.get("資材名"); un = _sup_unit(s); grp = _sup_group(s)
+                    curr_qty = supply_inventory.get(sid, 0.0)
+                    s_pt = to_float(s.get("発注点"), 0.0); is_low = s_pt > 0 and curr_qty <= s_pt
+                    p_u, _ = pb.get(nm, t_s, True)
+                    pr_txt = f"単価 {fmt_yen(p_u)}円/{un}　在庫 {fmt_yen(curr_qty * p_u)}円" if p_u is not None else "単価未設定"
+                    badge = f"<span style='color:#b91c1c;font-weight:700;'>要発注（発注点 {fmt_kg(s_pt)}{un}）</span>" if is_low else (f"発注点 {fmt_kg(s_pt)}{un}" if s_pt > 0 else "")
+                    with cols_grid[idx % 3]:
+                        with st.container(border=True):
+                            img_html = f'<img src="{s.get("画像URL")}" style="width:44px; height:44px; object-fit:cover; border-radius:8px; margin-right:10px; border:1px solid #e2e8f0;">' if s.get("画像URL") else ''
+                            st.markdown(
+                                f'<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">'
+                                f'<div style="display:flex; align-items:center;">{img_html}<div><div style="font-weight:800; font-size:1.0rem;">{nm}</div>'
+                                f'<div style="font-size:0.78rem; color:#64748b;">{grp}</div></div></div>'
+                                f'<div style="font-size:1.55rem; font-weight:800; color:{"#b91c1c" if is_low else "#0f766e"};">{fmt_kg(round(curr_qty, 2))}<span style="font-size:0.85rem; color:#64748b; margin-left:3px;">{un}</span></div></div>'
+                                f'<div style="font-size:0.78rem; color:#64748b; margin-bottom:4px;">{pr_txt} {("／ " + badge) if badge else ""}</div>',
+                                unsafe_allow_html=True
+                            )
+                            with st.popover("入出庫・棚卸", use_container_width=True):
+                                adj_mode = st.radio("調整方法", ["入出庫", "実地棚卸"], key=f"sup_mode_{sid}", horizontal=True)
+                                op_q = render_operator_selector(f"sup_qop_{sid}")
+                                if adj_mode == "入出庫":
+                                    c_amt, c_minus, c_plus = st.columns([1.8, 1, 1])
+                                    q_val = c_amt.number_input(f"数量({un})", min_value=0.1, value=1.0, step=0.5, format="%.2f", key=f"sq_val_{sid}")
+                                    if c_minus.button("− 出庫", key=f"sq_minus_{sid}", use_container_width=True):
+                                        if q_val > curr_qty + 1e-6: st.error(f"在庫({fmt_kg(curr_qty)}{un})を超えています。")
+                                        else: supply_adjust(sid, -q_val, op_q, "【クイック出庫】"); done(f"{nm} を -{fmt_kg(q_val)}{un} 出庫しました")
+                                    if c_plus.button("+ 入庫", key=f"sq_plus_{sid}", use_container_width=True):
+                                        supply_adjust(sid, q_val, op_q, "【クイック入庫】"); done(f"{nm} を +{fmt_kg(q_val)}{un} 入庫しました")
+                                else:
+                                    actual_qty = st.number_input(f"実在庫数量({un})", min_value=0.0, value=float(round(curr_qty, 2)), step=0.5, format="%.2f", key=f"sup_actual_{sid}")
+                                    if actual_qty < EPS_QTY: actual_qty = 0.0
+                                    diff_qty = round(actual_qty - curr_qty, 4)
+                                    reason_txt = st.text_input("調整理由", key=f"sup_adj_reason_{sid}")
+                                    if st.button("実地数量で確定", type="primary", use_container_width=True, key=f"sup_adj_save_{sid}", disabled=abs(diff_qty) <= 0.001):
+                                        supply_adjust(sid, diff_qty, op_q, f"【棚卸調整:実地{fmt_kg(actual_qty)}{un}】{reason_txt}")
+                                        done(f"{nm} の現在庫を {fmt_kg(actual_qty)}{un} に更新しました。")
+
+    # ───────────────────────────────────────────────
+    # Tab 3: ログ管理（薬剤・フィルム絞り込み＋実単位）
+    # ───────────────────────────────────────────────
     with t_s2:
         if not supply_logs: st.info("資材ログはありません。")
         else:
-            id_name_map = {s.get("資材ID"): s.get("資材名") for s in supplies}
+            id_map_s = {s.get("資材ID"): s for s in supplies}
             df_logs = ensure_cols(pd.DataFrame(supply_logs), ["ログID", "登録日", "資材ID", "処理", "数量", "作業者", "備考", "登録日時"])
-            df_logs["資材名"] = df_logs["資材ID"].map(id_name_map).fillna("（削除済み資材）")
+            df_logs["資材名"] = df_logs["資材ID"].map(lambda x: id_map_s.get(x, {}).get("資材名", "（削除済み資材）"))
+            df_logs["区分"] = df_logs["資材ID"].map(lambda x: _sup_group(id_map_s[x]) if x in id_map_s else "不明")
+            df_logs["単位"] = df_logs["資材ID"].map(lambda x: _sup_unit(id_map_s[x]) if x in id_map_s else "個")
             s_l, e_l = period_picker("sup_log", default="直近30日")
-            f1, f2 = st.columns(2)
-            sup_sel = f1.multiselect("資材", sorted(df_logs["資材名"].unique()), key="sup_log_sel")
-            act_sel = f2.multiselect("処理", ["入荷", "使用"], key="sup_log_act")
+            f1, f2, f3 = st.columns(3)
+            grp_sel = f1.multiselect("区分", sorted(df_logs["区分"].unique()), key="sup_log_grp")
+            sup_sel = f2.multiselect("品目", sorted(df_logs["資材名"].unique()), key="sup_log_sel")
+            act_sel = f3.multiselect("処理", ["入荷", "使用"], key="sup_log_act")
             m = in_period(df_logs["登録日"], s_l, e_l)
+            if grp_sel: m &= df_logs["区分"].isin(grp_sel)
             if sup_sel: m &= df_logs["資材名"].isin(sup_sel)
             if act_sel: m &= df_logs["処理"].isin(act_sel)
             df_logs_sorted = df_logs[m].sort_values(["登録日", "登録日時"], ascending=False)
-            cols_log = ["登録日", "資材名", "処理", "数量", "作業者", "備考"]
+            cols_log = ["登録日", "区分", "資材名", "処理", "数量", "単位", "作業者", "備考"]
             st.dataframe(fmt_df_numeric(df_logs_sorted[cols_log].head(200), ["数量"]), use_container_width=True, hide_index=True)
-            if not df_logs_sorted.empty: download_buttons({"資材ログ": df_logs_sorted[cols_log]}, f"資材ログ_{today_jst()}", "suplog_dl")
-            sec_title("🚨 ログの取り消し・削除")
-            log_options = {f"{r.get('登録日','')} / {r.get('資材名','')} / {r.get('処理','')} {fmt_kg(r.get('数量',0))} / {r.get('作業者','')}（{r.get('ログID','')}）": r.get("ログID", "") for _, r in df_logs_sorted.head(30).iterrows()}
+            if not df_logs_sorted.empty: download_buttons({"資材・薬剤・フィルムログ": df_logs_sorted[cols_log]}, f"資材ログ_{today_jst()}", "suplog_dl")
+            sec_title("ログの取り消し・削除")
+            log_options = {f"{r.get('登録日','')} / {r.get('資材名','')} / {r.get('処理','')} {fmt_kg(r.get('数量',0))}{r.get('単位','')} / {r.get('作業者','')}（{r.get('ログID','')}）": r.get("ログID", "") for _, r in df_logs_sorted.head(30).iterrows()}
             if log_options:
                 sel_log = st.selectbox("削除するログを選択（直近30件）", list(log_options.keys()))
                 if st.button("🗑️ このログを削除", type="primary", disabled=not st.checkbox("在庫数が変わることを理解しました", key="sup_log_del_ok")):
                     sheets.delete_supply_log(log_options[sel_log]); done("ログを削除しました。", "warn")
-
 # ════════════════════════════════════════════════════════════════
 #  🔍 トレース
 # ════════════════════════════════════════════════════════════════
