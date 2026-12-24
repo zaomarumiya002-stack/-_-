@@ -103,13 +103,25 @@ table.rsheet td.water { background: #f8fafc; color: #64748b; }
 table.rsheet td.kg { font-weight: 900; font-size: 1.02rem; }
 .corr-badge { display: inline-block; background: var(--c-warn-bg); border: 1px solid #f59e0b; color: #78350f; border-radius: 999px; padding: 1px 10px; font-size: 0.8rem; font-weight: 800; }
 @media (max-width: 640px) {
-    .block-container { padding: 0.8rem 0.5rem !important; }
+    .block-container, div[data-testid="stMainBlockContainer"] { padding: 3.4rem 0.5rem 1rem 0.5rem !important; }
     div[data-testid="stColumn"] { min-width: calc(50% - 1rem) !important; }
     .form-card { padding: 14px; }
 }
 
-/* ── コンパクト表示（スクロールを減らす） ── */
-.block-container { padding-top: 0.6rem !important; padding-bottom: 1rem !important; max-width: 1560px !important; }
+/* ── コンパクト表示（スクロールを減らす／上部白帯との重なり防止） ── */
+header[data-testid="stHeader"] {
+    background-color: transparent !important;
+    height: 2.6rem !important;
+    pointer-events: none;
+}
+header[data-testid="stHeader"] * {
+    pointer-events: auto;
+}
+.block-container, div[data-testid="stMainBlockContainer"] {
+    padding-top: 3.5rem !important;
+    padding-bottom: 1rem !important;
+    max-width: 1560px !important;
+}
 div[data-testid="stVerticalBlock"] { gap: 0.5rem !important; }
 .main-header { padding: 8px 16px !important; margin-bottom: 6px !important; border-left-width: 6px !important; border-radius: 12px !important; }
 .main-header h1 { font-size: 1.2rem !important; margin: 0 !important; }
