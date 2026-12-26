@@ -1498,7 +1498,7 @@ def render_brew_grid(records, kp, readonly=False):
         layout = "pack" if c_r2.radio("列の並び", ["🧪 原料ごとの列", "⬅️ 左詰め（記録ごとに原料を左から順に）"], horizontal=True, key=f"{kp}_layout").startswith("⬅️") else "col"
     else:
         c_a, c_b = st.columns([3, 1])
-        extra = c_a.multiselect("➕ 記録に無い原料を入力したいときは、ここで列を追加", [x for x in sorted_materials() if x not in order], key=f"{kp}_extra")
+        extra = [] if kp == "recent_grid" else c_a.multiselect("➕ 記録に無い原料を入力したいときは、ここで列を追加", [x for x in sorted_materials() if x not in order], key=f"{kp}_extra")
         show_ratio = c_b.checkbox("配合比(%)を表示", value=True, key=f"{kp}_ratio")
     order += extra
     rows = []
@@ -3371,9 +3371,17 @@ if page == "🏭 製造仕込み":
 
     sec_title("🧾 直近5件の製造履歴（配合帳票）")
     recent5 = sorted(brewing, key=lambda b: (str(b.get("仕込日", "")), str(b.get("登録日時", "")), to_float(b.get("仕込No"))), reverse=True)[:5]
-    render_brew_grid(recent5, "recent_grid")
+    if st.checkbox("✏️ 入力ミスを修正する", key="recent_edit"):
+        render_brew_grid(recent5, "recent_grid")
+    elif recent5:
+        v5 = brewing_view_df(pd.DataFrame(recent5))
+        st.dataframe(fmt_df_numeric(v5[["仕込日", "仕込No", "品名", "担当者", "仕込量(kg)", "石灰水(L)", "原料内訳（全原料の投入量）", "修正", "備考"]], ["仕込量(kg)", "石灰水(L)"]),
+                     use_container_width=True, hide_index=True)
+    else:
+        st.caption("製造記録はまだありません。")
     render_record_export("brw", recent5, "直近5件", "recent_rec", label="📥 この5件を記録帳票（Excel）で出力")
-    render_correction_log(brew_corrections, "recent_corr_log", limit=10)
+    with st.expander("📝 修正記録を見る"):
+        render_correction_log(brew_corrections, "recent_corr_log", limit=10)
 
     sec_title(f"📅 本日の製造記録（{today_jst()}）")
     t_s = str(today_jst())
