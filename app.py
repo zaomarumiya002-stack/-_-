@@ -168,6 +168,34 @@ div[class*="st-key-pk_sub_men_"] button { border-color:#7c3aed !important; }
 div[class*="st-key-pk_sub_men_"] button[kind="primary"] { background:#6d28d9 !important; }
 div[class*="st-key-pk_sub_men_"] button[kind="primary"] p { color:#fff !important; }
 .prod-banner.pb-men { background:#6d28d9; color:#fff !important; border:3px solid #7c3aed; }
+
+/* ── 100%表示向け：コンパクト＋緑系 ── */
+html { font-size:15px; }
+.stApp { background:#f4f6f4 !important; }
+.block-container, div[data-testid="stMainBlockContainer"] { padding:2.8rem 1.5rem 2rem !important; max-width:1280px !important; }
+div[data-testid="stVerticalBlock"] { gap:.5rem !important; }
+.main-header { background:#14532d !important; padding:8px 18px !important; border-radius:10px !important; margin:0 !important; }
+.main-header h1 { font-size:1.25rem !important; padding:0 !important; }
+.section-title { border-left-color:#15803d; font-size:1.15rem !important; margin:8px 0 0 !important; }
+.step-label { font-size:.95rem; font-weight:800; color:#374151; margin:2px 0 0 !important; }
+div[class*="st-key-pk_"] button { min-height:42px !important; padding:4px 10px !important; border-width:2px !important; border-radius:9px !important; }
+div[class*="st-key-pk_"] button p { font-size:1.05rem !important; line-height:1.3; }
+div[class*="st-key-pk_line_"] button[kind="primary"], div[class*="st-key-pk_prod_"] button[kind="primary"] { background:#15803d !important; border-color:#15803d !important; box-shadow:0 0 0 3px #bbf7d0 !important; }
+div[class*="st-key-pk_sub_"] button[kind="primary"] { box-shadow:0 0 0 3px #bbf7d0 !important; }
+.prod-banner { font-size:1.2rem; padding:6px 14px; border-radius:9px; }
+div[data-baseweb="input"], div[data-baseweb="select"] > div, div[data-testid="stNumberInputContainer"] { min-height:40px !important; background:#fff !important; border:1px solid #cbd5d1 !important; }
+div[data-testid="stNumberInputContainer"] div[data-baseweb="input"] { border:0 !important; }
+.stButton button, .stDownloadButton button, .stFormSubmitButton button { min-height:40px !important; padding:5px 14px !important; }
+.stButton button[kind="primary"], .stDownloadButton button[kind="primary"], .stFormSubmitButton button[kind="primary"] { background:#15803d !important; }
+[data-testid="stSidebar"] { background:#e7ede9 !important; border-right:1px solid #cbd5d1; }
+[data-testid="stSidebar"] p, [data-testid="stSidebar"] label, [data-testid="stSidebar"] button * { color:#1f2937 !important; }
+[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] { gap:.3rem !important; }
+[data-testid="stSidebar"] .stButton button { background:#fff !important; border:1px solid #cbd5d1 !important; min-height:36px !important; padding:3px 10px !important; }
+[data-testid="stSidebar"] .stButton button[kind="primary"] { background:#15803d !important; border-color:#15803d !important; }
+[data-testid="stSidebar"] .stButton button[kind="primary"] * { color:#fff !important; }
+.side-title { color:#14532d; font-size:1.15rem; }
+.side-box { background:#fff; color:#1f2937; padding:6px 12px; }
+.side-box b { color:#14532d; font-size:1.2rem; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -3158,20 +3186,20 @@ if page == "🏭 製造仕込み":
     BASE_BIG_CAT_ORDER = ["プラント", "OKM", "手詰め"]
     dynamic_cats = {v["大カテゴリ"] for v in p_recipes.values() if v.get("大カテゴリ")}
     big_cats = list(BASE_BIG_CAT_ORDER) + sorted(dynamic_cats - set(BASE_BIG_CAT_ORDER))
-    big_cat = pick_box("① ライン", big_cats, "sel_line", "line", lambda c: f"{big_cat_icon(c)} {c}") if big_cats else None
+    big_cat = pick_box("① ライン", big_cats, "sel_line", "line", lambda c: f"{big_cat_icon(c)} {c}", per_row=6) if big_cats else None
 
     SUB_CAT_ORDER = ["黒", "白", "耐冷", "ショクカイ", "めん", "その他"]
     sub_cats_set = {v["中カテゴリ"] for v in p_recipes.values() if v.get("大カテゴリ") == big_cat and v.get("中カテゴリ")} if big_cat else set()
     sub_cats = sorted(sub_cats_set, key=lambda c: (SUB_CAT_ORDER.index(c) if c in SUB_CAT_ORDER else len(SUB_CAT_ORDER), c))
     sub_str = None
     if big_cat and len(sub_cats) > 1:
-        sub_str = pick_box("② 種別", sub_cats, "sel_sub", "sub", lambda c: f"{sub_cat_icon(c)} {c}")
+        sub_str = pick_box("② 種別", sub_cats, "sel_sub", "sub", lambda c: f"{sub_cat_icon(c)} {c}", per_row=6)
     elif sub_cats: sub_str = sub_cats[0]
 
     filtered_opts = [k for k, v in p_recipes.items() if v.get("大カテゴリ") == big_cat and v.get("中カテゴリ") == sub_str] if big_cat and sub_str else []
     selected_p = None; active_recipe = []
     if filtered_opts:
-        selected_p = pick_box("③ 製品", filtered_opts, "sel_prod", "prod", lambda k: f"{product_icon(k)} {k}", per_row=3)
+        selected_p = pick_box("③ 製品", filtered_opts, "sel_prod", "prod", lambda k: f"{product_icon(k)} {k}", per_row=4)
         active_recipe = p_recipes.get(selected_p, {}).get("成分", [])
 
     if not active_recipe: st.info("👆 製品を選択してください。（レシピ未登録の場合は「マスタ設定 → レシピ」で登録）")
