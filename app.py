@@ -196,6 +196,18 @@ div[data-testid="stNumberInputContainer"] div[data-baseweb="input"] { border:0 !
 .side-title { color:#14532d; font-size:1.15rem; }
 .side-box { background:#fff; color:#1f2937; padding:6px 12px; }
 .side-box b { color:#14532d; font-size:1.2rem; }
+
+/* ── 重なり解消：Streamlit標準の下方向マイナス余白を打ち消す ── */
+div[data-testid="stMarkdownContainer"] { margin-bottom:0 !important; }
+div[data-testid="stMarkdownContainer"] p:last-child { margin-bottom:0 !important; }
+div[data-testid="stVerticalBlock"] { gap:.7rem !important; }
+[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] { gap:.4rem !important; }
+[data-testid="stHeaderActionElements"] { display:none !important; }
+.main-header h1, .side-title { line-height:1.5 !important; }
+.step-label { line-height:1.6; margin-top:6px !important; }
+.prod-banner { margin:8px 0 0 !important; line-height:1.6; }
+.section-title { line-height:1.6; margin-top:12px !important; }
+.side-box { line-height:1.7; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -3205,8 +3217,9 @@ if page == "🏭 製造仕込み":
     if not active_recipe: st.info("👆 製品を選択してください。（レシピ未登録の場合は「マスタ設定 → レシピ」で登録）")
     else:
         st.markdown(f'<div class="prod-banner pb-{CAT_CODE.get(sub_str, 'etc')}">⚖️ {big_cat} ▶ {sub_str} ▶ {selected_p}</div>', unsafe_allow_html=True)
-        c_d, c_s, c_l = st.columns(3)
-        c_o, c_r = st.columns([1, 2])
+        _box = st.container(border=True)
+        c_d, c_s, c_l = _box.columns(3)
+        c_o, c_r = _box.columns([1, 2])
         with c_d: brew_date = st.date_input("📅 仕込日", value=today_jst())
         with c_s: target_size = st.number_input("🏭 仕込量 (kg)", min_value=0.0, value=100.0, step=10.0, key="t_size", format="%.0f")
         with c_l: lime_water_size = st.number_input("💧 石灰水 (L)", min_value=0.0, value=0.0, step=1.0, key="l_size", format="%.10g")
