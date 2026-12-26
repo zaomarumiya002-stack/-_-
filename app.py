@@ -97,6 +97,28 @@ header[data-testid="stHeader"] { background:transparent !important; }
   .block-container, div[data-testid="stMainBlockContainer"] { padding:3.6rem .8rem 2rem !important; }
   div[data-testid="stColumn"] { min-width:calc(50% - 1rem) !important; }
 }
+
+/* ── 読みやすさ・識別性 ── */
+html { font-size:17.5px; }
+div[data-testid="stWidgetLabel"] p { font-size:1rem !important; font-weight:700 !important; }
+div[data-testid="stCaptionContainer"] p { font-size:.95rem !important; color:#515154 !important; }
+div[data-testid="stRadio"] div[role="radiogroup"] > label p { font-size:1.12rem !important; }
+div[data-testid="stRadio"] div[role="radiogroup"] > label { min-height:52px; border-width:2px; }
+div[data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) { background:#0071e3; box-shadow:none; }
+div[data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) p { color:#fff !important; }
+[data-testid="stSidebar"] div[data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) { background:#0071e3; }
+.section-title { font-size:1.35rem !important; border-left:6px solid #0071e3; padding-left:10px !important; }
+.alert-box { font-size:1.05rem; border-left:8px solid currentColor !important; }
+div[data-testid="stNumberInputContainer"] input { font-size:1.35rem !important; }
+.stButton button p, .stDownloadButton button p, .stFormSubmitButton button p { font-size:1.08rem !important; }
+button[data-baseweb="tab"] p { font-size:1.1rem !important; font-weight:700 !important; }
+table.rsheet { font-size:1.05rem; } .rsheet-big table.rsheet { font-size:1.2rem; }
+table.rsheet th { color:#1d1d1f; background:#e8f2fd; }
+table.rsheet td.kg { font-size:1.55rem; }
+.ing-ratio-v { font-size:1.9rem; } .ing-ratio-l, .ing-calc { font-size:.95rem; color:#515154; }
+.ing-name { font-size:1.45rem; font-weight:800; padding:8px 14px; border-radius:10px; border-left:10px solid; }
+.ing-konjac { background:#f1ecfb; border-color:#6f42c1; } .ing-lime { background:#fff3e0; border-color:#e8850c; }
+.ing-sea { background:#e9f6ec; border-color:#248a3d; } .ing-other { background:#eef1f4; border-color:#5b6b7c; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -3129,7 +3151,7 @@ if page == "🏭 製造仕込み":
                     continue
 
                 with st.container(border=True):
-                    st.markdown(f"<div class='ing-card'></div><div style='font-size:1.3rem; font-weight:900;'>{icon} {r_name}</div>", unsafe_allow_html=True)
+                    st.markdown(f"<div class='ing-card'></div><div class='ing-name ing-{"konjac" if is_konjac else "lime" if is_lime else "sea" if "海藻" in r_name else "other"}'>{icon} {r_name}</div>", unsafe_allow_html=True)
                     if is_lime and lime_msg: st.markdown(f"<div style='font-size:0.9rem; color:#b45309; font-weight:800; margin-top:4px;'>{lime_msg}</div>", unsafe_allow_html=True)
                     if is_konjac:
                         blend_mode = st.radio("ブレンドモード", ["単一 (1種)", "2種ブレンド", "3種ブレンド"], key=f"kb_{selected_p}_{i}", horizontal=True, label_visibility="collapsed")
