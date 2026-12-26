@@ -140,6 +140,34 @@ div[data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) p {
 .side-box { background:#2b3648; border-radius:10px; padding:12px 16px; color:#e2e8f0; }
 .side-box b { font-size:1.5rem; color:#fff; margin-right:2px; }
 [data-testid="stSidebar"] .alert-box, [data-testid="stSidebar"] .alert-box * { color:#8a5300 !important; }
+.prod-banner { padding:12px 18px; border-radius:14px; background:#e8f2fd; color:#111827; }
+
+/* ── 枠付き選択ボタン ── */
+div[data-testid="stRadio"] [role="radiogroup"] label { border:2px solid #9ca3af; border-radius:999px; padding:8px 16px !important; }
+div[class*="st-key-pk_"] button { min-height:60px !important; border-radius:14px !important; border:3px solid #64748b !important; background:#fff !important; }
+div[class*="st-key-pk_"] button p { font-size:1.25rem !important; font-weight:800 !important; color:#111827 !important; }
+div[class*="st-key-pk_"] button[kind="primary"] { background:#1d4ed8 !important; border-color:#1d4ed8 !important; box-shadow:0 0 0 4px #bfdbfe !important; }
+div[class*="st-key-pk_"] button[kind="primary"] p { color:#fff !important; }
+div[class*="st-key-pk_sub_kuro_"] button { border-color:#111827 !important; }
+div[class*="st-key-pk_sub_kuro_"] button[kind="primary"] { background:#111827 !important; }
+div[class*="st-key-pk_sub_kuro_"] button[kind="primary"] p { color:#fff !important; }
+.prod-banner.pb-kuro { background:#111827; color:#fff !important; border:3px solid #111827; }
+div[class*="st-key-pk_sub_shiro_"] button { border-color:#d97706 !important; }
+div[class*="st-key-pk_sub_shiro_"] button[kind="primary"] { background:#fff7d6 !important; }
+div[class*="st-key-pk_sub_shiro_"] button[kind="primary"] p { color:#111827 !important; }
+.prod-banner.pb-shiro { background:#fff7d6; color:#111827 !important; border:3px solid #d97706; }
+div[class*="st-key-pk_sub_cold_"] button { border-color:#0891b2 !important; }
+div[class*="st-key-pk_sub_cold_"] button[kind="primary"] { background:#0e7490 !important; }
+div[class*="st-key-pk_sub_cold_"] button[kind="primary"] p { color:#fff !important; }
+.prod-banner.pb-cold { background:#0e7490; color:#fff !important; border:3px solid #0891b2; }
+div[class*="st-key-pk_sub_shoku_"] button { border-color:#15803d !important; }
+div[class*="st-key-pk_sub_shoku_"] button[kind="primary"] { background:#166534 !important; }
+div[class*="st-key-pk_sub_shoku_"] button[kind="primary"] p { color:#fff !important; }
+.prod-banner.pb-shoku { background:#166534; color:#fff !important; border:3px solid #15803d; }
+div[class*="st-key-pk_sub_men_"] button { border-color:#7c3aed !important; }
+div[class*="st-key-pk_sub_men_"] button[kind="primary"] { background:#6d28d9 !important; }
+div[class*="st-key-pk_sub_men_"] button[kind="primary"] p { color:#fff !important; }
+.prod-banner.pb-men { background:#6d28d9; color:#fff !important; border:3px solid #7c3aed; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -3106,6 +3134,22 @@ def _ing_row(title, calc_kg, adj_key, mat, lot_key):
     _stock_caption(mat, lot, act)
     return act, lot
 
+CAT_CODE = {"プラント": "plant", "OKM": "okm", "手詰め": "hand", "黒": "kuro", "白": "shiro", "耐冷": "cold", "ショクカイ": "shoku", "めん": "men"}
+
+def pick_box(title, options, state_key, kind, fmt, per_row=4):
+    """枠付きボタンで1つ選ぶ。選択中は ✔ と塗りつぶしで表示"""
+    if st.session_state.get(state_key) not in options:
+        st.session_state[state_key] = options[0]
+    cur = st.session_state[state_key]
+    step_label(title)
+    for start in range(0, len(options), per_row):
+        cols = st.columns(per_row)
+        for i, (col, o) in enumerate(zip(cols, options[start:start + per_row]), start):
+            col.button(("✔ " if o == cur else "") + fmt(o), key=f"pk_{kind}_{CAT_CODE.get(o, 'etc')}_{i}",
+                       on_click=st.session_state.__setitem__, args=(state_key, o),
+                       type="primary" if o == cur else "secondary", use_container_width=True)
+    return cur
+
 if page == "🏭 製造仕込み":
     page_header("🏭 製造仕込み記録", "投入量は完全自動計算されます。微調整も可能です。保存前に在庫とロットを自動チェックします。")
     p_recipes = {r.get("品名", "未定義"): {"大カテゴリ": r.get("大カテゴリ", "その他"), "中カテゴリ": r.get("中カテゴリ", "その他"), "成分": safe_parse_recipe(r.get("配合JSON"))} for r in recipes_raw if r.get("大カテゴリ") != "調味料"}
@@ -3114,31 +3158,25 @@ if page == "🏭 製造仕込み":
     BASE_BIG_CAT_ORDER = ["プラント", "OKM", "手詰め"]
     dynamic_cats = {v["大カテゴリ"] for v in p_recipes.values() if v.get("大カテゴリ")}
     big_cats = list(BASE_BIG_CAT_ORDER) + sorted(dynamic_cats - set(BASE_BIG_CAT_ORDER))
-    big_cat_labels = [f"{big_cat_icon(c)} {c}" for c in big_cats]
-    sel_big_label = st.radio("ライン", big_cat_labels, horizontal=True) if big_cats else None
-    big_cat = big_cats[big_cat_labels.index(sel_big_label)] if sel_big_label else None
+    big_cat = pick_box("① ライン", big_cats, "sel_line", "line", lambda c: f"{big_cat_icon(c)} {c}") if big_cats else None
 
     SUB_CAT_ORDER = ["黒", "白", "耐冷", "ショクカイ", "めん", "その他"]
     sub_cats_set = {v["中カテゴリ"] for v in p_recipes.values() if v.get("大カテゴリ") == big_cat and v.get("中カテゴリ")} if big_cat else set()
     sub_cats = sorted(sub_cats_set, key=lambda c: (SUB_CAT_ORDER.index(c) if c in SUB_CAT_ORDER else len(SUB_CAT_ORDER), c))
     sub_str = None
     if big_cat and len(sub_cats) > 1:
-        sub_cat_labels = [f"{sub_cat_icon(c)} {c}" for c in sub_cats]
-        sel_sub_label = st.radio("種別", sub_cat_labels, horizontal=True)
-        sub_str = sub_cats[sub_cat_labels.index(sel_sub_label)]
+        sub_str = pick_box("② 種別", sub_cats, "sel_sub", "sub", lambda c: f"{sub_cat_icon(c)} {c}")
     elif sub_cats: sub_str = sub_cats[0]
 
     filtered_opts = [k for k, v in p_recipes.items() if v.get("大カテゴリ") == big_cat and v.get("中カテゴリ") == sub_str] if big_cat and sub_str else []
     selected_p = None; active_recipe = []
     if filtered_opts:
-        opt_labels = [f"{product_icon(k)} {k}" for k in filtered_opts]
-        sel_label = st.radio("製品", opt_labels, horizontal=True)
-        selected_p = filtered_opts[opt_labels.index(sel_label)]
+        selected_p = pick_box("③ 製品", filtered_opts, "sel_prod", "prod", lambda k: f"{product_icon(k)} {k}", per_row=3)
         active_recipe = p_recipes.get(selected_p, {}).get("成分", [])
 
     if not active_recipe: st.info("👆 製品を選択してください。（レシピ未登録の場合は「マスタ設定 → レシピ」で登録）")
     else:
-        st.markdown(f'<div class="prod-banner">⚖️ {selected_p}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="prod-banner pb-{CAT_CODE.get(sub_str, 'etc')}">⚖️ {big_cat} ▶ {sub_str} ▶ {selected_p}</div>', unsafe_allow_html=True)
         c_d, c_s, c_l = st.columns(3)
         c_o, c_r = st.columns([1, 2])
         with c_d: brew_date = st.date_input("📅 仕込日", value=today_jst())
