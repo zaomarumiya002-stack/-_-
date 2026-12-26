@@ -3214,6 +3214,7 @@ if page == "🏭 製造仕込み":
         selected_p = pick_box("③ 製品", filtered_opts, "sel_prod", "prod", lambda k: f"{product_icon(k)} {k}", per_row=4)
         active_recipe = p_recipes.get(selected_p, {}).get("成分", [])
 
+    _syn = None
     if not active_recipe: st.info("👆 製品を選択してください。（レシピ未登録の場合は「マスタ設定 → レシピ」で登録）")
     else:
         st.markdown(f'<div class="prod-banner pb-{CAT_CODE.get(sub_str, 'etc')}">⚖️ {big_cat} ▶ {sub_str} ▶ {selected_p}</div>', unsafe_allow_html=True)
@@ -3227,8 +3228,6 @@ if page == "🏭 製造仕込み":
         with c_r: brew_remarks = st.text_input("📝 備考（任意）", placeholder="特記事項", key="brew_remarks")
 
         if target_size > 0:
-            sec_title("⚖️ 配合表（配合比・投入量・ロット）")
-            _ov = st.container()
             submitted_ingredients, blend_errors = [], []
             lime_cfg = parse_lime_config(order_points, product_name=selected_p)
             lime_boost_active = is_lime_boost_active(lime_cfg, brew_date)
@@ -3326,10 +3325,9 @@ if page == "🏭 製造仕込み":
                                 s_act_kg, s_lot = _ing_row(f"投入量（{s_mat}）", need_kg, f"adj_season_{selected_p}_{sr_idx}_{si}", s_mat, f"lot_season_{selected_p}_{sr_idx}_{si}")
                                 submitted_ingredients.append({"原料名": s_mat, "kg": s_act_kg, "lot": s_lot})
 
-            with _ov:
+            if True:
                 _syn = {"仕込量(kg)": target_size, "石灰水(L)": lime_water_size,
                         "その他添加物": ", ".join(f"{i_['原料名']}:{round(i_['kg'], 3)}kg({i_['lot']})" for i_ in submitted_ingredients)}
-                st.markdown(f'<div class="rsheet-big">{recipe_sheet_html(_syn)}</div>', unsafe_allow_html=True)
 
             # 保存前チェック（ロット在庫確認表は削除済み／ロット横の残量表示で確認）
             errors, warns = list(blend_errors), []
@@ -3366,6 +3364,10 @@ if page == "🏭 製造仕込み":
                     if any(key.startswith(p) for p in ("adj_", "last_calc_", "lot_", "btn_", "kb_", "kr_", "km", "blend_tgt_", "use_season_", "season_vol_", "rbtn_", "brew_ack", "brew_remarks")):
                         del st.session_state[key]
                 done(f"✅ 製造記録を登録しました（仕込No. {next_no} ／ {selected_p} {fmt_kg(target_size)}kg ／ 担当 {operator}）")
+
+    if _syn:
+        sec_title("⚖️ 配合表（配合比・投入量・ロット）")
+        st.markdown(f'<div class="rsheet-big">{recipe_sheet_html(_syn)}</div>', unsafe_allow_html=True)
 
     sec_title("🧾 直近5件の製造履歴（配合帳票）")
     recent5 = sorted(brewing, key=lambda b: (str(b.get("仕込日", "")), str(b.get("登録日時", "")), to_float(b.get("仕込No"))), reverse=True)[:5]
@@ -3495,7 +3497,7 @@ elif page == "📝 発注管理":
             if oo.get("発注ID") == oid: oo.update(upd)
         save_purchase_orders(order_points, orders)
 
-    t_new, t_list, t_vnd = st.tabs(["➕ 新規発注登録", f"📋 発注一覧・入荷処理（未入荷 {len(pending_orders)}件）", "📇 発注先一覧（連絡先）"])
+    t_list, t_new, t_vnd = st.tabs([f"📋 発注状況（未入荷 {len(pending_orders)}件）", "➕ 新規発注登録", "📇 発注先一覧（連絡先）"])
     with t_new:
         order_category = st.radio("🏷️ 発注区分", ["🥦 原材料", "🧻 衛生資材・消耗品"], horizontal=True)
         is_raw_mat = "原材料" in order_category
@@ -3534,6 +3536,29 @@ elif page == "📝 発注管理":
     with t_list:
         if not pending_orders: st.info("未入荷の発注はありません。")
         today_s = str(today_jst())
+        board, counts = [], {"🔴": 0, "🟠": 0, "🟡": 0, "🔵": 0}
+        for o in sorted(pending_orders, key=lambda x: str(parse_any_date(x.get("納品予定日")) or "9999")):
+            d = parse_any_date(o.get("納品予定日"))
+            left = (d - today_jst()).days if d else None
+            if left is None: mark, label = "🔵", "予定日なし"
+            elif left < 0: mark, label = "🔴", f"{-left}日超過"
+            elif left == 0: mark, label = "🟠", "本日納品"
+            elif left <= 3: mark, label = "🟡", f"あと{left}日"
+            else: mark, label = "🔵", f"あと{left}日"
+            counts[mark] += 1
+            amt = to_float(o.get("金額")) or to_float(o.get("単価")) * to_float(o.get("個数"))
+            board.append({"状況": f"{mark} {label}", "納品予定日": d.isoformat() if d else "─", "品目": o.get("原料名"), "発注先": o.get("メーカー"),
+                          "個数": fmt_kg(o.get("個数")), "金額(円)": fmt_yen(amt) if amt > 0 else "未入力", "発注日": o.get("発注日")})
+        if board:
+            k1, k2, k3, k4 = st.columns(4)
+            k1.metric("🔴 納期超過", f"{counts['🔴']} 件")
+            k2.metric("🟠 本日納品", f"{counts['🟠']} 件")
+            k3.metric("🟡 3日以内", f"{counts['🟡']} 件")
+            k4.metric("🔵 それ以降・未定", f"{counts['🔵']} 件")
+            colors = {"🔴": "#fee2e2", "🟠": "#ffedd5", "🟡": "#fef9c3"}
+            st.dataframe(pd.DataFrame(board).style.apply(lambda r: [f"background-color: {colors.get(r['状況'][0], '#ffffff')}"] * len(r), axis=1),
+                         use_container_width=True, hide_index=True)
+            sec_title("✅ 入荷処理・取消")
         for o in sorted(pending_orders, key=lambda x: str(x.get("納品予定日", ""))):
             is_raw_order = (o.get("発注区分", "原材料") == "原材料")
             due = str(o.get("納品予定日", ""))
