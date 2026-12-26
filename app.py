@@ -54,107 +54,49 @@ def today_jst():
 # ════════════════════════════════════════════════════════════════
 st.markdown("""
 <style>
-:root {
-    --c-bg: #f4f6f7; --c-surface: #ffffff; --c-primary: #0f766e; --c-primary-hover: #0b5c56;
-    --c-primary-soft: #e6f2f1; --c-secondary: #1e293b; --c-muted: #64748b; --c-border: #dbe2e6;
-    --c-input-border: #a8b3ba; --c-danger: #b91c1c; --c-danger-bg: #fdf1f1; --c-success: #15803d;
-    --c-warn: #b45309; --c-warn-bg: #fffbeb;
-    --c-water: #94a3b8; --radius-lg: 16px; --radius-md: 10px; --radius-sm: 8px;
-    --shadow-card: 0 2px 6px -1px rgba(15,23,42,0.08);
+/* ── Apple風：余白・静かな面・1色のアクセント ── */
+html, body, .stApp { background:#f5f5f7 !important; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",sans-serif !important; font-variant-numeric:tabular-nums; }
+h1,h2,h3,h4,p,label { color:#1d1d1f; }
+.block-container, div[data-testid="stMainBlockContainer"] { max-width:1200px !important; padding:3.8rem 2rem 3rem !important; }
+div[data-testid="stVerticalBlock"] { gap:1rem !important; }
+.main-header { background:transparent; box-shadow:none; border:0; padding:0 !important; margin:0 0 4px !important; }
+.main-header h1 { font-size:1.75rem !important; font-weight:700 !important; }
+.section-title { font-size:1.2rem !important; font-weight:700; border:0; margin:20px 0 4px !important; padding:0 !important; }
+div[data-testid="stVerticalBlockBorderWrapper"] { background:#fff; border-radius:18px !important; padding:16px 18px !important; }
+.alert-box { border:0 !important; border-radius:14px; padding:12px 16px !important; font-weight:600; }
+.alert-danger { background:#fff0ef; color:#b3261e; } .alert-warn { background:#fff6e5; color:#8a5300; } .alert-ok { background:#eaf8ee; color:#1b6e34; }
+div[role="radiogroup"] { flex-wrap:wrap; gap:8px !important; }
+div[data-testid="stRadio"] div[role="radiogroup"] > label { background:#fff; border:1px solid #d2d2d7; border-radius:999px; padding:9px 18px !important; margin:0 !important; }
+div[data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) { background:#e8f2fd; border-color:#0071e3; box-shadow:inset 0 0 0 1px #0071e3; }
+div[data-testid="stRadio"] div[role="radiogroup"] > label p { font-size:1rem !important; font-weight:600 !important; }
+div[data-baseweb="input"], div[data-baseweb="select"] > div { background:#fff !important; border:1px solid #d2d2d7 !important; border-radius:12px !important; min-height:46px; }
+div[data-baseweb="input"]:focus-within { border-color:#0071e3 !important; box-shadow:0 0 0 4px rgba(0,113,227,.18) !important; }
+div[data-testid="stNumberInputContainer"] input { font-size:1.15rem !important; font-weight:600 !important; text-align:right !important; }
+.stButton button, .stDownloadButton button, .stFormSubmitButton button { min-height:48px !important; padding:10px 20px !important; border-radius:999px !important; border:1px solid #d2d2d7 !important; font-weight:600 !important; }
+.stButton button[kind="primary"], .stDownloadButton button[kind="primary"], .stFormSubmitButton button[kind="primary"] { background:#0071e3 !important; border:0 !important; }
+button[kind="primary"] * { color:#fff !important; }
+.stButton button:disabled { opacity:.4 !important; }
+.ratio-btn-container .stButton button { padding:4px !important; }
+[data-testid="stSidebar"] { background:#fbfbfd !important; border-right:1px solid #e5e5ea; }
+[data-testid="stSidebar"] div[role="radiogroup"] { gap:2px !important; }
+[data-testid="stSidebar"] div[data-testid="stRadio"] div[role="radiogroup"] > label { width:100%; background:transparent; border:0; border-radius:10px; box-shadow:none; padding:10px 12px !important; }
+[data-testid="stSidebar"] div[data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) { background:#e8e8ed; }
+div[data-testid="stMetric"] { background:#fff; border-radius:16px; padding:14px 16px !important; }
+div[data-testid="stMetricValue"] { font-size:1.6rem !important; font-weight:700; }
+table.rsheet { border-collapse:collapse; width:100%; background:#fff; }
+table.rsheet th, table.rsheet td { border:0; border-bottom:1px solid #e5e5ea; padding:11px 16px; text-align:right; white-space:nowrap; }
+table.rsheet th { color:#6e6e73; font-weight:600; } table.rsheet td.rl { text-align:left; font-weight:600; }
+table.rsheet td.water { color:#86868b; } table.rsheet td.kg { font-weight:700; font-size:1.3rem; }
+.rsheet-wrap { overflow-x:auto; border-radius:16px; background:#fff; }
+.prod-banner { font-size:1.5rem; font-weight:700; margin-top:8px; }
+.ing-ratio { text-align:center; background:#f5f5f7; border-radius:12px; padding:8px 4px; }
+.ing-ratio-v { font-size:1.6rem; font-weight:700; } .ing-ratio-l, .ing-calc { font-size:.8rem; color:#6e6e73; }
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.ing-card) input[type=number] { font-size:1.7rem !important; }
+header[data-testid="stHeader"] { background:transparent !important; }
+@media (max-width:640px) {
+  .block-container, div[data-testid="stMainBlockContainer"] { padding:3.6rem .8rem 2rem !important; }
+  div[data-testid="stColumn"] { min-width:calc(50% - 1rem) !important; }
 }
-html, body, .stApp { background-color: var(--c-bg) !important; font-family: -apple-system, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif !important; }
-h1, h2, h3, h4, p, span, div, label { color: var(--c-secondary); }
-.block-container { padding-top: 1.5rem !important; max-width: 1280px; }
-.main-header { background: var(--c-surface); padding: 18px 24px; border-radius: var(--radius-lg); margin-bottom: 24px; box-shadow: var(--shadow-card); border-left: 8px solid var(--c-primary); }
-.main-header h1 { font-size: 1.6rem !important; margin: 0 0 6px 0 !important; font-weight: 900 !important; }
-.main-header p { margin: 0; color: var(--c-muted); }
-.form-card { background: var(--c-surface); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 24px; box-shadow: var(--shadow-card); border: 1px solid #e2e8f0; }
-.section-title { font-size: 1.25rem; font-weight: 900; margin-bottom: 20px; border-bottom: 3px solid var(--c-border); padding-bottom: 8px; }
-.step-label { font-weight: 800; color: var(--c-muted); margin: 18px 0 8px 0; }
-.alert-box { border-radius: 12px; padding: 12px 16px; margin: 8px 0; font-weight: 700; }
-.alert-danger { background: var(--c-danger-bg); border: 2px solid var(--c-danger); color: #7f1d1d; }
-.alert-warn { background: var(--c-warn-bg); border: 2px solid #f59e0b; color: #78350f; }
-.alert-ok { background: #dcfce7; border: 2px solid #22c55e; color: #14532d; }
-div[data-testid="stRadio"] > div { display: flex; flex-wrap: wrap; gap: 8px !important; }
-div[data-testid="stRadio"] label { background-color: #ffffff; padding: 10px 16px !important; border-radius: var(--radius-sm); border: 2px solid var(--c-border) !important; cursor: pointer; text-align: center; flex: 1 1 auto; justify-content: center; min-width: 80px; transition: all 0.15s ease; }
-div[data-testid="stRadio"] label p { font-size: 1.0rem !important; font-weight: 700 !important; color: var(--c-secondary) !important; }
-div[data-testid="stRadio"] label:has(input:checked) { background-color: var(--c-primary) !important; border-color: var(--c-primary-hover) !important; box-shadow: 0 3px 10px rgba(15,118,110,0.25) !important; transform: translateY(-1px); }
-div[data-testid="stRadio"] label:has(input:checked) * { color: #ffffff !important; font-weight: 900 !important; fill: #ffffff !important; }
-div[data-baseweb="input"] { background-color: #ffffff !important; border: 3px solid var(--c-input-border) !important; border-radius: var(--radius-md) !important; }
-div[data-baseweb="input"]:focus-within { border-color: var(--c-primary) !important; box-shadow: 0 0 0 5px rgba(15,118,110,0.18) !important; }
-div[data-baseweb="select"] > div { min-height: 48px !important; border-width: 2px !important; }
-div[data-testid="stNumberInputContainer"] { min-height: 50px !important; background-color: #f8fafc !important; }
-div[data-testid="stNumberInputContainer"] input { font-size: 1.2rem !important; font-weight: 800 !important; text-align: center !important; }
-.stButton button, .stDownloadButton button, .stFormSubmitButton button { border-radius: var(--radius-sm) !important; font-weight: 800 !important; padding: 14px 20px !important; min-height: 52px !important; border: 2px solid var(--c-input-border) !important; }
-.stButton button[kind="primary"], .stDownloadButton button[kind="primary"], .stFormSubmitButton button[kind="primary"] { background: var(--c-primary) !important; color: #ffffff !important; border: none !important; box-shadow: 0 4px 12px rgba(15,118,110,0.3) !important; }
-.stButton button[kind="primary"]:hover { background: var(--c-primary-hover) !important; transform: translateY(-2px); }
-.stButton button:disabled { opacity: 0.45 !important; }
-.ratio-btn-container .stButton button { min-height: 38px !important; padding: 4px 6px !important; font-size: 0.95rem !important; background: #f8fafc !important; border: 1px solid #cbd5e1 !important; border-radius: 6px !important; }
-.ratio-btn-container .stButton button:hover { background: var(--c-primary-soft) !important; border-color: var(--c-primary) !important; color: var(--c-primary) !important; }
-.ratio-btn-container .stButton button[kind="primary"] { background: var(--c-primary) !important; border: none !important; color: #ffffff !important; }
-[data-testid="stSidebar"] { background-color: #f8fafc !important; border-right: 2px solid var(--c-border); padding-top: 1rem; }
-[data-testid="stSidebar"] div[role="radiogroup"] label { background: #ffffff !important; border: 2px solid var(--c-border) !important; padding: 14px 16px !important; border-radius: var(--radius-md) !important; margin-bottom: 0 !important; }
-.rsheet-wrap { overflow-x: auto; margin: 6px 0 8px 0; }
-table.rsheet { border-collapse: collapse; width: 100%; font-size: 0.92rem; background: #ffffff; }
-table.rsheet th, table.rsheet td { border: 1px solid #cbd5e1; padding: 6px 12px; text-align: center; white-space: nowrap; color: var(--c-secondary); }
-table.rsheet th { background: var(--c-primary-soft); font-weight: 800; }
-table.rsheet td.rl { background: #f1f5f9; font-weight: 800; text-align: left; }
-table.rsheet td.water { background: #f8fafc; color: #64748b; }
-table.rsheet td.kg { font-weight: 900; font-size: 1.02rem; }
-.corr-badge { display: inline-block; background: var(--c-warn-bg); border: 1px solid #f59e0b; color: #78350f; border-radius: 999px; padding: 1px 10px; font-size: 0.8rem; font-weight: 800; }
-@media (max-width: 640px) {
-    .block-container, div[data-testid="stMainBlockContainer"] { padding: 3.4rem 0.5rem 1rem 0.5rem !important; }
-    div[data-testid="stColumn"] { min-width: calc(50% - 1rem) !important; }
-    .form-card { padding: 14px; }
-}
-
-/* ── コンパクト表示（スクロールを減らす／上部白帯との重なり防止） ── */
-header[data-testid="stHeader"] {
-    background-color: transparent !important;
-    height: 2.6rem !important;
-    pointer-events: none;
-}
-header[data-testid="stHeader"] * {
-    pointer-events: auto;
-}
-.block-container, div[data-testid="stMainBlockContainer"] {
-    padding-top: 3.5rem !important;
-    padding-bottom: 1rem !important;
-    max-width: 1560px !important;
-}
-div[data-testid="stVerticalBlock"] { gap: 0.5rem !important; }
-.main-header { padding: 8px 16px !important; margin-bottom: 6px !important; border-left-width: 6px !important; border-radius: 12px !important; }
-.main-header h1 { font-size: 1.2rem !important; margin: 0 !important; }
-.section-title { font-size: 1.02rem !important; margin: 4px 0 6px 0 !important; padding-bottom: 3px !important; border-bottom-width: 2px !important; }
-.step-label { margin: 4px 0 2px 0 !important; font-size: 0.9rem; }
-.alert-box { padding: 8px 12px !important; margin: 4px 0 !important; }
-div[data-baseweb="input"] { border-width: 2px !important; }
-div[data-baseweb="select"] > div { min-height: 42px !important; }
-div[data-testid="stNumberInputContainer"] { min-height: 42px !important; }
-div[data-testid="stNumberInputContainer"] input { font-size: 1.1rem !important; }
-.stButton button, .stDownloadButton button, .stFormSubmitButton button { min-height: 44px !important; padding: 8px 14px !important; }
-div[data-testid="stRadio"] > div { gap: 6px !important; }
-div[data-testid="stRadio"] label { padding: 6px 12px !important; }
-div[data-testid="stRadio"] label p { font-size: 0.95rem !important; }
-[data-testid="stSidebar"] div[role="radiogroup"] label { padding: 9px 12px !important; }
-[data-testid="stSidebar"] { padding-top: 0.4rem; }
-div[data-testid="stMetric"] { padding: 2px 0 !important; }
-div[data-testid="stMetricValue"] { font-size: 1.45rem !important; }
-div[data-testid="stExpander"] details summary { padding: 6px 10px !important; }
-div[data-testid="stVerticalBlockBorderWrapper"] { padding: 8px 10px !important; }
-hr { margin: 8px 0 !important; }
-/* ── 配合比・投入量を大きく ── */
-.prod-banner { font-size: 1.35rem; font-weight: 900; color: var(--c-primary); margin: 2px 0; }
-.rsheet-big table.rsheet { font-size: 1.15rem; }
-.rsheet-big table.rsheet th { font-size: 1.1rem; background: var(--c-primary-soft); }
-.rsheet-big table.rsheet td.kg { font-size: 1.45rem; font-weight: 900; color: var(--c-primary-hover); }
-.rsheet-big table.rsheet td { padding: 8px 14px; }
-div[data-testid="stVerticalBlockBorderWrapper"]:has(.ing-card) input[type=number] { font-size: 1.9rem !important; font-weight: 900 !important; color: var(--c-primary-hover) !important; }
-div[data-testid="stVerticalBlockBorderWrapper"]:has(.ing-card) div[data-testid="stNumberInputContainer"] { min-height: 58px !important; }
-.ing-ratio { text-align: center; background: var(--c-primary-soft); border-radius: 10px; padding: 6px 4px; }
-.ing-ratio-v { font-size: 1.9rem; font-weight: 900; line-height: 1.1; color: var(--c-secondary); }
-.ing-ratio-l { font-size: 0.78rem; color: var(--c-muted); font-weight: 800; }
-.ing-calc { font-size: 0.85rem; color: var(--c-muted); }
 </style>
 """, unsafe_allow_html=True)
 
@@ -569,10 +511,27 @@ def snap_zero(v, eps=EPS_BAGS):
     v = to_float(v)
     return 0.0 if abs(v) < eps else v
 
-def fmt_kg(val):
+def fmt_num(val, dec=2):
+    """桁区切り付き。小数は最大dec桁で、末尾の0は省く（10 → 10、2.50 → 2.5）"""
     if val is None or val == "": return "0"
-    try: v = float(val); return f"{int(v)}" if v.is_integer() else f"{v:.2f}".rstrip('0').rstrip('.')
+    try:
+        v = float(val)
+        if v != v: return "─"
+        t = f"{v:,.{dec}f}"
+        if "." in t: t = t.rstrip("0").rstrip(".")
+        return "0" if t == "-0" else t
     except Exception: return str(val)
+
+def fmt_kg(val):
+    return fmt_num(val, 2)
+
+def col_decimals(name):
+    n = str(name)
+    if "単価" in n: return 2                      # 単価：銭がある場合だけ表示
+    if "円" in n or "金額" in n: return 0          # 金額：整数
+    if "%" in n: return 2                          # 比率
+    if "回" in n or "日数" in n: return 1          # 回数・日数・平均
+    return 2                                       # kg・袋など
 
 def fmt_yen(val):
     try:
@@ -583,7 +542,7 @@ def fmt_yen(val):
 def fmt_df_numeric(df, cols):
     d = df.copy()
     for c in cols:
-        if c in d.columns: d[c] = d[c].apply(fmt_kg)
+        if c in d.columns: d[c] = d[c].apply(lambda v, k=col_decimals(c): fmt_num(v, k))
     return d
 
 def ensure_cols(df, cols, fill=""):
@@ -767,7 +726,7 @@ def render_amount_adjuster(title, calc_val, p_key):
     if (last_calc is None) or (abs(float(last_calc) - float(calc_val)) > 1e-6):
         st.session_state[p_key] = st.session_state[lst_key] = calc_val
     if p_key not in st.session_state: st.session_state[p_key] = calc_val
-    return st.number_input(title, min_value=0.0, step=0.1, key=p_key, format="%.2f", help="自動計算値です。必要なら変更できます。")
+    return st.number_input(title, min_value=0.0, step=0.1, key=p_key, format="%.10g", help="自動計算値です。必要なら変更できます。")
 
 def render_lot_selector(mat_name, lot_key):
     master_lots = set(get_active_lots_from_master(order_points, mat_name))
@@ -817,7 +776,7 @@ def render_excel_history_editor(full_records, filtered_df, id_col, editable_cols
     hint("💡 セルをタップして直接編集できます。行左端のチェックで選択し🗑️で削除できます。")
     col_cfg = {id_col: st.column_config.TextColumn(id_col, disabled=True)}
     for c in numeric_cols:
-        if c in edit_df.columns: col_cfg[c] = st.column_config.NumberColumn(c, format="%.2f")
+        if c in edit_df.columns: col_cfg[c] = st.column_config.NumberColumn(c, format="%.10g")
     edited_df = st.data_editor(edit_df, num_rows="dynamic", use_container_width=True, hide_index=True, key=f"{key_prefix}_editor", column_config=col_cfg)
     diff_key = f"{key_prefix}_diff_pending"
     c_check, c_cancel = st.columns([2, 1])
@@ -845,7 +804,7 @@ def render_excel_history_editor(full_records, filtered_df, id_col, editable_cols
             msg = []
             if n_c: msg.append(f"✏️ 更新 {n_c}件：{', '.join(diff['changed'][:8])}{' ...' if n_c > 8 else ''}")
             if n_d: msg.append(f"🗑️ 削除 {n_d}件：{', '.join(diff['deleted'][:8])}{' ...' if n_d > 8 else ''}")
-            st.markdown(f'<div style="background:{"#fdf1f1" if n_d else "#e6f2f1"}; border:2px solid {"#b91c1c" if n_d else "#0f766e"}; border-radius:10px; padding:14px; margin:10px 0;">{"<br>".join(msg)}</div>', unsafe_allow_html=True)
+            st.markdown(f'<div style="background:{"#fdf1f1" if n_d else "#e8f2fd"}; border:2px solid {"#b91c1c" if n_d else "#0071e3"}; border-radius:10px; padding:14px; margin:10px 0;">{"<br>".join(msg)}</div>', unsafe_allow_html=True)
             del_ok = True
             if n_d:
                 st.warning("削除した記録は元に戻せません。在庫・トレースの計算にも影響します。")
@@ -886,7 +845,7 @@ def render_lot_inventory_manager(active_inv):
     orig_map = {v["入荷No"]: v for v in rows}
     df_edit = pd.DataFrame([{"入荷No": v["入荷No"], "入荷日": v["入荷日"], "原料種別": v["原料種別"], "メーカー": v["メーカー"], "ロットNo": v["ロットNo"], "現在庫(袋)": round(v["現在庫(袋)"], 3), "🗑️ 削除(在庫0に)": False} for v in rows])
     col_cfg = {c: st.column_config.TextColumn(c, disabled=True) for c in ["入荷No", "入荷日", "原料種別", "メーカー", "ロットNo"]}
-    col_cfg["現在庫(袋)"] = st.column_config.NumberColumn("現在庫(袋)【編集可】", format="%.3f", min_value=0.0, step=0.1)
+    col_cfg["現在庫(袋)"] = st.column_config.NumberColumn("現在庫(袋)【編集可】", format="%.10g", min_value=0.0, step=0.1)
     edited_df = st.data_editor(df_edit, use_container_width=True, hide_index=True, num_rows="fixed", key=f"lot_inv_editor_{f_mat}_{f_kw}", column_config=col_cfg)
     diff_key = "lot_inv_diff_pending"
     c_check, c_cancel = st.columns([2, 1])
@@ -1072,7 +1031,7 @@ def brewing_view_df(df):
     d["石灰水(L)"] = d["石灰水(L)"].apply(to_float)
     d["原料内訳（全原料の投入量）"] = d["その他添加物"].apply(format_ingredient_breakdown)
     d["修正"] = d["仕込No"].map(lambda n: corr_badge_text(n))
-    for _c in ("仕込量(kg)", "石灰水(L)"):
+    for _c in ("仕込量(kg)",):
         if _c in d.columns: d[_c] = d[_c].apply(lambda x: int(round(to_float(x))))
     d = d.rename(columns={"メーカー": "担当者"})
     return d
@@ -1260,7 +1219,7 @@ def brew_edit_fields(items, b_date, prod, size, lime_l, remarks):
         elif "海藻" in n: s_kg += amt; s_lot = lot if s_lot == "─" else (s_lot if lot in s_lot else f"{s_lot} / {lot}")
         elif "デンプン" in n or "でんぷん" in n: st_kg += amt; st_lot = lot if st_lot == "─" else (st_lot if lot in st_lot else f"{st_lot} / {lot}")
         elif "石灰" in n or "カルシウム" in n: lime_kg += amt
-    return {"仕込日": str(b_date), "品名": prod, "仕込量(kg)": int(round(size)), "石灰水(L)": int(round(lime_l)), "備考": remarks,
+    return {"仕込日": str(b_date), "品名": prod, "仕込量(kg)": int(round(size)), "石灰水(L)": round(lime_l, 1), "備考": remarks,
             "その他添加物": ", ".join(f"{i['原料名']}:{round(i['kg'], 3)}kg({i['lot']})" for i in items),
             "主原料ロット": k_lot, "こんにゃく精粉(kg)": round(k_kg, 2), "海藻粉(kg)": round(s_kg, 2), "海藻粉ロット": s_lot,
             "デンプン(kg)": round(st_kg, 2), "デンプンロット": st_lot, "石灰(kg)": round(lime_kg, 2)}
@@ -1323,8 +1282,8 @@ def render_brew_correction_editor(records, key_prefix):
     n_date = c1.date_input("📅 仕込日", value=cur_date, key=f"{wk}_date")
     n_prod = c2.selectbox("🍥 製品", prod_opts or [cur_prod], index=(prod_opts.index(cur_prod) if cur_prod in prod_opts else 0), key=f"{wk}_prod")
     c3, c4, c5 = st.columns(3)
-    n_size = c3.number_input("🏭 仕込量 (kg)", min_value=0.0, value=float(to_float(rec.get("仕込量(kg)"))), step=1.0, format="%.2f", key=f"{wk}_size")
-    n_lime = c4.number_input("💧 石灰水 (L)", min_value=0.0, value=float(to_float(rec.get("石灰水(L)"))), step=0.5, format="%.2f", key=f"{wk}_lime")
+    n_size = c3.number_input("🏭 仕込量 (kg)", min_value=0.0, value=float(to_float(rec.get("仕込量(kg)"))), step=1.0, format="%.10g", key=f"{wk}_size")
+    n_lime = c4.number_input("💧 石灰水 (L)", min_value=0.0, value=float(to_float(rec.get("石灰水(L)"))), step=0.5, format="%.10g", key=f"{wk}_lime")
     n_rem = c5.text_input("📝 備考", value=str(rec.get("備考", "") or ""), key=f"{wk}_rem")
     items = parse_brewing_ingredients(rec.get("その他添加物", ""))
     df_i = pd.DataFrame([{"原料名": str(it.get("原料名", "")), "投入量(kg)": to_float(it.get("kg")), "ロット": str(it.get("lot", "─") or "─")} for it in items]
@@ -1333,7 +1292,7 @@ def render_brew_correction_editor(records, key_prefix):
     hint("原料ごとの投入量とロットを直接修正できます（行の追加・削除も可）。ブレンド時は「L100(50%)」の形のまま編集してください。ロットが無い場合は「─」。")
     edited = st.data_editor(df_i, num_rows="dynamic", use_container_width=True, hide_index=True, key=f"{wk}_ing",
                             column_config={"原料名": st.column_config.SelectboxColumn("原料名", options=name_opts, required=True),
-                                           "投入量(kg)": st.column_config.NumberColumn("投入量(kg)", min_value=0.0, format="%.3f"),
+                                           "投入量(kg)": st.column_config.NumberColumn("投入量(kg)", min_value=0.0, format="%.10g"),
                                            "ロット": st.column_config.TextColumn("ロットNo")})
     reason = st.text_input("📝 修正理由（必須・修正記録に残ります）", key=f"{wk}_reason", placeholder="例：石灰の投入量を入力ミス → 実測値に訂正")
     operator = render_operator_selector(f"{wk}_op")
@@ -1435,7 +1394,7 @@ def render_brew_grid(records, kp, readonly=False):
     for b, m in zip(recs, per):
         no = str(b.get("仕込No", ""))
         d = {"仕込No": no, "修正": corr_badge_text(no), "仕込日": str(b.get("仕込日", "")).strip()[:10], "品名": str(b.get("品名", "")),
-             "担当者": str(b.get("メーカー", "")), "仕込量(kg)": int(round(to_float(b.get("仕込量(kg)")))), "石灰水(L)": int(round(to_float(b.get("石灰水(L)")))), "備考": str(b.get("備考", "") or "")}
+             "担当者": str(b.get("メーカー", "")), "仕込量(kg)": int(round(to_float(b.get("仕込量(kg)")))), "石灰水(L)": round(to_float(b.get("石灰水(L)")), 1), "備考": str(b.get("備考", "") or "")}
         for cn in order:
             r = m.get(cn)
             d[f"{cn} kg"] = round(r["kg"], 3) if r else None
@@ -1451,10 +1410,10 @@ def render_brew_grid(records, kp, readonly=False):
            "品名": st.column_config.TextColumn("品名") if readonly else st.column_config.SelectboxColumn("品名", options=prods),
            "担当者": st.column_config.TextColumn("担当者") if readonly else st.column_config.SelectboxColumn("担当者", options=ops),
            "仕込量(kg)": st.column_config.NumberColumn("仕込量(kg)", format="%d", min_value=0, step=1),
-           "石灰水(L)": st.column_config.NumberColumn("石灰水(L)", format="%d", min_value=0, step=1)}
+           "石灰水(L)": st.column_config.NumberColumn("石灰水(L)", format="%.10g", min_value=0.0, step=0.1)}
     if not readonly: cfg["🗑取消"] = st.column_config.CheckboxColumn("🗑 取消", help="誤登録・二重登録の記録を取り消すときにチェック（確認→確定で削除。内容は修正記録に残ります）")
     for cn in order:
-        cfg[f"{cn} kg"] = st.column_config.NumberColumn(f"{cn} kg", format="%.2f", min_value=0.0)
+        cfg[f"{cn} kg"] = st.column_config.NumberColumn(f"{cn} kg", format="%.10g", min_value=0.0)
         if show_ratio: cfg[f"{cn} %"] = st.column_config.NumberColumn(f"{cn} %", format="%.2f", disabled=True)
         cfg[f"{cn} ロット"] = st.column_config.TextColumn(f"{cn} ロット")
     if readonly and layout == "pack":
@@ -1476,7 +1435,7 @@ def render_brew_grid(records, kp, readonly=False):
             prow.append(d)
         pcfg = {k: v for k, v in cfg.items() if k in ("仕込No", "修正", "仕込日", "品名", "担当者", "仕込量(kg)", "石灰水(L)")}
         for i in range(maxn):
-            pcfg[f"原料{i + 1} kg"] = st.column_config.NumberColumn(f"原料{i + 1} kg", format="%.2f")
+            pcfg[f"原料{i + 1} kg"] = st.column_config.NumberColumn(f"原料{i + 1} kg", format="%.10g")
             if show_ratio: pcfg[f"原料{i + 1} %"] = st.column_config.NumberColumn(f"原料{i + 1} %", format="%.2f")
         hint("配合のある原料を、記録ごとに左から順（こんにゃく粉 → 海藻粉 → デンプン → 石灰 → その他 → 水）に詰めて表示しています。")
         st.dataframe(pd.DataFrame(prow), use_container_width=True, hide_index=True, column_config=pcfg)
@@ -1590,8 +1549,8 @@ def render_vendor_cards(rows, compact=False):
     cards = []
     for v in rows:
         tel = str(v.get("連絡先", "")).strip(); mail = str(v.get("メール", "")).strip()
-        tel_h = f'<a href="tel:{e(re.sub(r"[^0-9+]", "", tel))}" style="color:#0f766e;font-weight:800;text-decoration:none;">📞 {e(tel)}</a>' if tel else '<span style="color:#94a3b8;">📞 （未登録）</span>'
-        mail_h = f'<a href="mailto:{e(mail)}" style="color:#0f766e;text-decoration:none;">✉️ {e(mail)}</a>' if mail else ""
+        tel_h = f'<a href="tel:{e(re.sub(r"[^0-9+]", "", tel))}" style="color:#0071e3;font-weight:800;text-decoration:none;">📞 {e(tel)}</a>' if tel else '<span style="color:#94a3b8;">📞 （未登録）</span>'
+        mail_h = f'<a href="mailto:{e(mail)}" style="color:#0071e3;text-decoration:none;">✉️ {e(mail)}</a>' if mail else ""
         img = _vendor_img(v.get("発注品目", "")) if not compact else ""
         img_h = f'<img src="{e(img)}" style="width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #cbd5e1;margin-right:12px;">' if img else ""
         note = f'<div style="font-size:0.8rem;color:#64748b;margin-top:4px;">📝 {e(str(v.get("備考", "")))}</div>' if str(v.get("備考", "")).strip() else ""
@@ -1634,7 +1593,7 @@ def render_vendor_master_editor():
                                            "メーカー(発注先)": st.column_config.SelectboxColumn("メーカー(発注先)", options=mk_opts),
                                            "担当者名": st.column_config.TextColumn("担当者名"), "連絡先": st.column_config.TextColumn("連絡先（電話）"),
                                            "メール": st.column_config.TextColumn("メール"), "備考": st.column_config.TextColumn("備考"),
-                                           "単価(円)": st.column_config.NumberColumn("💴 単価（円）", min_value=0.0, format="%.2f", help="粉・原料は1袋あたり(またはkgあたり)、資材は使用数量1あたりの金額"),
+                                           "単価(円)": st.column_config.NumberColumn("💴 単価（円）", min_value=0.0, format="%.10g", help="粉・原料は1袋あたり(またはkgあたり)、資材は使用数量1あたりの金額"),
                                            "単位": st.column_config.SelectboxColumn("単位", options=PRICE_UNITS)})
     rows = []
     for _, r in edited.iterrows():
@@ -1836,7 +1795,7 @@ def render_order_price_editor(orders, update_fn, key):
     is_sup = (o.get("発注区分") == "衛生資材")
     d_p, d_u = (to_float(o.get("単価")), str(o.get("単位", "")).strip()) if to_float(o.get("単価")) > 0 else default_price_for(o.get("原料名"), o.get("メーカー"), is_supply=is_sup)
     c1, c2 = st.columns(2)
-    price = c1.number_input("💴 単価（円）", min_value=0.0, value=float(d_p), step=1.0, format="%.2f", key=f"{key}_p_{oid}")
+    price = c1.number_input("💴 単価（円）", min_value=0.0, value=float(d_p), step=1.0, format="%.10g", key=f"{key}_p_{oid}")
     unit = c2.selectbox("単位", PRICE_UNITS, index=PRICE_UNITS.index(d_u) if d_u in PRICE_UNITS else (2 if is_sup else 0), key=f"{key}_u_{oid}")
     qty = to_float(o.get("個数"))
     st.caption(f"金額 ＝ {fmt_kg(qty)} × {fmt_kg(price)}円 ＝ **{price * qty:,.0f}円**")
@@ -1997,7 +1956,7 @@ def render_overuse_comparison(cur, prev, yoy, s_d, e_d, sel_cat, sel_items):
         g_m = vcur.groupby("原料名", as_index=False).agg(理論量kg=("理論量(kg)", "sum"), 実投入kg=("実投入(kg)", "sum"), 差kg=("差(kg)", "sum"), 差額円=("差額(円)", "sum")).sort_values("差額円", ascending=False)
         g_m["超過率%"] = [round(d / t * 100, 1) if t > 0 else None for d, t in zip(g_m["差kg"], g_m["理論量kg"])]
         fig_v = px.bar(g_m.sort_values("差kg"), x="差kg", y="原料名", orientation="h", color="差kg",
-                       color_continuous_scale=["#0f766e", "#e2e8f0", "#b91c1c"], color_continuous_midpoint=0, title="原料別：実投入 − 配合理論値 (kg)")
+                       color_continuous_scale=["#0071e3", "#e2e8f0", "#b91c1c"], color_continuous_midpoint=0, title="原料別：実投入 − 配合理論値 (kg)")
         fig_v.update_layout(plot_bgcolor="#ffffff", height=max(260, 32 * len(g_m) + 60), yaxis_title="")
         st.plotly_chart(fig_v, use_container_width=True)
         st.dataframe(fmt_df_numeric(g_m.round(2), ["理論量kg", "実投入kg", "差kg", "差額円"]), use_container_width=True, hide_index=True)
@@ -2048,7 +2007,7 @@ def render_overuse_comparison(cur, prev, yoy, s_d, e_d, sel_cat, sel_items):
                 gp["原料円/100kg"] = (gp["原料円"] / gp["仕込量kg"] * 100).round(0)
                 gp = gp.sort_values("原料円/100kg", ascending=False)
                 fig_p = px.bar(gp.head(20).sort_values("原料円/100kg"), x="原料円/100kg", y="品名", orientation="h", text="原料円/100kg", title="製品別 原料原価（円／仕込100kg）")
-                fig_p.update_traces(texttemplate="%{text:,.0f}円", textposition="outside", marker_color="#0f766e")
+                fig_p.update_traces(texttemplate="%{text:,.0f}円", textposition="outside", marker_color="#0071e3")
                 fig_p.update_layout(plot_bgcolor="#ffffff", height=max(260, 32 * min(len(gp), 20) + 60), yaxis_title="")
                 st.plotly_chart(fig_p, use_container_width=True)
                 st.dataframe(fmt_df_numeric(gp.round(2), ["仕込量kg", "原料kg", "原料円", "原料kg/100kg", "原料円/100kg"]), use_container_width=True, hide_index=True)
@@ -2125,7 +2084,7 @@ def render_inventory_optimization(cur_all, days):
         plot_df["回転日数_表示"] = plot_df["回転日数"].fillna(max_days * 1.5).clip(upper=365)
         fig_b = px.scatter(plot_df, x="回転日数_表示", y="在庫金額(円)", size=plot_df["期間使用金額"].clip(lower=1000), color="判定",
                            hover_name="品目", hover_data=["区分", "現在庫", "発注回数", "推奨発注点"], title="在庫回転日数 × 在庫金額（バブル＝期間使用金額）",
-                           color_discrete_map={"⚠️ 欠品リスク": "#b91c1c", "🔵 過剰在庫": "#2563eb", "🟡 発注頻度多": "#d97706", "💤 不動在庫": "#64748b", "✅ 適正": "#0f766e"})
+                           color_discrete_map={"⚠️ 欠品リスク": "#b91c1c", "🔵 過剰在庫": "#2563eb", "🟡 発注頻度多": "#d97706", "💤 不動在庫": "#64748b", "✅ 適正": "#0071e3"})
         fig_b.add_vline(x=lt_days + sf_days, line_dash="dash", line_color="#b91c1c", annotation_text="発注点ライン")
         fig_b.add_vline(x=max_days, line_dash="dash", line_color="#2563eb", annotation_text="過剰ライン")
         fig_b.update_layout(plot_bgcolor="#ffffff", xaxis_title="在庫回転日数（日）")
@@ -2190,7 +2149,7 @@ def render_cost_analysis():
         else:
             g = work.groupby(["期間", "種別"])[ycol].sum().reset_index().sort_values("期間")
             ytitle = "円" if ycol == "金額" else ("回" if ycol == "回数" else work["単位"].iloc[0])
-            fig = px.bar(g, x="期間", y=ycol, color="種別", barmode="group", color_discrete_map={"使用": "#0f766e", "購入": "#f59e0b", "発注": "#2563eb"}, title=f"{gran}別 {metric}（{ytitle}）")
+            fig = px.bar(g, x="期間", y=ycol, color="種別", barmode="group", color_discrete_map={"使用": "#0071e3", "購入": "#f59e0b", "発注": "#2563eb"}, title=f"{gran}別 {metric}（{ytitle}）")
             fig.update_xaxes(type="category"); fig.update_layout(plot_bgcolor="#ffffff", yaxis_title=ytitle)
             st.plotly_chart(fig, use_container_width=True)
             pv = g.pivot_table(index="期間", columns="種別", values=ycol, aggfunc="sum", fill_value=0)
@@ -2209,7 +2168,7 @@ def render_cost_analysis():
         m = m.sort_values("使用金額", ascending=False)
         top = m.head(15)
         figi = px.bar(top.melt(id_vars="品目", value_vars=["使用金額", "購入金額", "発注金額"], var_name="種別", value_name="金額"), x="品目", y="金額", color="種別", barmode="group",
-                      color_discrete_map={"使用金額": "#0f766e", "購入金額": "#f59e0b", "発注金額": "#2563eb"}, title="品目別 金額（使用 vs 購入 vs 発注）")
+                      color_discrete_map={"使用金額": "#0071e3", "購入金額": "#f59e0b", "発注金額": "#2563eb"}, title="品目別 金額（使用 vs 購入 vs 発注）")
         figi.update_layout(plot_bgcolor="#ffffff"); st.plotly_chart(figi, use_container_width=True)
         st.dataframe(fmt_df_numeric(m, [c for c in m.columns if c not in keys]), use_container_width=True, hide_index=True)
         download_buttons({"品目別": m}, f"品目別_使用購入発注_{today_jst()}", "cost_item_dl")
@@ -2222,7 +2181,7 @@ def render_cost_analysis():
         pvm.columns = [f"{b}{'量' if a == '数量' else ('金額' if a == '金額' else '回数')}" for a, b in pvm.columns]
         pvm = pvm.sort_index().reset_index()
         figm = px.bar(one.groupby(["時期", "種別"])["金額"].sum().reset_index(), x="時期", y="金額", color="種別", barmode="group",
-                      color_discrete_map={"使用": "#0f766e", "購入": "#f59e0b", "発注": "#2563eb"}, title=f"{pick}：{pgr}別 金額推移")
+                      color_discrete_map={"使用": "#0071e3", "購入": "#f59e0b", "発注": "#2563eb"}, title=f"{pick}：{pgr}別 金額推移")
         figm.update_xaxes(type="category"); figm.update_layout(plot_bgcolor="#ffffff"); st.plotly_chart(figm, use_container_width=True)
         st.dataframe(fmt_df_numeric(pvm, [c for c in pvm.columns if c != "時期"]), use_container_width=True, hide_index=True)
         pts = _build_price_index()["order_pts"].get(pick, [])
@@ -2413,7 +2372,7 @@ def render_pivot_analysis():
         long = ch.drop(columns=row_fields).melt(id_vars="行", var_name=(cc if cc != "なし" else "項目"), value_name="値")
         fig = px.bar(long, x="行", y="値", color=(cc if cc != "なし" else None), barmode="stack", title=f"{' × '.join(row_fields)}（{val}／{unit}）")
         fig.update_xaxes(type="category", title=""); fig.update_layout(plot_bgcolor="#ffffff", height=360)
-        if cc == "なし": fig.update_traces(marker_color="#0f766e")
+        if cc == "なし": fig.update_traces(marker_color="#0071e3")
         st.plotly_chart(fig, use_container_width=True)
     download_buttons({"ピボット": pv.reset_index(), "元データ": d.drop(columns=["日付_dt"])}, f"ピボット_{today_jst()}", "pv_dl")
 
@@ -2483,7 +2442,7 @@ def render_flour_analysis():
         grp = tmp.groupby(["期間"] + ([] if axis == "（総量のみ）" else [axis]))[yv].sum().reset_index().sort_values("期間")
         fig = px.bar(grp, x="期間", y=yv, color=None if axis == "（総量のみ）" else axis, barmode="stack", title=f"{gran}別 {yv}")
         fig.update_xaxes(type="category"); fig.update_layout(plot_bgcolor="#ffffff")
-        if axis == "（総量のみ）": fig.update_traces(marker_color="#0f766e")
+        if axis == "（総量のみ）": fig.update_traces(marker_color="#0071e3")
         st.plotly_chart(fig, use_container_width=True)
         show = grp if axis == "（総量のみ）" else grp.pivot_table(index="期間", columns=axis, values=yv, aggfunc="sum", fill_value=0).assign(合計=lambda x: x.sum(axis=1)).reset_index()
         st.dataframe(fmt_df_numeric(show, [c for c in show.columns if c != "期間"]), use_container_width=True, hide_index=True)
@@ -2496,7 +2455,7 @@ def render_flour_analysis():
         g = g.sort_values("消費量kg", ascending=False).reset_index(drop=True)
         g["区分"] = g[cols].astype(str).agg(" / ".join, axis=1)
         figd = px.bar(g.head(25).sort_values("消費量kg"), x="消費量kg", y="区分", orientation="h", text="消費量kg", title=f"{dim_label} 消費量 (kg)")
-        figd.update_traces(texttemplate="%{text:,.1f} kg", textposition="outside", marker_color="#0f766e")
+        figd.update_traces(texttemplate="%{text:,.1f} kg", textposition="outside", marker_color="#0071e3")
         figd.update_layout(plot_bgcolor="#ffffff", height=max(300, 32 * min(len(g), 25) + 80), yaxis_title="")
         st.plotly_chart(figd, use_container_width=True)
         shown = g[cols + ["消費量kg", "金額円", "平均単価(円/kg)", "袋換算", "構成比%", "仕込回数", "1日平均kg", "直近使用日"]].round(2)
@@ -2549,7 +2508,7 @@ def render_flour_analysis():
             gp["粉円/100kg"] = (gp["粉金額円"] / gp["仕込量kg"] * 100).round(0)
             gp = gp.sort_values("粉消費kg", ascending=False)
             figu = px.bar(gp.sort_values("粉kg/100kg"), x="粉kg/100kg", y="品名", orientation="h", text="粉kg/100kg", title="製品別 原単位（粉kg／仕込100kg）")
-            figu.update_traces(texttemplate="%{text:.2f}", textposition="outside", marker_color="#0f766e")
+            figu.update_traces(texttemplate="%{text:.2f}", textposition="outside", marker_color="#0071e3")
             figu.update_layout(plot_bgcolor="#ffffff", height=max(300, 34 * len(gp) + 80), yaxis_title="")
             st.plotly_chart(figu, use_container_width=True)
             st.dataframe(fmt_df_numeric(gp.round(2), ["仕込量kg", "粉消費kg", "粉金額円", "粉kg/100kg", "粉円/100kg"]), use_container_width=True, hide_index=True)
@@ -2662,7 +2621,7 @@ def build_brewing_record_xlsx(records, p_text, factory="", corrections=None):
         hcell(H1, c, lab); hcell(H2, c, None); ws.merge_cells(start_row=H1, start_column=c, end_row=H2, end_column=c); c += 1
     for r_i, (b, m) in enumerate(zip(recs, per), H2 + 1):
         no = str(b.get("仕込No", ""))
-        vals = [str(b.get("仕込日", "")), no, str(b.get("品名", "")), int(round(to_float(b.get("仕込量(kg)")))), int(round(to_float(b.get("石灰水(L)"))))]
+        vals = [str(b.get("仕込日", "")), no, str(b.get("品名", "")), int(round(to_float(b.get("仕込量(kg)")))), round(to_float(b.get("石灰水(L)")), 1)]
         for i, v in enumerate(vals, 1):
             cell = ws.cell(r_i, i, v); cell.border = bd; cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
         c = ing_start
@@ -2769,8 +2728,8 @@ def render_flour_reconcile():
                         "現場の実在庫(袋)": default_actual[i], "🔄 計算値を0にリセット": False} for i, x in enumerate(rows)])
     cfg = {c: st.column_config.TextColumn(c, disabled=True) for c in ["原料", "ロットNo", "メーカー", "グレード", "入荷日", "状態"]}
     for c in ["入荷(袋)", "使用(袋)", "調整累計(袋)", "計算上の残(袋)"]:
-        cfg[c] = st.column_config.NumberColumn(c, format="%.3f", disabled=True)
-    cfg["現場の実在庫(袋)"] = st.column_config.NumberColumn("現場の実在庫(袋)【入力】", format="%.3f", min_value=0.0, step=0.1)
+        cfg[c] = st.column_config.NumberColumn(c, format="%.10g", disabled=True)
+    cfg["現場の実在庫(袋)"] = st.column_config.NumberColumn("現場の実在庫(袋)【入力】", format="%.10g", min_value=0.0, step=0.1)
     cfg["🔄 計算値を0にリセット"] = st.column_config.CheckboxColumn("🔄 現場も0（リセット）")
     edited = st.data_editor(df, use_container_width=True, hide_index=True, num_rows="fixed", column_config=cfg, key=f"recon_ed_{f_mat}_{kw}_{show_zero}")
     dk = "recon_pending"
@@ -3108,7 +3067,7 @@ if page == "🏭 製造仕込み":
     dynamic_cats = {v["大カテゴリ"] for v in p_recipes.values() if v.get("大カテゴリ")}
     big_cats = list(BASE_BIG_CAT_ORDER) + sorted(dynamic_cats - set(BASE_BIG_CAT_ORDER))
     big_cat_labels = [f"{big_cat_icon(c)} {c}" for c in big_cats]
-    sel_big_label = st.radio("ライン", big_cat_labels, horizontal=True, label_visibility="collapsed") if big_cats else None
+    sel_big_label = st.radio("ライン", big_cat_labels, horizontal=True) if big_cats else None
     big_cat = big_cats[big_cat_labels.index(sel_big_label)] if sel_big_label else None
 
     SUB_CAT_ORDER = ["黒", "白", "耐冷", "ショクカイ", "めん", "その他"]
@@ -3117,7 +3076,7 @@ if page == "🏭 製造仕込み":
     sub_str = None
     if big_cat and len(sub_cats) > 1:
         sub_cat_labels = [f"{sub_cat_icon(c)} {c}" for c in sub_cats]
-        sel_sub_label = st.radio("種別", sub_cat_labels, horizontal=True, label_visibility="collapsed")
+        sel_sub_label = st.radio("種別", sub_cat_labels, horizontal=True)
         sub_str = sub_cats[sub_cat_labels.index(sel_sub_label)]
     elif sub_cats: sub_str = sub_cats[0]
 
@@ -3125,17 +3084,18 @@ if page == "🏭 製造仕込み":
     selected_p = None; active_recipe = []
     if filtered_opts:
         opt_labels = [f"{product_icon(k)} {k}" for k in filtered_opts]
-        sel_label = st.radio("製品", opt_labels, horizontal=True, label_visibility="collapsed")
+        sel_label = st.radio("製品", opt_labels, horizontal=True)
         selected_p = filtered_opts[opt_labels.index(sel_label)]
         active_recipe = p_recipes.get(selected_p, {}).get("成分", [])
 
     if not active_recipe: st.info("👆 製品を選択してください。（レシピ未登録の場合は「マスタ設定 → レシピ」で登録）")
     else:
         st.markdown(f'<div class="prod-banner">⚖️ {selected_p}</div>', unsafe_allow_html=True)
-        c_d, c_s, c_l, c_o, c_r = st.columns([1.15, 1.15, 1.15, 1.2, 1.7])
+        c_d, c_s, c_l = st.columns(3)
+        c_o, c_r = st.columns([1, 2])
         with c_d: brew_date = st.date_input("📅 仕込日", value=today_jst())
         with c_s: target_size = st.number_input("🏭 仕込量 (kg)", min_value=0.0, value=100.0, step=10.0, key="t_size", format="%.0f")
-        with c_l: lime_water_size = st.number_input("💧 石灰水 (kg)", min_value=0.0, value=0.0, step=1.0, key="l_size", format="%.1f")
+        with c_l: lime_water_size = st.number_input("💧 石灰水 (L)", min_value=0.0, value=0.0, step=1.0, key="l_size", format="%.10g")
         with c_o: operator = render_operator_selector("op_key")
         with c_r: brew_remarks = st.text_input("📝 備考（任意）", placeholder="特記事項", key="brew_remarks")
 
@@ -3196,9 +3156,9 @@ if page == "🏭 製造仕込み":
                                 btn_cols[pidx].button(f"{pv}%", key=f"rbtn_{selected_p}_{i}_{pv}", on_click=update_ratio, args=(pv, curr_tgt, k_a, k_b, k_c, is_3), type="primary" if (curr_val == float(pv)) else "secondary", use_container_width=True)
                             st.markdown("</div>", unsafe_allow_html=True)
                             cols_ratio = st.columns(3 if is_3 else 2)
-                            ratio_a = cols_ratio[0].number_input("🅰️ 比率(%)", min_value=0.0, max_value=100.0, step=1.0, key=k_a)
-                            ratio_b = cols_ratio[1].number_input("🅱️ 比率(%)", min_value=0.0, max_value=100.0, step=1.0, key=k_b)
-                            ratio_c = cols_ratio[2].number_input("🅲 比率(%)", min_value=0.0, max_value=100.0, step=1.0, key=k_c) if is_3 else 0.0
+                            ratio_a = cols_ratio[0].number_input("🅰️ 比率(%)", min_value=0.0, max_value=100.0, step=1.0, format="%.10g", key=k_a)
+                            ratio_b = cols_ratio[1].number_input("🅱️ 比率(%)", min_value=0.0, max_value=100.0, step=1.0, format="%.10g", key=k_b)
+                            ratio_c = cols_ratio[2].number_input("🅲 比率(%)", min_value=0.0, max_value=100.0, step=1.0, format="%.10g", key=k_c) if is_3 else 0.0
                             ratio_sum = ratio_a + ratio_b + ratio_c
                             if abs(ratio_sum - 100.0) > 0.01:
                                 alert_box(f"❌ ブレンド比率の合計が {fmt_kg(ratio_sum)}% です（100%にしてください）", "danger")
@@ -3261,9 +3221,9 @@ if page == "🏭 製造仕込み":
                 elif kg_need > skg + 0.01: warns.append(f"在庫不足：{mname} / {l}（残{fmt_kg(round(skg, 2))}kg ＜ 投入{fmt_kg(round(kg_need, 2))}kg）")
 
             total_in = sum(ing["kg"] for ing in submitted_ingredients)
-            st.markdown(f'<div style="background:var(--c-primary-soft);border:2px solid var(--c-primary);border-radius:12px;padding:6px;margin-bottom:6px;text-align:center;">'
-                        f'<div style="font-weight:800;color:var(--c-muted);font-size:0.9rem;">合計投入予定量（全原料・水を含む）</div>'
-                        f'<div style="font-size:1.7rem;font-weight:900;color:var(--c-secondary);">{fmt_kg(round(total_in, 2))} <span style="font-size:1.2rem;color:var(--c-muted);">kg</span></div></div>', unsafe_allow_html=True)
+            st.markdown(f'<div style="background:#f0f6fd;border:2px solid #0071e3;border-radius:12px;padding:6px;margin-bottom:6px;text-align:center;">'
+                        f'<div style="font-weight:800;color:#6e6e73;font-size:0.9rem;">合計投入予定量（全原料・水を含む）</div>'
+                        f'<div style="font-size:1.7rem;font-weight:900;color:#1d1d1f;">{fmt_kg(round(total_in, 2))} <span style="font-size:1.2rem;color:#6e6e73;">kg</span></div></div>', unsafe_allow_html=True)
 
             for e_msg in errors: alert_box(f"❌ {e_msg}", "danger")
             ack_ok = True
@@ -3360,7 +3320,7 @@ elif page == "📊 ダッシュボード":
             st.markdown(f"""
             <div style="background:{bg_col}; border:2px solid {b_col}; border-radius:12px; padding:16px; margin-bottom:8px;">
                 <div style="display:flex; align-items:center; margin-bottom:6px;">{img_html}<div style="font-weight:900; color:#0f172a; font-size:1.15rem;">{m}</div></div>
-                <div style="font-size:2.0rem; font-weight:900; color:#0f766e; margin:4px 0 2px 0;">
+                <div style="font-size:2.0rem; font-weight:900; color:#0071e3; margin:4px 0 2px 0;">
                     {fmt_kg(round(curr_kg, 2))}<span style="font-size:1.05rem; color:#64748b; margin-right:6px;">kg</span>
                     <span style="font-size:1.4rem; color:#0f172a;">({fmt_kg(round(curr_bag, 2))}袋)</span>
                 </div>
@@ -3375,7 +3335,7 @@ elif page == "📊 ダッシュボード":
                     target_ano = lot_opts[st.selectbox("対象ロット", list(lot_opts.keys()), key=f"dash_lot_{m}")]
                     target_lot_data = next(v for v in mat_lots if v["入荷No"] == target_ano)
                     op_q = render_operator_selector(f"dash_qop_{m}")
-                    actual = st.number_input("実在庫数量(袋)", min_value=0.0, value=float(round(target_lot_data["現在庫(袋)"], 2)), step=1.0, key=f"dash_act_{m}_{target_ano}")
+                    actual = st.number_input("実在庫数量(袋)", min_value=0.0, value=float(round(target_lot_data["現在庫(袋)"], 2)), step=1.0, format="%.10g", key=f"dash_act_{m}_{target_ano}")
                     if actual < EPS_BAGS: actual = 0.0
                     diff = round(actual - target_lot_data["現在庫(袋)"], 4)
                     if abs(diff) > 0.005: st.caption(f"差分: {diff:+g} 袋")
@@ -3391,7 +3351,7 @@ elif page == "📊 ダッシュボード":
                 with st.expander(f"🏷️ {m} のメーカー・グレード別内訳"):
                     for (mk, gr), vals in sorted(breakdown.items()):
                         if vals["kg"] > 0.01:
-                            st.markdown(f'<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border-bottom:1px solid #e2e8f0;"><div style="font-weight:800; font-size:0.85rem;">🏢 {mk} / 🏷️ {gr}</div><div style="font-weight:900; color:#0f766e;">{fmt_kg(round(vals["kg"], 2))} kg（{fmt_kg(round(vals["bag"], 2))}袋）</div></div>', unsafe_allow_html=True)
+                            st.markdown(f'<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border-bottom:1px solid #e2e8f0;"><div style="font-weight:800; font-size:0.85rem;">🏢 {mk} / 🏷️ {gr}</div><div style="font-weight:900; color:#0071e3;">{fmt_kg(round(vals["kg"], 2))} kg（{fmt_kg(round(vals["bag"], 2))}袋）</div></div>', unsafe_allow_html=True)
             st.markdown("<div style='margin-bottom:14px;'></div>", unsafe_allow_html=True)# ════════════════════════════════════════════════════════════════
 #  📝 発注管理（原料・資材のマスタ単価を初期値に自動反映）
 # ════════════════════════════════════════════════════════════════
@@ -3427,7 +3387,7 @@ elif page == "📝 発注管理":
             o_qty = st.number_input("発注個数 (袋/箱/個など)", min_value=1, value=10, step=1)
             _pp, _pu = default_price_for(o_mat, _def_mk, is_supply=not is_raw_mat)
             c_p1, c_p2 = st.columns(2)
-            o_price = c_p1.number_input("💴 単価（円）", min_value=0.0, value=float(_pp), step=1.0, format="%.2f", key=f"new_order_price_{o_mat}", help="分からなければ0のままでOK。あとから変更できます。")
+            o_price = c_p1.number_input("💴 単価（円）", min_value=0.0, value=float(_pp), step=1.0, format="%.10g", key=f"new_order_price_{o_mat}", help="分からなければ0のままでOK。あとから変更できます。")
             o_unit = c_p2.selectbox("単位", PRICE_UNITS, index=PRICE_UNITS.index(_pu) if _pu in PRICE_UNITS else (0 if is_raw_mat else 2), key=f"new_order_unit_{o_mat}")
             st.caption("金額 ＝ 発注個数 × 単価（自動計算）。マスタ設定の標準単価・直近の発注単価が自動で入ります。")
             o_note = st.text_input("備考（任意）")
@@ -3473,7 +3433,7 @@ elif page == "📝 発注管理":
                             _, po_default_wt = parse_op_data(order_points.get(o.get("原料名"), 0))
                             pc1, pc2 = st.columns(2)
                             po_bags = pc1.number_input("入荷袋数", min_value=1, value=ord_qty, step=1, key=f"po_bags_{oid}")
-                            po_wpb = pc2.number_input("1袋重量(kg)", min_value=0.1, value=float(max(po_default_wt, 1)), step=1.0, key=f"po_wpb_{oid}")
+                            po_wpb = pc2.number_input("1袋重量(kg)", min_value=0.1, value=float(max(po_default_wt, 1)), step=1.0, format="%.10g", key=f"po_wpb_{oid}")
                             st.markdown("**🔍 受入品質検査**")
                             po_chk = {k: st.radio(v, ["未確認", "✅ 正常", "❌ 異常あり"], horizontal=True, key=f"po_chk_{oid}_{k}") for k, v in [("外観", "📦 外観"), ("品名", "🏷️ 品名"), ("賞味期限", "📅 賞味期限"), ("異物", "🔍 異物")]}
                             po_op = render_operator_selector(f"po_op_{oid}")
@@ -3552,7 +3512,7 @@ elif page == "📥 入荷登録":
         grade_val = st.selectbox("🏷️ グレード", grade_list_a) if is_konjac_material(m_type) and grade_list_a else "-"
         c1, c2 = st.columns(2)
         bags_qty = c1.number_input("入荷袋数", min_value=1, value=10, step=1)
-        weight_per_bag = c2.number_input("1袋重量 (kg) ※自動セット済", min_value=0.1, value=float(max(default_wt, 1)), step=1.0, key=f"arr_wpb_{m_type}")
+        weight_per_bag = c2.number_input("1袋重量 (kg) ※自動セット済", min_value=0.1, value=float(max(default_wt, 1)), step=1.0, format="%.10g", key=f"arr_wpb_{m_type}")
         st.caption(f"総量: {fmt_kg(bags_qty * weight_per_bag)} kg")
         sec_title("🔍 受入品質検査")
         st.button("✅ 4項目すべて「正常」にする（問題がない場合）", on_click=_all_ok, use_container_width=True, key="arr_all_ok")
@@ -3725,7 +3685,7 @@ elif page == "🧹 資材管理":
                 with cols_grid[idx % 3]:
                     with st.container(border=True):
                         img_html = f'<img src="{s.get("画像URL")}" style="width:60px; height:60px; object-fit:cover; border-radius:8px; margin-right:12px; border:1px solid #e2e8f0;">' if s.get("画像URL") else '<div style="width:60px; height:60px; background:#e2e8f0; border-radius:8px; margin-right:12px; display:flex; align-items:center; justify-content:center; font-size:24px;">📦</div>'
-                        num_col = "#b91c1c" if is_low else "#0f766e"
+                        num_col = "#b91c1c" if is_low else "#0071e3"
                         low_html = f'<div style="text-align:center; color:#b91c1c; font-weight:800; font-size:0.85rem;">🚨 発注点({fmt_kg(s_pt)})以下</div>' if is_low else (f'<div style="text-align:center; color:#64748b; font-size:0.8rem;">発注点: {fmt_kg(s_pt)}</div>' if s_pt > 0 else "")
                         st.markdown(f'<div style="display:flex; align-items:center; margin-bottom:8px;">{img_html}<div><div style="font-weight:900; font-size:1.1rem;">{nm}</div><div style="font-size:0.8rem; color:#64748b;">🏷️ {s.get("カテゴリ") or "未分類"}</div></div></div>'
                                     f'<div style="font-size:2.0rem; font-weight:900; color:{num_col}; text-align:center;">{fmt_kg(curr_qty)} <span style="font-size:1rem; color:#64748b;">個</span></div>'
@@ -3742,7 +3702,7 @@ elif page == "🧹 資材管理":
                                 if c_plus.button("➕ 入庫", key=f"sq_plus_{sid}", use_container_width=True):
                                     supply_adjust(sid, q_val, op_q, "【クイック入庫】"); done(f"{nm} を {q_val} 入庫しました")
                             else:
-                                actual_qty = st.number_input("実在庫数量", min_value=0.0, value=float(round(curr_qty, 2)), step=1.0, key=f"sup_actual_{sid}")
+                                actual_qty = st.number_input("実在庫数量", min_value=0.0, value=float(round(curr_qty, 2)), step=1.0, format="%.10g", key=f"sup_actual_{sid}")
                                 if actual_qty < EPS_QTY: actual_qty = 0.0
                                 diff_qty = round(actual_qty - curr_qty, 4)
                                 reason_txt = st.text_input("調整理由", key=f"sup_adj_reason_{sid}")
@@ -3920,12 +3880,12 @@ elif page == "📈 分析":
             pgr = st.radio("集計単位", ["月", "年"], horizontal=True, key="prod_an_gr")
             df_brw_global["時期"] = _period_labels(df_brw_global["仕込日_dt"], pgr)
             trend = df_brw_global.groupby("時期")["仕込量(kg)"].sum().reset_index().sort_values("時期")
-            fig = go.Figure(go.Bar(x=trend["時期"], y=trend["仕込量(kg)"], marker_color="#0f766e"))
+            fig = go.Figure(go.Bar(x=trend["時期"], y=trend["仕込量(kg)"], marker_color="#0071e3"))
             fig.update_layout(title=f"{pgr}間生産推移 (kg)", xaxis_title=pgr, yaxis_title="総製造量", plot_bgcolor="#ffffff")
             st.plotly_chart(fig, use_container_width=True)
             topN = df_brw_global.groupby("品名")["仕込量(kg)"].sum().reset_index().sort_values("仕込量(kg)", ascending=True).tail(15)
             fig_bar = px.bar(topN, x="仕込量(kg)", y="品名", orientation='h', title="製造量 上位15品目", text="仕込量(kg)")
-            fig_bar.update_traces(texttemplate="%{text:,.0f} kg", textposition="outside", marker_color="#0f766e")
+            fig_bar.update_traces(texttemplate="%{text:,.0f} kg", textposition="outside", marker_color="#0071e3")
             fig_bar.update_layout(height=max(380, 34 * len(topN)), plot_bgcolor="#ffffff", yaxis_title="")
             st.plotly_chart(fig_bar, use_container_width=True)
     else:  # 🧻 資材 消費分析（期間・月/年・金額・頻度）
@@ -3989,7 +3949,7 @@ elif page == "⚙️ マスタ設定":
                                              "区分": st.column_config.TextColumn("区分", disabled=True),
                                              "発注点(袋)": st.column_config.NumberColumn("発注点(袋)", min_value=0, step=1),
                                              "1袋重量(kg)": st.column_config.NumberColumn("1袋重量(kg)", min_value=1, step=1),
-                                             "標準単価(円)": st.column_config.NumberColumn("💴 標準単価(円)", min_value=0.0, format="%.2f"),
+                                             "標準単価(円)": st.column_config.NumberColumn("💴 標準単価(円)", min_value=0.0, format="%.10g"),
                                              "単価単位": st.column_config.SelectboxColumn("単価単位", options=["袋", "kg"])})
         mat_del_ok = st.checkbox("在庫が残っている原料の削除を許可する（必要な場合のみチェック）", key="mat_del_ok")
         if st.button("💾 原料マスタ・単価を一括保存", type="primary", use_container_width=True):
@@ -4103,7 +4063,7 @@ elif page == "⚙️ マスタ設定":
             col_cfg_s = {"品名": st.column_config.TextColumn("調味料名(必須)", required=True)}
             for i in range(MAX_S_ING):
                 col_cfg_s[f"原料{i+1}"] = st.column_config.SelectboxColumn(f"原料{i+1}", options=sorted_materials())
-                col_cfg_s[f"希釈倍率{i+1}"] = st.column_config.NumberColumn(f"希釈倍率{i+1}", min_value=0.0, format="%.2f")
+                col_cfg_s[f"希釈倍率{i+1}"] = st.column_config.NumberColumn(f"希釈倍率{i+1}", min_value=0.0, format="%.10g")
             edited_df_s = st.data_editor(pd.DataFrame(rows_s), num_rows="dynamic", use_container_width=True, column_config=col_cfg_s, key="season_editor")
             del_ok_s = st.checkbox("調味料レシピの削除を伴う変更を許可する", key="recipe_del_ok_s")
             if st.button("💾 調味料レシピを保存し履歴を記録", type="primary", use_container_width=True):
@@ -4168,7 +4128,7 @@ elif page == "⚙️ マスタ設定":
                                                "カテゴリ": st.column_config.TextColumn("カテゴリ(例: 包材)"),
                                                "発注点": st.column_config.NumberColumn("発注点", min_value=0.0, step=1.0),
                                                "初期在庫": st.column_config.NumberColumn("初期在庫", min_value=0.0, step=1.0),
-                                               "単価(円)": st.column_config.NumberColumn("💴 単価(円)", min_value=0.0, format="%.2f"),
+                                               "単価(円)": st.column_config.NumberColumn("💴 単価(円)", min_value=0.0, format="%.10g"),
                                                "単位": st.column_config.SelectboxColumn("単位", options=PRICE_UNITS)})
         if st.button("💾 資材マスタ・単価を一括保存", type="primary", use_container_width=True, key="save_supply_master"):
             id_to_orig = {s.get("資材ID"): s for s in supplies}
